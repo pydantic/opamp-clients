@@ -102,7 +102,7 @@ public class ReachabilityTests
 
     /// <summary>
     /// The first connection goes to Notice where the log has one (the plugin's: shown without
-    /// OTEL_LOG_LEVEL), so a working SDK doesn't look like one not loaded; a reconnection stays Info.
+    /// OTEL_LOG_LEVEL), so a working SDK doesn't look like one not loaded; a reconnection gets the same notice.
     /// </summary>
     [Fact]
     public void TheFirstConnectionIsANotice()
@@ -115,7 +115,7 @@ public class ReachabilityTests
         r.Notified(new OpAmpNotification.ConnectFailed(null, "connection refused"));
         r.Notified(new OpAmpNotification.Connected());
         Assert.Equal("Notice: connected to https://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance " + Uid, lines[0]);
-        Assert.Equal("Info: connected to https://opamp.example.com/v1/opamp again", lines[2]);
+        Assert.Equal("Notice: connected to https://opamp.example.com/v1/opamp again", lines[2]);
     }
 
     /// <summary>
