@@ -1121,9 +1121,10 @@ test("without OTEL_LOG_LEVEL, warnings, errors and the first connection go to th
     [notFound],
     [`OpAMP: connected to http://opamp.example.com/v1/opamp; this SDK is managed, instance ${uid}`],
     [notFound],
+    ["OpAMP: connected to http://opamp.example.com/v1/opamp again"],
   ]);
   assert.deepEqual(errored.mock.calls.map((c) => c.arguments), [["OpAMP: x"]]);
-  assert.deepEqual(lines, ["OpAMP: connected to http://opamp.example.com/v1/opamp again"]);
+  assert.deepEqual(lines, []);
 });
 
 test("a raw connection key replaces only Authorization", () => {
