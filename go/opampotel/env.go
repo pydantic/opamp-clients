@@ -43,6 +43,7 @@ type Option func(*options)
 type options struct {
 	endpoint, stateDir string
 	header             map[string]string // nil: not given
+	tokenSet           bool
 	heartbeat          time.Duration     // 0: not given
 }
 
@@ -85,7 +86,7 @@ func WithHeartbeatInterval(d time.Duration) Option {
 
 // setupVariables are the variables the core's Setup reads.
 var setupVariables = []string{"OTEL_OPAMP_DISABLED", "OTEL_SDK_DISABLED", "OTEL_OPAMP_ENDPOINT",
-	"OTEL_OPAMP_HEADERS", "OTEL_OPAMP_STATE_DIR", "OTEL_OPAMP_HEARTBEAT_INTERVAL", "OTEL_SERVICE_NAME",
+	"OTEL_OPAMP_HEADERS", "OTEL_OPAMP_TOKEN", "OTEL_OPAMP_STATE_DIR", "OTEL_OPAMP_HEARTBEAT_INTERVAL", "OTEL_SERVICE_NAME",
 	"OTEL_RESOURCE_ATTRIBUTES", "HOME", "XDG_STATE_HOME", "LOCALAPPDATA"}
 
 // setupOS is this operating system, as Setup names it.
@@ -158,7 +159,7 @@ func serverFromEnv(getenv func(string) string, opts ...Option) *server {
 	}
 	start := &opamp.SetupStart{Os: setupOS(), Program: programName(os.Args), Code: code}
 	for _, name := range setupVariables {
-		if v := getenv(name); v != "" {
+		if v := getenv(name); v != "" || (name == "OTEL_OPAMP_TOKEN" && o.tokenSet) {
 			start.Env = append(start.Env, &opamp.Variable{Name: name, Value: v})
 		}
 	}

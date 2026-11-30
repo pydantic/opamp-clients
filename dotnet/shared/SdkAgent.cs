@@ -31,7 +31,7 @@ internal sealed record Server(
     /// <summary>The variables the core's Setup reads.</summary>
     private static readonly string[] Variables =
     [
-        "OTEL_OPAMP_DISABLED", "OTEL_SDK_DISABLED", "OTEL_OPAMP_ENDPOINT", "OTEL_OPAMP_HEADERS", "OTEL_OPAMP_STATE_DIR",
+        "OTEL_OPAMP_DISABLED", "OTEL_SDK_DISABLED", "OTEL_OPAMP_ENDPOINT", "OTEL_OPAMP_HEADERS", "OTEL_OPAMP_TOKEN", "OTEL_OPAMP_STATE_DIR",
         "OTEL_OPAMP_HEARTBEAT_INTERVAL", "OTEL_SERVICE_NAME", "OTEL_RESOURCE_ATTRIBUTES", "HOME", "XDG_STATE_HOME", "LOCALAPPDATA",
     ];
 
@@ -139,7 +139,7 @@ internal sealed record Server(
         };
         foreach (var name in only ?? Variables)
         {
-            if (getenv(name) is { Length: > 0 } value)
+            if (getenv(name) is { } value)
             {
                 start.Env.Add(new Variable { Name = name, Value = value });
             }

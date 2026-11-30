@@ -270,3 +270,12 @@ func TestSamplerFromEnv(t *testing.T) {
 		}
 	}
 }
+
+func TestServerRawTokenOverridesAuthorization(t *testing.T) {
+	vars := map[string]string{"OTEL_OPAMP_ENDPOINT": "http://server", "OTEL_OPAMP_STATE_DIR": "none",
+		"OTEL_OPAMP_HEADERS": "authorization=Bearer%20old,X-Tenant=blue", "OTEL_OPAMP_TOKEN": "raw%20key"}
+	s := serverFromEnv(env(vars))
+	if s == nil || s.header.Get("Authorization") != "Bearer raw%20key" || s.header.Get("X-Tenant") != "blue" {
+		t.Fatal("raw token or tenant header was lost")
+	}
+}

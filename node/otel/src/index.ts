@@ -438,7 +438,7 @@ const ENDPOINT_IN_CODE = "the endpoint given to register()";
 const HEADERS_IN_CODE = "the headers given to register()";
 
 /** The variables the core's Setup reads. */
-const SETUP_VARIABLES = ["OTEL_OPAMP_DISABLED", "OTEL_SDK_DISABLED", "OTEL_OPAMP_ENDPOINT", "OTEL_OPAMP_HEADERS",
+const SETUP_VARIABLES = ["OTEL_OPAMP_DISABLED", "OTEL_SDK_DISABLED", "OTEL_OPAMP_ENDPOINT", "OTEL_OPAMP_HEADERS", "OTEL_OPAMP_TOKEN",
   "OTEL_OPAMP_STATE_DIR", "OTEL_OPAMP_HEARTBEAT_INTERVAL", "OTEL_SERVICE_NAME", "OTEL_RESOURCE_ATTRIBUTES", "HOME",
   "XDG_STATE_HOME", "LOCALAPPDATA"];
 
@@ -485,7 +485,7 @@ export function setupFromEnv(env: NodeJS.ProcessEnv = process.env, code: Options
   const start = create(SetupStartSchema, {
     env: SETUP_VARIABLES.flatMap((name) => {
       const value = env[name];
-      return value ? [create(SetupVariableSchema, { name, value })] : [];
+      return value !== undefined ? [create(SetupVariableSchema, { name, value })] : [];
     }),
     os: process.platform === "win32" ? SetupOs.WINDOWS : process.platform === "darwin" ? SetupOs.MACOS : SetupOs.UNIX,
     program: programName(),

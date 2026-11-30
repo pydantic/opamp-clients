@@ -219,6 +219,9 @@ final class Extension {
         } catch (RuntimeException e) {
           value = null; // one it can't read: as if not given
         }
+        if (value == null && v.getKey().equals("OTEL_OPAMP_TOKEN")) {
+          value = env.get(v.getKey()); // A configured empty key must still be validated.
+        }
         variable(start, v.getKey(), value);
       }
       for (String name : List.of("HOME", "XDG_STATE_HOME", "LOCALAPPDATA")) {
@@ -260,7 +263,7 @@ final class Extension {
     }
 
     private static void variable(CoreProto.SetupStart.Builder start, String name, String value) {
-      if (value != null && !value.isEmpty()) {
+      if (value != null && (!value.isEmpty() || name.equals("OTEL_OPAMP_TOKEN"))) {
         start.addEnv(CoreProto.Variable.newBuilder().setName(name).setValue(value));
       }
     }
@@ -275,6 +278,7 @@ final class Extension {
       "OTEL_SDK_DISABLED", "otel.sdk.disabled",
       "OTEL_OPAMP_ENDPOINT", "otel.opamp.endpoint",
       "OTEL_OPAMP_HEADERS", "otel.opamp.headers",
+      "OTEL_OPAMP_TOKEN", "otel.opamp.token",
       "OTEL_OPAMP_STATE_DIR", "otel.opamp.state.dir",
       "OTEL_OPAMP_HEARTBEAT_INTERVAL", "otel.opamp.heartbeat.interval",
       "OTEL_SERVICE_NAME", "otel.service.name",
@@ -289,7 +293,7 @@ final class Extension {
   }
 
   private static final java.util.regex.Pattern VARIABLE =
-      java.util.regex.Pattern.compile("\\bOTEL_OPAMP_(ENDPOINT|HEADERS|STATE_DIR|HEARTBEAT_INTERVAL)\\b");
+      java.util.regex.Pattern.compile("\\bOTEL_OPAMP_(ENDPOINT|HEADERS|TOKEN|STATE_DIR|HEARTBEAT_INTERVAL)\\b");
 
   /**
    * The core's text, naming each OTEL_OPAMP_* variable as the agent's property: in a warning, the

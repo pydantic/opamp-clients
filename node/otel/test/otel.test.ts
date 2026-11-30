@@ -287,8 +287,8 @@ test("a switched-off instrumentation's metrics and log records aren't exported",
 
 test("settings read as the SDK reads its own", () => {
   const none = { OTEL_OPAMP_ENDPOINT: "http://s", OTEL_OPAMP_STATE_DIR: "none" };
-  assert.deepEqual(setupFromEnv({ ...none, OTEL_OPAMP_HEADERS: "Authorization=Bearer%20a%20b, x=1=2,broken" })!.headers,
-    { Authorization: "Bearer a b", x: "1=2" });
+  assert.deepEqual(setupFromEnv({ ...none, OTEL_OPAMP_HEADERS: "Authorization=Bearer%20abc, x=1=2,broken" })!.headers,
+    { Authorization: "Bearer abc", x: "1=2" });
   assert.deepEqual(["1500", "500ms", "30s", "2m"].map((v) => setupFromEnv({ ...none, OTEL_OPAMP_HEARTBEAT_INTERVAL: v })!.heartbeatMs),
     [1500, 500, 30_000, 120_000]);
   assert.equal(setupFromEnv({}), undefined);
@@ -980,9 +980,7 @@ test("connecting, failing and recovering are each said once", () => {
     r.notified({ kind: "connected" });
   });
   assert.deepEqual(lines.filter(([level]) => level !== "debug"), [
-    ["warn", "OpAMP: can't reach https://opamp.example.com/v1/opamp (HTTP 401): the server refused this agent's "
-      + "credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Retrying in the background; the SDK "
-      + "keeps its current settings meanwhile"],
+    ["error", "OpAMP: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background"],
     ["info", `OpAMP: connected to https://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance ${uid}`],
     ["warn", "OpAMP: can't reach https://opamp.example.com/v1/opamp (connection refused): check OTEL_OPAMP_ENDPOINT "
       + "and that the server is up. Retrying in the background; the SDK keeps its current settings meanwhile"],
@@ -1025,7 +1023,7 @@ test("the warning names what gave the server: the option given in code, else the
         r.notified({ kind: "connectFailed", status, detail: "" });
         r.notified({ kind: "connected" });
       }
-    }).filter(([level]) => level === "warn").map(([, m]) => m);
+    }).filter(([level]) => level === "warn" || level === "error").map(([, m]) => m);
     assert.equal(lines.length, 3, endpointFrom);
     assert.ok(lines[0]!.includes(`check ${headersFrom} (Authorization=Bearer <token>)`), lines[0]);
     assert.ok(lines[1]!.includes(`check ${endpointFrom} (it usually ends in /v1/opamp)`), lines[1]);
@@ -1126,4 +1124,11 @@ test("without OTEL_LOG_LEVEL, warnings, errors and the first connection go to th
   ]);
   assert.deepEqual(errored.mock.calls.map((c) => c.arguments), [["OpAMP: x"]]);
   assert.deepEqual(lines, ["OpAMP: connected to http://opamp.example.com/v1/opamp again"]);
+});
+
+test("a raw connection key replaces only Authorization", () => {
+  const env = { OTEL_OPAMP_ENDPOINT: "http://server", OTEL_OPAMP_STATE_DIR: "none",
+    OTEL_OPAMP_HEADERS: "authorization=Bearer%20old,X-Tenant=blue", OTEL_OPAMP_TOKEN: "raw%20key" };
+  assert.deepEqual(setupFromEnv(env)!.headers, { Authorization: "Bearer raw%20key", "X-Tenant": "blue" });
+  assert.ok(!setupFromEnv({ ...env, OTEL_OPAMP_TOKEN: "" }));
 });

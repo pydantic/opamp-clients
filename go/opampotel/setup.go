@@ -65,7 +65,8 @@ type SDK struct {
 // be loaded or the client can't start, it logs why and the SDK runs unmanaged: telemetry never
 // waits on the server.
 func Setup(ctx context.Context, opts ...Option) (*SDK, error) {
-	return setup(ctx, os.Getenv, opts...)
+	_, tokenSet := os.LookupEnv("OTEL_OPAMP_TOKEN")
+	return setup(ctx, os.Getenv, append(opts, func(o *options) { o.tokenSet = tokenSet })...)
 }
 
 func setup(ctx context.Context, getenv func(string) string, opts ...Option) (_ *SDK, err error) {

@@ -82,10 +82,16 @@ class _LastResort(logging.Handler):
         logger: logging.Logger | None = _log
         while logger:
             for h in logger.handlers:
-                if h is not self and record.levelno >= h.level and not type(h).__module__.startswith("opentelemetry."):
+                if (h is not self and not isinstance(h, logging.NullHandler) and record.levelno >= h.level
+                        and not type(h).__module__.startswith("opentelemetry.")):
                     return
             logger = logger.parent if logger.propagate else None
-        (logging.lastResort or logging.StreamHandler(sys.stderr)).handle(record)
+        if record.levelno < logging.ERROR:
+            (logging.lastResort or logging.StreamHandler(sys.stderr)).handle(record)
+            return
+        handler = logging.StreamHandler(sys.stderr)
+        handler.setFormatter(logging.Formatter("%(levelname)s %(message)s"))
+        handler.handle(record)
 
 
 _log.addHandler(_LastResort(logging.WARNING))
@@ -111,7 +117,7 @@ _INSTANCE_ID = "service.instance.id"
 
 
 #: The variables the core's Setup reads (setup.SetupStart).
-_SETUP_VARIABLES = ("OTEL_OPAMP_DISABLED", "OTEL_SDK_DISABLED", "OTEL_OPAMP_ENDPOINT", "OTEL_OPAMP_HEADERS",
+_SETUP_VARIABLES = ("OTEL_OPAMP_DISABLED", "OTEL_SDK_DISABLED", "OTEL_OPAMP_ENDPOINT", "OTEL_OPAMP_HEADERS", "OTEL_OPAMP_TOKEN",
                     "OTEL_OPAMP_STATE_DIR", "OTEL_OPAMP_HEARTBEAT_INTERVAL", "OTEL_SERVICE_NAME",
                     "OTEL_RESOURCE_ATTRIBUTES", "HOME", "XDG_STATE_HOME", "LOCALAPPDATA")
 
@@ -229,7 +235,7 @@ class Setup:
         variables, taking a slot of the default state directory, and saying the warnings."""
         if not _core_loads():
             return None
-        env = {name: env[name] for name in _SETUP_VARIABLES if env.get(name)}
+        env = {name: env[name] for name in _SETUP_VARIABLES if name in env}
         code = setup.SetupInCode(endpoint_name="the endpoint given to configure()",
                                  headers_name="the headers given to configure()", heartbeat_name="heartbeat_interval")
         if endpoint is not None and not isinstance(endpoint, str):
@@ -288,7 +294,8 @@ class Setup:
         if started.off:
             # Turned off by a variable (said once, here); off for want of an endpoint says nothing.
             if started.off_reason:
-                _log.warning("OpAMP: %s", started.off_reason)
+                _log.log(logging.WARNING if started.off_reason.startswith("off, as ") else logging.ERROR,
+                         "OpAMP: %s", started.off_reason)
             return None
         scheme = started.endpoint.partition("://")[0].lower()
         if scheme not in ("http", "https", "ws", "wss"):

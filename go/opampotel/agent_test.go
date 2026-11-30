@@ -546,9 +546,8 @@ func TestConnectingFailingAndRecoveringAreEachSaidOnce(t *testing.T) {
 		r.tell("", n)
 	}
 	want := []string{
-		"WARN opamp: can't reach https://opamp.example.com/v1/opamp (HTTP 401): the server refused this agent's credentials: " +
-			"check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Retrying in the background; the SDK keeps its current settings meanwhile",
-		"DEBUG opamp: still can't reach https://opamp.example.com/v1/opamp: HTTP 401",
+		"ERROR opamp: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background",
+		"DEBUG opamp: Fleet connection key still rejected (HTTP 401)",
 		"INFO opamp: connected to https://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance " + uid.String(),
 		"WARN opamp: can't reach https://opamp.example.com/v1/opamp (connection refused): check OTEL_OPAMP_ENDPOINT and that " +
 			"the server is up. Retrying in the background; the SDK keeps its current settings meanwhile",
