@@ -845,7 +845,9 @@ test("stateDir \"none\" in code turns the state directory off, the variable's an
     .stateDir, join(dir, "code"));
   // Without either, the default state directory: an endpoint in code alone is enough for it.
   const claimed = setupFromEnv(home, { endpoint: "http://s" })!;
-  assert.ok(claimed.stateDir?.startsWith(join(dir, "opamp")), claimed.stateDir);
+  const stateHome = process.platform === "darwin" ? join(dir, "Library", "Application Support") : dir;
+  assert.ok(claimed.stateDir);
+  assert.equal(dirname(dirname(claimed.stateDir)), join(stateHome, "opamp"));
   release(claimed.stateLock!);
 });
 

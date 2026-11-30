@@ -33,6 +33,7 @@ import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import opamp.proto.v1.Opamp;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
 
 class ExtensionTest {
@@ -927,8 +928,9 @@ class ExtensionTest {
     first.properties(DefaultConfigProperties.createFromMap(props), home(base));
     String uid = first.resource(Resource.empty()).getAttribute(id);
     Path dir = first.setupForTest().stateDir();
-    assertTrue(dir.startsWith(base.resolve("opamp")) && dir.getParent().getFileName().toString().startsWith("checkout-"),
-        dir.toString());
+    Path stateHome = OS.MAC.isCurrentOs() ? base.resolve("Library").resolve("Application Support") : base;
+    assertEquals(stateHome.resolve("opamp"), dir.getParent().getParent());
+    assertTrue(dir.getParent().getFileName().toString().startsWith("checkout-"), dir.toString());
     if (dir.getFileSystem().supportedFileAttributeViews().contains("posix")) {
       assertEquals("rwx------", java.nio.file.attribute.PosixFilePermissions.toString(Files.getPosixFilePermissions(dir)));
     }
