@@ -1126,12 +1126,11 @@ public class HostingTests
         await host.StopAsync(Cancel);
         Assert.Equal(
             [
-                $"Warning: OpAMP: can't reach {where} (HTTP 401): the server refused this agent's credentials: check OpAmp:Headers " +
-                "(Authorization=Bearer <token>). Retrying in the background; the SDK keeps its current settings meanwhile",
+                "Error: OpAMP: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check OpAmp:Headers (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background",
                 $"Information: OpAMP: connected to {where}; this SDK is managed as checkout, instance {uid}",
             ],
-            said.Lines.Where(l => l.Contains("OpAMP: c", StringComparison.Ordinal)));
-        Assert.Equal(2, said.Lines.Count(l => l.StartsWith($"Debug: OpAMP: still can't reach {where}", StringComparison.Ordinal)));
+            said.Lines.Where(l => (l.Contains("OpAMP: connected", StringComparison.Ordinal) || l.Contains("OpAMP: Fleet connection key rejected", StringComparison.Ordinal))));
+        Assert.Equal(2, said.Lines.Count(l => l.StartsWith("Debug: OpAMP: Fleet connection key still rejected", StringComparison.Ordinal)));
         Assert.DoesNotContain(said.Lines, l => l.Contains("secret", StringComparison.Ordinal) || l.Contains("token=x", StringComparison.Ordinal));
     }
 

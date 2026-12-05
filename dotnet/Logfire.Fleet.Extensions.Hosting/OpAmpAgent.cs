@@ -54,6 +54,11 @@ internal sealed class OpAmpAgent : IDisposable
             this.log.Sink.Warn(w);
         }
 
+        foreach (var e in o.Errors)
+        {
+            this.log.Sink.Error(e);
+        }
+
         if (o.Endpoint is null && o.UnusableEndpoint is { } why)
         {
             this.log.Sink.Error($"the client did not start; the SDK runs unmanaged: {why}");
@@ -64,7 +69,7 @@ internal sealed class OpAmpAgent : IDisposable
         // decides from them, naming the configuration's settings in what it says. OTEL_OPAMP_DISABLED
         // and OTEL_SDK_DISABLED beat them all (the core says so, once); no endpoint: nothing to say.
         var server = Server.FromOptions(o.Endpoint, o.Headers, o.StateDirectory, o.HeartbeatInterval, this.getenv, this.log.Sink.Warn,
-            "OpAmp:Endpoint", "OpAmp:Headers", "OpAmp:HeartbeatInterval");
+            "OpAmp:Endpoint", "OpAmp:Headers", "OpAmp:HeartbeatInterval", error: this.log.Sink.Error);
         if (server is null)
         {
             return;

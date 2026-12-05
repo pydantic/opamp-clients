@@ -150,8 +150,8 @@ def test_settings_read_as_the_sdk_reads_its_own():
     def env(**more):
         return {"OTEL_OPAMP_ENDPOINT": "http://s", "OTEL_OPAMP_STATE_DIR": "none", **more}
 
-    assert Setup.from_env(env(OTEL_OPAMP_HEADERS="Authorization=Bearer%20a%20b, x=1=2,broken")).headers \
-        == {"Authorization": "Bearer a b", "x": "1=2"}
+    assert Setup.from_env(env(OTEL_OPAMP_HEADERS="Authorization=Bearer%20abc, x=1=2,broken")).headers \
+        == {"Authorization": "Bearer abc", "x": "1=2"}
     assert [Setup.from_env(env(OTEL_OPAMP_HEARTBEAT_INTERVAL=v)).heartbeat_ms for v in ["1500", "500ms", "30s", "2m"]] \
         == [1500, 500, 30_000, 120_000]
     assert Setup.from_env({}) is None
@@ -1613,9 +1613,7 @@ def test_connecting_failing_and_recovering_are_each_said_once(caplog):
     r.notified(Notification("connected"))
     said = [(rec.levelno, rec.getMessage()) for rec in caplog.records if rec.levelno >= logging.INFO]
     assert said == [
-        (logging.WARNING, "OpAMP: can't reach https://opamp.example.com/v1/opamp (HTTP 401): the server refused "
-                          "this agent's credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). "
-                          "Retrying in the background; the SDK keeps its current settings meanwhile"),
+        (logging.ERROR, "OpAMP: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background"),
         (logging.INFO, f"OpAMP: connected to https://opamp.example.com/v1/opamp; this SDK is managed as checkout, "
                        f"instance {uid}"),
         (logging.WARNING, "OpAMP: can't reach https://opamp.example.com/v1/opamp (connection refused): check "
@@ -1639,7 +1637,7 @@ def test_the_first_connection_reaches_stderr_without_logging_of_the_applications
     r.notified(Notification("connect_failed", detail="connection refused"))
     capsys.readouterr()
     r.notified(Notification("connected"))
-    assert capsys.readouterr().err == ""  # "again" stays at INFO
+    assert capsys.readouterr().err == "OpAMP: connected to https://opamp.example.com/v1/opamp again\n"
     r = _reachability("https://opamp.example.com/v1/opamp", "checkout")
     capsys.readouterr()
     r.notified(Notification("connected"))
@@ -1684,7 +1682,7 @@ def test_the_warning_names_what_gave_the_server(caplog, given, endpoint_from, he
     for status in (401, 404, None):
         r.notified(Notification("connect_failed", status=status))
         r.notified(Notification("connected"))
-    said = [rec.getMessage() for rec in caplog.records if rec.levelno == logging.WARNING]
+    said = [rec.getMessage() for rec in caplog.records if rec.levelno >= logging.WARNING]
     assert len(said) == 3
     assert f"check {headers_from} (Authorization=Bearer <token>)" in said[0]
     assert f"check {endpoint_from} (it usually ends in /v1/opamp)" in said[1]
@@ -1794,3 +1792,27 @@ def test_the_off_switch_table_through_configure(case):
     assert bool(server.got) is not case["off"], server.got
     said = [line for line in run.stdout.splitlines() if "OpAMP: off" in line]
     assert said == ([f"WARNING OpAMP: {case['reason']}"] if case["reason"] else []), run.stdout
+
+@pytest.mark.parametrize("values", [
+    {"OTEL_OPAMP_HEADERS": "Authorization=Bearer%20"},
+    {"OTEL_OPAMP_TOKEN": ""},
+    {"OTEL_OPAMP_TOKEN": "  "},
+])
+def test_invalid_bearer_is_rejected_at_setup(values, monkeypatch, caplog, capsys):
+    with caplog.at_level(logging.WARNING, logger="logfire_fleet_otel"):
+        assert Setup.from_env({"OTEL_OPAMP_ENDPOINT": "http://s", **values}) is None
+    assert [r.levelno for r in caplog.records] == [logging.ERROR]
+    assert caplog.messages[0].startswith("OpAMP: ")
+    monkeypatch.setattr(logging.getLogger(), "handlers", [logging.NullHandler()])
+    assert Setup.from_env({"OTEL_OPAMP_ENDPOINT": "http://s", **values}) is None
+    assert capsys.readouterr().err.startswith("OpAMP: ")
+
+
+def test_raw_token_overrides_only_authorization():
+    setup = Setup.from_env({"OTEL_OPAMP_ENDPOINT": "http://s", "OTEL_OPAMP_STATE_DIR": "none",
+                            "OTEL_OPAMP_TOKEN": "literal%20key",
+                            "OTEL_OPAMP_HEADERS": "authorization=Bearer%20old,X-Tenant=blue"})
+    assert setup.headers == {"Authorization": "Bearer literal%20key", "X-Tenant": "blue"}
+    trimmed = Setup.from_env({"OTEL_OPAMP_ENDPOINT": "http://s", "OTEL_OPAMP_STATE_DIR": "none",
+                              "OTEL_OPAMP_TOKEN": "literal%20key\n"})
+    assert trimmed.headers == {"Authorization": "Bearer literal%20key"}

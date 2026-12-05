@@ -15789,6 +15789,17 @@ java.lang.String defaultValue) {
      * @return The askedMonoMs.
      */
     long getAskedMonoMs();
+
+    /**
+     * <code>optional uint64 auth_due_ms = 20;</code>
+     * @return Whether the authDueMs field is set.
+     */
+    boolean hasAuthDueMs();
+    /**
+     * <code>optional uint64 auth_due_ms = 20;</code>
+     * @return The authDueMs.
+     */
+    long getAuthDueMs();
   }
   /**
    * <pre>
@@ -16548,6 +16559,40 @@ java.lang.String defaultValue) {
     private void clearAskedMonoMs() {
 
       askedMonoMs_ = 0L;
+    }
+
+    public static final int AUTH_DUE_MS_FIELD_NUMBER = 20;
+    private long authDueMs_;
+    /**
+     * <code>optional uint64 auth_due_ms = 20;</code>
+     * @return Whether the authDueMs field is set.
+     */
+    @java.lang.Override
+    public boolean hasAuthDueMs() {
+      return ((bitField0_ & 0x00000020) != 0);
+    }
+    /**
+     * <code>optional uint64 auth_due_ms = 20;</code>
+     * @return The authDueMs.
+     */
+    @java.lang.Override
+    public long getAuthDueMs() {
+      return authDueMs_;
+    }
+    /**
+     * <code>optional uint64 auth_due_ms = 20;</code>
+     * @param value The authDueMs to set.
+     */
+    private void setAuthDueMs(long value) {
+      bitField0_ |= 0x00000020;
+      authDueMs_ = value;
+    }
+    /**
+     * <code>optional uint64 auth_due_ms = 20;</code>
+     */
+    private void clearAuthDueMs() {
+      bitField0_ = (bitField0_ & ~0x00000020);
+      authDueMs_ = 0L;
     }
 
     public static dev.pydantic.logfire.fleet.sdk.SettingsProto.AgentState parseFrom(
@@ -17415,6 +17460,42 @@ java.lang.String defaultValue) {
         return this;
       }
 
+      /**
+       * <code>optional uint64 auth_due_ms = 20;</code>
+       * @return Whether the authDueMs field is set.
+       */
+      @java.lang.Override
+      public boolean hasAuthDueMs() {
+        return instance.hasAuthDueMs();
+      }
+      /**
+       * <code>optional uint64 auth_due_ms = 20;</code>
+       * @return The authDueMs.
+       */
+      @java.lang.Override
+      public long getAuthDueMs() {
+        return instance.getAuthDueMs();
+      }
+      /**
+       * <code>optional uint64 auth_due_ms = 20;</code>
+       * @param value The authDueMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAuthDueMs(long value) {
+        copyOnWrite();
+        instance.setAuthDueMs(value);
+        return this;
+      }
+      /**
+       * <code>optional uint64 auth_due_ms = 20;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAuthDueMs() {
+        copyOnWrite();
+        instance.clearAuthDueMs();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:opamp.sdk.v1.AgentState)
     }
     @java.lang.Override
@@ -17452,12 +17533,13 @@ java.lang.String defaultValue) {
               "failing_",
               "askedUnixMs_",
               "askedMonoMs_",
+              "authDueMs_",
             };
             java.lang.String info =
-                "\u0000\u0013\u0000\u0001\u0001\u0013\u0013\u0000\u0001\u0000\u0001\u1009\u0000\u0002" +
+                "\u0000\u0014\u0000\u0001\u0001\u0014\u0014\u0000\u0001\u0000\u0001\u1009\u0000\u0002" +
                 "\u0007\u0003\n\u0004\n\u0005\u0208\u0006\u001b\u0007\u1009\u0001\b\u1003\u0002\t" +
                 "\u1003\u0003\n\u0003\u000b\u0003\f\u0208\r\u0208\u000e\u0208\u000f\u1009\u0004\u0010" +
-                "\u0007\u0011\u0007\u0012\u0003\u0013\u0003";
+                "\u0007\u0011\u0007\u0012\u0003\u0013\u0003\u0014\u1003\u0005";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         case GET_DEFAULT_INSTANCE: {

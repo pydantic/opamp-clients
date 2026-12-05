@@ -24,6 +24,7 @@ type (
 	SetupIdentity   = corepb.SetupIdentity
 	SetupIdentified = corepb.SetupIdentified
 	SetupOs         = corepb.SetupOs
+	SetupOffLevel   = corepb.SetupOffLevel
 	SetupUidFrom    = corepb.SetupUidFrom
 	Variable        = corepb.Variable
 	Header          = corepb.Header
@@ -34,6 +35,12 @@ const (
 	SetupOsUnix    = corepb.SetupOs_SETUP_OS_UNIX
 	SetupOsMacOS   = corepb.SetupOs_SETUP_OS_MACOS
 	SetupOsWindows = corepb.SetupOs_SETUP_OS_WINDOWS
+)
+
+// How loud SetupStarted.OffReason is when logged.
+const (
+	SetupOffWarn  = corepb.SetupOffLevel_SETUP_OFF_LEVEL_WARN
+	SetupOffError = corepb.SetupOffLevel_SETUP_OFF_LEVEL_ERROR
 )
 
 // Where an instance UID came from.

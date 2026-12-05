@@ -33,6 +33,7 @@ import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import opamp.proto.v1.Opamp;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
 
 class ExtensionTest {
@@ -729,8 +730,21 @@ class ExtensionTest {
   }
 
   @Test
+  void rawConnectionKeyOverridesAuthorization() {
+    var props = Map.of("otel.opamp.endpoint", "http://server/v1/opamp", "otel.opamp.state.dir", "none",
+        "otel.opamp.headers", "authorization=Bearer%20old,X-Tenant=blue");
+    assertEquals(Map.of("Authorization", "Bearer raw%20key", "X-Tenant", "blue"),
+        setupFrom(props, Map.of("OTEL_OPAMP_TOKEN", "raw%20key")).headers());
+    assertEquals(Map.of("Authorization", "Bearer raw%20key", "X-Tenant", "blue"),
+        setupFrom(props, Map.of("OTEL_OPAMP_TOKEN", "raw%20key\n")).headers());
+    List<String> said = logged(Level.WARNING, () -> assertNull(setupFrom(props, Map.of("OTEL_OPAMP_TOKEN", ""))));
+    assertEquals(1, said.size(), said.toString());
+    assertTrue(said.get(0).startsWith("SEVERE OpAMP: otel.opamp.token "), said.toString());
+  }
+
+  @Test
   void headersAreReadAsTheOtlpExporterReadsThem() {
-    assertEquals(Map.of("Authorization", "Bearer a b", "x", "1=2"), headers("Authorization=Bearer%20a%20b, x=1=2,broken"));
+    assertEquals(Map.of("Authorization", "Bearer abc", "x", "1=2"), headers("Authorization=Bearer%20abc, x=1=2,broken"));
     // '+' is a plus, as every other SDK reads it: a base64 token keeps it.
     assertEquals(Map.of("Authorization", "Bearer abc+def=="), headers("Authorization=Bearer abc+def=="));
   }
@@ -813,9 +827,7 @@ class ExtensionTest {
     });
     List<String> said = all.stream().filter(m -> !m.startsWith("FINE")).toList();
     assertEquals(List.of(
-        "WARNING OpAMP: can't reach https://opamp.example.com/v1/opamp (HTTP 401): the server refused this agent's "
-            + "credentials: check otel.opamp.headers / OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). "
-            + "Retrying in the background; the SDK keeps its current settings meanwhile",
+        "SEVERE OpAMP: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check otel.opamp.headers / OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background",
         "INFO OpAMP: connected to https://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance "
             + uid,
         "WARNING OpAMP: can't reach https://opamp.example.com/v1/opamp (connection refused): check "
@@ -920,8 +932,9 @@ class ExtensionTest {
     first.properties(DefaultConfigProperties.createFromMap(props), home(base));
     String uid = first.resource(Resource.empty()).getAttribute(id);
     Path dir = first.setupForTest().stateDir();
-    assertTrue(dir.startsWith(base.resolve("opamp")) && dir.getParent().getFileName().toString().startsWith("checkout-"),
-        dir.toString());
+    Path stateHome = OS.MAC.isCurrentOs() ? base.resolve("Library").resolve("Application Support") : base;
+    assertEquals(stateHome.resolve("opamp"), dir.getParent().getParent());
+    assertTrue(dir.getParent().getFileName().toString().startsWith("checkout-"), dir.toString());
     if (dir.getFileSystem().supportedFileAttributeViews().contains("posix")) {
       assertEquals("rwx------", java.nio.file.attribute.PosixFilePermissions.toString(Files.getPosixFilePermissions(dir)));
     }

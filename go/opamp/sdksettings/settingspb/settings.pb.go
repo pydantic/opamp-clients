@@ -1715,6 +1715,7 @@ type AgentState struct {
 	Failing          bool                   `protobuf:"varint,17,opt,name=failing,proto3" json:"failing,omitempty"`
 	AskedUnixMs      uint64                 `protobuf:"varint,18,opt,name=asked_unix_ms,json=askedUnixMs,proto3" json:"asked_unix_ms,omitempty"`
 	AskedMonoMs      uint64                 `protobuf:"varint,19,opt,name=asked_mono_ms,json=askedMonoMs,proto3" json:"asked_mono_ms,omitempty"`
+	AuthDueMs        *uint64                `protobuf:"varint,20,opt,name=auth_due_ms,json=authDueMs,proto3,oneof" json:"auth_due_ms,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1878,6 +1879,13 @@ func (x *AgentState) GetAskedUnixMs() uint64 {
 func (x *AgentState) GetAskedMonoMs() uint64 {
 	if x != nil {
 		return x.AskedMonoMs
+	}
+	return 0
+}
+
+func (x *AgentState) GetAuthDueMs() uint64 {
+	if x != nil && x.AuthDueMs != nil {
+		return *x.AuthDueMs
 	}
 	return 0
 }
@@ -3704,7 +3712,7 @@ const file_opamp_sdk_v1_settings_proto_rawDesc = "" +
 	"\n" +
 	"\x06NOTICE\x10\x02\x12\b\n" +
 	"\x04WARN\x10\x03\x12\t\n" +
-	"\x05ERROR\x10\x04\"\xe6\x05\n" +
+	"\x05ERROR\x10\x04\"\x9b\x06\n" +
 	"\n" +
 	"AgentState\x12&\n" +
 	"\x04host\x18\x01 \x01(\v2\x12.opamp.sdk.v1.HostR\x04host\x12\x1b\n" +
@@ -3726,9 +3734,11 @@ const file_opamp_sdk_v1_settings_proto_rawDesc = "" +
 	"\x04ever\x18\x10 \x01(\bR\x04ever\x12\x18\n" +
 	"\afailing\x18\x11 \x01(\bR\afailing\x12\"\n" +
 	"\rasked_unix_ms\x18\x12 \x01(\x04R\vaskedUnixMs\x12\"\n" +
-	"\rasked_mono_ms\x18\x13 \x01(\x04R\vaskedMonoMsB\x15\n" +
+	"\rasked_mono_ms\x18\x13 \x01(\x04R\vaskedMonoMs\x12#\n" +
+	"\vauth_due_ms\x18\x14 \x01(\x04H\x02R\tauthDueMs\x88\x01\x01B\x15\n" +
 	"\x13_refresh_at_unix_msB\x16\n" +
-	"\x14_refresh_due_mono_ms\"\xa8\x01\n" +
+	"\x14_refresh_due_mono_msB\x0e\n" +
+	"\f_auth_due_ms\"\xa8\x01\n" +
 	"\fExportCounts\x122\n" +
 	"\x06traces\x18\x01 \x01(\v2\x1a.opamp.sdk.v1.SignalCountsR\x06traces\x124\n" +
 	"\ametrics\x18\x02 \x01(\v2\x1a.opamp.sdk.v1.SignalCountsR\ametrics\x12.\n" +

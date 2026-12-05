@@ -15,8 +15,9 @@ from ._proto.opamp.core.v1 import core_pb2
 from ._proto.opamp.core.v1.core_pb2 import (Header, SetupHints, SetupIdentified, SetupIdentity, SetupInCode,
                                             SetupStart, SetupStarted, Variable)
 
-__all__ = ["LOCK_FILE", "UID_FILE", "Header", "SetupHints", "SetupIdentified", "SetupIdentity", "SetupInCode",
-           "SetupStart", "SetupStarted", "Variable", "identify", "start", "unavailable"]
+__all__ = ["LOCK_FILE", "OFF_ERROR", "OFF_WARN", "UID_FILE", "Header", "SetupHints", "SetupIdentified",
+           "SetupIdentity", "SetupInCode", "SetupStart", "SetupStarted", "Variable", "identify", "start",
+           "unavailable"]
 
 #: The files in a state directory's slot: the lock a process holds while it runs, and the UID.
 LOCK_FILE = "lock"
@@ -28,6 +29,8 @@ OS_WINDOWS = core_pb2.SETUP_OS_WINDOWS
 UID_MADE = core_pb2.SETUP_UID_FROM_MADE
 UID_SAVED = core_pb2.SETUP_UID_FROM_SAVED
 UID_GIVEN = core_pb2.SETUP_UID_FROM_GIVEN
+OFF_WARN = core_pb2.SETUP_OFF_LEVEL_WARN
+OFF_ERROR = core_pb2.SETUP_OFF_LEVEL_ERROR
 
 
 def unavailable() -> str | None:

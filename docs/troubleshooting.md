@@ -31,9 +31,10 @@ The warning names the endpoint, what went wrong, and what to check. It comes onc
 failures; the client keeps trying in the background, and the SDK keeps its current settings
 meanwhile. Once it's back you see `connected to ... again`.
 
-| The warning says | Means | Do |
+| The log says | Means | Do |
 |---|---|---|
-| `(HTTP 401)` or `(HTTP 403)`: `the server refused this agent's credentials: check OTEL_OPAMP_HEADERS` | the key is wrong, expired or revoked | Check the header is `Authorization=Bearer%20<key>`, with the space percent-encoded. Get a new key from the server if it was revoked or has expired. |
+| `Fleet connection key rejected (HTTP 401)` or `(HTTP 403)` (at ERROR, repeated on failed retries at least a minute apart) | the key is wrong, expired or revoked | Check `OTEL_OPAMP_TOKEN` (if set) or `OTEL_OPAMP_HEADERS` (`Authorization=Bearer%20<key>`, with the space percent-encoded). Get a new key from the server if it was revoked or has expired. |
+| at start (ERROR): `OTEL_OPAMP_TOKEN is empty or malformed` or `... contains an empty or malformed Bearer credential` | the configured key is blank or contains whitespace / control characters | Set `OTEL_OPAMP_TOKEN` to the raw key (or `OTEL_OPAMP_HEADERS` to `Authorization=Bearer%20<key>`). Until then the SDK runs unmanaged. |
 | `(HTTP 404)`: `nothing serves OpAMP at that path: check OTEL_OPAMP_ENDPOINT` | the host answered, but not at that path | Use the endpoint exactly as the server gives it (it usually ends in `/v1/opamp`). |
 | `(connection refused)`, a DNS error, or a timeout: `check OTEL_OPAMP_ENDPOINT and that the server is up` | nothing answered | Check the host and port, and that the network (a firewall, an egress policy) lets the process reach it. Behind a proxy, set `HTTPS_PROXY` ([sdks.md](sdks.md) says how each language reads it). |
 | a certificate error | the server's certificate isn't trusted | Behind a TLS-inspecting proxy, give the proxy's CA (each client's TLS options, or the Supervisor's `--ca-file`). |
