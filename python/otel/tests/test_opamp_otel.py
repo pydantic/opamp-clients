@@ -1798,10 +1798,14 @@ def test_the_off_switch_table_through_configure(case):
     {"OTEL_OPAMP_TOKEN": ""},
     {"OTEL_OPAMP_TOKEN": "  "},
 ])
-def test_invalid_bearer_is_rejected_at_setup(values, monkeypatch, capsys):
-    monkeypatch.setattr(logging.getLogger(), "handlers", [])
+def test_invalid_bearer_is_rejected_at_setup(values, monkeypatch, caplog, capsys):
+    with caplog.at_level(logging.WARNING, logger="logfire_fleet_otel"):
+        assert Setup.from_env({"OTEL_OPAMP_ENDPOINT": "http://s", **values}) is None
+    assert [r.levelno for r in caplog.records] == [logging.ERROR]
+    assert caplog.messages[0].startswith("OpAMP: ")
+    monkeypatch.setattr(logging.getLogger(), "handlers", [logging.NullHandler()])
     assert Setup.from_env({"OTEL_OPAMP_ENDPOINT": "http://s", **values}) is None
-    assert capsys.readouterr().err.startswith("ERROR OpAMP: ")
+    assert capsys.readouterr().err.startswith("OpAMP: ")
 
 
 def test_raw_token_overrides_only_authorization():
@@ -1809,3 +1813,6 @@ def test_raw_token_overrides_only_authorization():
                             "OTEL_OPAMP_TOKEN": "literal%20key",
                             "OTEL_OPAMP_HEADERS": "authorization=Bearer%20old,X-Tenant=blue"})
     assert setup.headers == {"Authorization": "Bearer literal%20key", "X-Tenant": "blue"}
+    trimmed = Setup.from_env({"OTEL_OPAMP_ENDPOINT": "http://s", "OTEL_OPAMP_STATE_DIR": "none",
+                              "OTEL_OPAMP_TOKEN": "literal%20key\n"})
+    assert trimmed.headers == {"Authorization": "Bearer literal%20key"}

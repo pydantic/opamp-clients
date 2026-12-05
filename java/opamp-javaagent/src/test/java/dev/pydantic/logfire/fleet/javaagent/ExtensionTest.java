@@ -735,7 +735,11 @@ class ExtensionTest {
         "otel.opamp.headers", "authorization=Bearer%20old,X-Tenant=blue");
     assertEquals(Map.of("Authorization", "Bearer raw%20key", "X-Tenant", "blue"),
         setupFrom(props, Map.of("OTEL_OPAMP_TOKEN", "raw%20key")).headers());
-    assertNull(setupFrom(props, Map.of("OTEL_OPAMP_TOKEN", "")));
+    assertEquals(Map.of("Authorization", "Bearer raw%20key", "X-Tenant", "blue"),
+        setupFrom(props, Map.of("OTEL_OPAMP_TOKEN", "raw%20key\n")).headers());
+    List<String> said = logged(Level.WARNING, () -> assertNull(setupFrom(props, Map.of("OTEL_OPAMP_TOKEN", ""))));
+    assertEquals(1, said.size(), said.toString());
+    assertTrue(said.get(0).startsWith("SEVERE OpAMP: otel.opamp.token "), said.toString());
   }
 
   @Test

@@ -86,12 +86,7 @@ class _LastResort(logging.Handler):
                         and not type(h).__module__.startswith("opentelemetry.")):
                     return
             logger = logger.parent if logger.propagate else None
-        if record.levelno < logging.ERROR:
-            (logging.lastResort or logging.StreamHandler(sys.stderr)).handle(record)
-            return
-        handler = logging.StreamHandler(sys.stderr)
-        handler.setFormatter(logging.Formatter("%(levelname)s %(message)s"))
-        handler.handle(record)
+        (logging.lastResort or logging.StreamHandler(sys.stderr)).handle(record)
 
 
 _log.addHandler(_LastResort(logging.WARNING))
@@ -292,10 +287,11 @@ class Setup:
                 warning = "heartbeat_interval" + warning[len("OTEL_OPAMP_HEARTBEAT_INTERVAL"):]
             _log.warning("OpAMP: %s", warning)
         if started.off:
-            # Turned off by a variable (said once, here); off for want of an endpoint says nothing.
+            # Turned off by a variable, missing scheme, or bad credentials (said once, here); off
+            # for want of an endpoint says nothing.
             if started.off_reason:
-                _log.log(logging.WARNING if started.off_reason.startswith("off, as ") else logging.ERROR,
-                         "OpAMP: %s", started.off_reason)
+                level = logging.ERROR if started.off_level == setup.OFF_ERROR else logging.WARNING
+                _log.log(level, "OpAMP: %s", started.off_reason)
             return None
         scheme = started.endpoint.partition("://")[0].lower()
         if scheme not in ("http", "https", "ws", "wss"):

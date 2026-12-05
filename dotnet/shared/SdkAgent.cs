@@ -77,17 +77,17 @@ internal sealed record Server(
     /// with a warning. An endpoint that isn't a URL throws. Without <paramref name="switches"/>
     /// the switches aren't read: the hosting package reads them with its options (FromOptions).
     /// </summary>
-    public static Server? FromEnv(Func<string, string?> getenv, Action<string> warn, bool switches = true) =>
-        FromCore(Start(getenv, only: switches ? null : Settings), warn);
+    public static Server? FromEnv(Func<string, string?> getenv, Action<string> warn, bool switches = true, Action<string>? error = null) =>
+        FromCore(Start(getenv, only: switches ? null : Settings), warn, error);
 
     /// <summary>
     /// The hosting package's options, given in code (what the configuration and the variables said
     /// is in them already): the endpoint, headers, state directory and interval, named as its
     /// settings. Null: no endpoint, or OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED turns OpAMP off
-    /// whatever the options say (said, through <paramref name="warn"/>).
+    /// whatever the options say (said, through <paramref name="warn"/> or <paramref name="error"/>).
     /// </summary>
     public static Server? FromOptions(Uri? endpoint, IDictionary<string, string> headers, string? stateDir, TimeSpan? heartbeat,
-        Func<string, string?> getenv, Action<string> warn, string endpointName, string headersName, string heartbeatName)
+        Func<string, string?> getenv, Action<string> warn, string endpointName, string headersName, string heartbeatName, Action<string>? error = null)
     {
         var start = Start(getenv, only: Others);
         start.Code = new SetupInCode
@@ -113,7 +113,7 @@ internal sealed record Server(
             start.Code.HeartbeatMs = (long)h.TotalMilliseconds;
         }
 
-        return FromCore(start, warn);
+        return FromCore(start, warn, error);
     }
 
     /// <summary>The Setup call's start: the variables, this OS, the program and the working directory.</summary>
@@ -148,7 +148,7 @@ internal sealed record Server(
         return start;
     }
 
-    private static Server? FromCore(SetupStart start, Action<string> warn)
+    private static Server? FromCore(SetupStart start, Action<string> warn, Action<string>? error = null)
     {
         var s = OpAmpSetup.Start(start);
         foreach (var w in s.Warnings)
@@ -158,11 +158,18 @@ internal sealed record Server(
 
         if (s.Off)
         {
-            // Turned off by a variable, or an endpoint without a scheme refused (said once, here); off for
-            // want of an endpoint says nothing.
+            // Turned off by a variable, missing scheme, or bad credentials (said once, here); off
+            // for want of an endpoint says nothing.
             if (s.OffReason.Length > 0)
             {
-                warn(s.OffReason);
+                if (s.OffLevel == SetupOffLevel.Error)
+                {
+                    (error ?? warn)(s.OffReason);
+                }
+                else
+                {
+                    warn(s.OffReason);
+                }
             }
 
             return null;

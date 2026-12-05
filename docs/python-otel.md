@@ -33,7 +33,8 @@ opentelemetry-instrument python app.py
 | `OTEL_OPAMP_DISABLED` | `true` turns OpAMP off: no client starts, whatever else is given (the endpoint given to `configure()` too), and the SDK runs on its own settings. This is the way to take an application off the server in an incident: set it and restart, no deploy. One warning says so (`OpAMP: off, as OTEL_OPAMP_DISABLED=true says: no OpAMP client is started, whatever the code gives`). `false` or blank leaves it to the rest; any other value (`1`, `yes`) is taken as `true`, and the warning says how to write it. |
 | `OTEL_SDK_DISABLED` | OpenTelemetry's own: `true` turns OpAMP off too, read as `OTEL_OPAMP_DISABLED` is (here `1` is taken as `true` as well). What the SDK does with it is upstream's. |
 | `OTEL_OPAMP_ENDPOINT` | The OpAMP server: `http(s)://.../v1/opamp` polls, `ws(s)://...` keeps a connection open. Without it the package does nothing beyond the upstream distro's defaults. |
-| `OTEL_OPAMP_HEADERS` | Headers for every request, as `OTEL_EXPORTER_OTLP_HEADERS`: `name=value,...`, values percent-encoded. The key the server gave you goes here. |
+| `OTEL_OPAMP_HEADERS` | Headers for every request, as `OTEL_EXPORTER_OTLP_HEADERS`: `name=value,...`, values percent-encoded. The key the server gave you goes here unless `OTEL_OPAMP_TOKEN` is set. An empty or malformed `Bearer` credential stops OpAMP from starting, at ERROR. |
+| `OTEL_OPAMP_TOKEN` | Raw Fleet connection key, sent as `Authorization: Bearer <key>`. Edge ASCII whitespace (such as a trailing newline from a secret file) is trimmed. It replaces only the `Authorization` header from `OTEL_OPAMP_HEADERS` and preserves other headers. Headers given to `configure()` win over both. An empty or malformed token stops OpAMP from starting, at ERROR. |
 | `OTEL_OPAMP_STATE_DIR` | Where to keep state across restarts: the instance UID, the settings for the next start, the client's own state (written readable by the application's user only). Without it, the package keeps one of the user's own, one per process of the program running at once ([default-state-dir.md](default-state-dir.md)); `none` turns that off, and then each start is a new instance and settings that take effect at the next start are refused. Processes given the same directory (workers a server starts, a child process) each keep their own identity: the first takes the directory, the others numbered folders in it ([default-state-dir.md](default-state-dir.md#a-directory-named)). |
 | `OTEL_OPAMP_HEARTBEAT_INTERVAL` | How often to check in until the server offers an interval (default 30 s): milliseconds, or `30s`, `2m`. A value it can't read is warned about and the default used; longer than a day is a day; it never stops the application. |
 
@@ -56,21 +57,23 @@ answered as done ([the host](sdk-settings.md#the-host)). The package logs a warn
 The package says so on the `logfire_fleet_otel` logger. When the client first reaches the server it logs,
 at INFO, `OpAMP: connected to https://opamp.example.com/v1/opamp; this SDK is managed as checkout,
 instance <uid>`. That line reaches stderr even with INFO off, unless the application has logging
-handlers of its own, so a working SDK never looks like one that isn't loaded. When it can't, it logs one WARNING per run of failures, with what to check:
+handlers of its own, so a working SDK never looks like one that isn't loaded. When the server rejects credentials (HTTP 401 or 403), it logs an ERROR on the first rejection and
+on failed retries at least a minute apart until it connects again:
 
 ```
-OpAMP: can't reach https://opamp.example.com/v1/opamp (HTTP 401): the server refused this agent's
-credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Retrying in the background;
-the SDK keeps its current settings meanwhile
+OpAMP: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background
 ```
 
-and at INFO, `connected to ... again` once it's back. The warning names what to check as it was
-given: with the headers given to `configure()`, it says `check the headers given to configure()`,
-and likewise for the endpoint. The endpoint is logged without user info or a query string. An
-endpoint without a scheme is refused at start: no OpAMP client starts, the SDK runs unmanaged, and the warning says why. Warnings reach stderr even
-when the only handler on the root logger is OpenTelemetry's (with
-`OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED=true`), where Python would otherwise only export
-them as log records; a handler of the application's own shows them instead, once.
+For other reachability failures, it logs one WARNING per run of failures, with what to check, and
+logs `connected to ... again` once it's back. The message names what to check as it was given: with
+`OTEL_OPAMP_TOKEN`, it says `check OTEL_OPAMP_TOKEN`; with the headers given to `configure()`, it
+says `check the headers given to configure()`, and likewise for the endpoint. The endpoint is logged
+without user info or a query string. An endpoint without a scheme is refused at start: no OpAMP
+client starts, the SDK runs unmanaged, and the warning says why (empty or malformed credentials are
+refused at start at ERROR). Warnings and errors reach stderr even when the only handler on the root
+logger is OpenTelemetry's (with `OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED=true`) or a
+`NullHandler`, where Python would otherwise drop or only export them; a handler of the application's
+own shows them instead, once.
 
 ## In code: `configure()`
 
@@ -104,7 +107,7 @@ and with neither it is the default:
 | Argument | In place of | Takes |
 |---|---|---|
 | `endpoint` | `OTEL_OPAMP_ENDPOINT` | A URL, as the variable. Enough on its own to put the SDK under the server; with no endpoint from either it is upstream's distro and configurator, unmanaged. |
-| `headers` | `OTEL_OPAMP_HEADERS` | A mapping of names to values, sent as given (not percent-decoded). It replaces the variable's headers, it isn't merged with them: `{}` is none at all. |
+| `headers` | `OTEL_OPAMP_HEADERS`, `OTEL_OPAMP_TOKEN` | A mapping of names to values, sent as given (not percent-decoded). It replaces both variables' headers, it isn't merged with them: `{}` is none at all. |
 | `state_dir` | `OTEL_OPAMP_STATE_DIR` | A directory (`str` or a path), or `"none"` for none, not even the default one. |
 | `heartbeat_interval` | `OTEL_OPAMP_HEARTBEAT_INTERVAL` | Seconds (`0.5`, `30`), a `timedelta`, or a string as the variable (`"30s"`, `"2m"`, `"1500"` for milliseconds). |
 

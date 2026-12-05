@@ -123,6 +123,7 @@ import {
   type SetupHints,
   SetupHeaderSchema,
   SetupInCodeSchema,
+  SetupOffLevel,
   SetupOs,
   SetupIdentitySchema,
   SetupStartSchema,
@@ -510,8 +511,12 @@ export function setupFromEnv(env: NodeJS.ProcessEnv = process.env, code: Options
   }
   for (const w of s.warnings) say.warn(`OpAMP: ${w}`);
   if (s.off) {
-    // Turned off by a variable (said once, here); off for want of an endpoint says nothing.
-    if (s.offReason) say.warn(`OpAMP: ${s.offReason}`);
+    // Turned off by a variable, missing scheme, or bad credentials (said once, here); off for want
+    // of an endpoint says nothing.
+    if (s.offReason) {
+      if (s.offLevel === SetupOffLevel.ERROR) say.error(`OpAMP: ${s.offReason}`);
+      else say.warn(`OpAMP: ${s.offReason}`);
+    }
     return undefined;
   }
   // The settings layer only once there is a server: an application without one never loads it.

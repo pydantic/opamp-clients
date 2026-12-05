@@ -35,6 +35,9 @@ public sealed class OpAmpOptions
     /// <summary>What the configuration had that couldn't be read, and was the default instead: said once there is a logger.</summary>
     internal List<string> Warnings { get; } = [];
 
+    /// <summary>Why the configuration stopped OpAMP from starting: said once there is a logger.</summary>
+    internal List<string> Errors { get; } = [];
+
     /// <summary>Why the configured endpoint couldn't be used, if it couldn't: then nothing is managed.</summary>
     internal string? UnusableEndpoint { get; set; }
 }

@@ -1,12 +1,5 @@
 # Connection-settings offers
 
-Set `OTEL_OPAMP_TOKEN` to the raw Fleet connection key. The SDK sends it as a Bearer credential.
-It replaces the Authorization entry in `OTEL_OPAMP_HEADERS` and preserves other headers.
-Headers supplied in code take precedence over both environment variables. An empty token or
-malformed Bearer credential prevents Fleet from starting. HTTP 401 and 403 responses report a
-rejected key at ERROR, repeated on the next failed attempt after a minute.
-
-
 How the core handles a server's offer of new OpAMP connection settings (the spec's
 "OpAMP Connection Setting Offer Flow"), and what each client does for it.
 

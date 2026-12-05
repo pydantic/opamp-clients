@@ -264,7 +264,16 @@ func TestSamplerFromEnv(t *testing.T) {
 		{"parentbased_always_off", ""}:      "ParentBased{root:AlwaysOffSampler,",
 		{"jaeger_remote", ""}:               "ParentBased{root:AlwaysOnSampler,",
 	} {
-		got := samplerFromEnv(env(map[string]string{"OTEL_TRACES_SAMPLER": vars[0], "OTEL_TRACES_SAMPLER_ARG": vars[1]})).Description()
+		got := samplerFromEnv(func(k string) string {
+			switch k {
+			case "OTEL_TRACES_SAMPLER":
+				return vars[0]
+			case "OTEL_TRACES_SAMPLER_ARG":
+				return vars[1]
+			default:
+				return ""
+			}
+		}).Description()
 		if len(got) < len(want) || got[:len(want)] != want {
 			t.Errorf("%v: %s, want %s...", vars, got, want)
 		}
@@ -277,5 +286,17 @@ func TestServerRawTokenOverridesAuthorization(t *testing.T) {
 	s := serverFromEnv(env(vars))
 	if s == nil || s.header.Get("Authorization") != "Bearer raw%20key" || s.header.Get("X-Tenant") != "blue" {
 		t.Fatal("raw token or tenant header was lost")
+	}
+	vars["OTEL_OPAMP_TOKEN"] = "raw%20key\n"
+	if s := serverFromEnv(env(vars)); s == nil || s.header.Get("Authorization") != "Bearer raw%20key" {
+		t.Fatal("trimmed raw token was rejected")
+	}
+	said := records(t)
+	vars["OTEL_OPAMP_TOKEN"] = ""
+	if s := serverFromEnv(env(vars)); s != nil {
+		t.Fatal("empty token should turn OpAMP off")
+	}
+	if len(*said) != 1 || !strings.HasPrefix((*said)[0], "ERROR opamp: OTEL_OPAMP_TOKEN") {
+		t.Fatalf("want ERROR for empty token, got %q", *said)
 	}
 }

@@ -43,7 +43,6 @@ type Option func(*options)
 type options struct {
 	endpoint, stateDir string
 	header             map[string]string // nil: not given
-	tokenSet           bool
 	heartbeat          time.Duration     // 0: not given
 }
 
@@ -126,7 +125,7 @@ func coreLoads(unavailable func(context.Context) error) bool {
 // call), the same in every language; what is here is the I/O: reading the variables, taking a
 // slot of the default state directory, and saying the warnings. A setting it can't use is never
 // an error: the default, with a warning.
-func serverFromEnv(getenv func(string) string, opts ...Option) *server {
+func serverFromEnv(lookupEnv func(string) (string, bool), opts ...Option) *server {
 	if !coreLoads(coreUnavailable) {
 		return nil
 	}
@@ -159,7 +158,7 @@ func serverFromEnv(getenv func(string) string, opts ...Option) *server {
 	}
 	start := &opamp.SetupStart{Os: setupOS(), Program: programName(os.Args), Code: code}
 	for _, name := range setupVariables {
-		if v := getenv(name); v != "" || (name == "OTEL_OPAMP_TOKEN" && o.tokenSet) {
+		if v, ok := lookupEnv(name); ok {
 			start.Env = append(start.Env, &opamp.Variable{Name: name, Value: v})
 		}
 	}
@@ -175,9 +174,14 @@ func serverFromEnv(getenv func(string) string, opts ...Option) *server {
 		slog.Warn("opamp: " + w)
 	}
 	if s.GetOff() {
-		// Turned off by a variable (said once, here); off for want of an endpoint says nothing.
+		// Turned off by a variable, missing scheme, or bad credentials (said once, here); off for
+		// want of an endpoint says nothing.
 		if r := s.GetOffReason(); r != "" {
-			slog.Warn("opamp: " + r)
+			if s.GetOffLevel() == opamp.SetupOffError {
+				slog.Error("opamp: " + r)
+			} else {
+				slog.Warn("opamp: " + r)
+			}
 		}
 		return nil
 	}

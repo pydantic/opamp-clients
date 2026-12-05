@@ -139,8 +139,11 @@ func TestTheInstanceUIDIsKeptOrTakenFromTheResource(t *testing.T) {
 	}
 }
 
-func env(vars map[string]string) func(string) string {
-	return func(k string) string { return vars[k] }
+func env(vars map[string]string) func(string) (string, bool) {
+	return func(k string) (string, bool) {
+		v, ok := vars[k]
+		return v, ok
+	}
 }
 
 func TestWithoutAnEndpointTheSDKIsUnmanaged(t *testing.T) {

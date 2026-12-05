@@ -219,8 +219,8 @@ final class Extension {
         } catch (RuntimeException e) {
           value = null; // one it can't read: as if not given
         }
-        if (value == null && v.getKey().equals("OTEL_OPAMP_TOKEN")) {
-          value = env.get(v.getKey()); // A configured empty key must still be validated.
+        if (value == null) {
+          value = env.get(v.getKey());
         }
         variable(start, v.getKey(), value);
       }
@@ -238,10 +238,15 @@ final class Extension {
         LOG.warning("OpAMP: " + named(warning, false));
       }
       if (s.getOff()) {
-        // Turned off by a property, or an endpoint without a scheme refused (said once, here); off for
+        // Turned off by a property, missing scheme, or bad credentials (said once, here); off for
         // want of an endpoint says nothing.
         if (!s.getOffReason().isEmpty()) {
-          LOG.warning("OpAMP: " + named(s.getOffReason(), false));
+          String line = "OpAMP: " + named(s.getOffReason(), false);
+          if (s.getOffLevel() == CoreProto.SetupOffLevel.SETUP_OFF_LEVEL_ERROR) {
+            LOG.severe(line);
+          } else {
+            LOG.warning(line);
+          }
         }
         return null;
       }
@@ -263,7 +268,7 @@ final class Extension {
     }
 
     private static void variable(CoreProto.SetupStart.Builder start, String name, String value) {
-      if (value != null && (!value.isEmpty() || name.equals("OTEL_OPAMP_TOKEN"))) {
+      if (value != null) {
         start.addEnv(CoreProto.Variable.newBuilder().setName(name).setValue(value));
       }
     }

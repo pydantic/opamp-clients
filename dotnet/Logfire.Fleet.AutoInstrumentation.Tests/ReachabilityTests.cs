@@ -53,6 +53,7 @@ public class ReachabilityTests
 
     [Theory]
     [InlineData("raw%20key")]
+    [InlineData("raw%20key\n")]
     [InlineData("")]
     public void RawKeyOverridesAuthorization(string token)
     {
@@ -64,10 +65,13 @@ public class ReachabilityTests
             "OTEL_OPAMP_HEADERS" => "authorization=Bearer%20old,X-Tenant=blue",
             _ => null,
         };
-        var server = Server.FromEnv(Env, _ => { });
+        var said = new Said();
+        var server = Server.FromEnv(Env, said.Log.Warn, error: said.Log.Error);
         if (token.Length == 0)
         {
             Assert.Null(server);
+            Assert.Single(said.Lines);
+            Assert.StartsWith("Error: OTEL_OPAMP_TOKEN ", said.Lines[0], StringComparison.Ordinal);
             return;
         }
 
