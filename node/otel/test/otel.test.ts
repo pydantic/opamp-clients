@@ -1135,7 +1135,8 @@ test("a raw connection key replaces only Authorization", () => {
   assert.deepEqual(setupFromEnv(env)!.headers, { Authorization: "Bearer raw%20key", "X-Tenant": "blue" });
   assert.deepEqual(setupFromEnv({ ...env, OTEL_OPAMP_TOKEN: "raw%20key\n" })!.headers,
     { Authorization: "Bearer raw%20key", "X-Tenant": "blue" });
-  const lines = said(() => assert.ok(!setupFromEnv({ ...env, OTEL_OPAMP_TOKEN: "" })));
+  const lines = said(() => assert.ok(!setupFromEnv({ ...env, OTEL_OPAMP_TOKEN: "" }))).filter(([level]) => level !== "debug");
   assert.equal(lines.length, 1);
   assert.equal(lines[0]![0], "error");
+  assert.ok(lines[0]![1].startsWith("OpAMP: OTEL_OPAMP_TOKEN "), lines[0]![1]);
 });
