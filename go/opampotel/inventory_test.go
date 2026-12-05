@@ -120,7 +120,7 @@ func TestTheInventoryOfATypicalSetupReachesTheServer(t *testing.T) {
 	t.Setenv("OTEL_LOGS_EXPORTER", "console")
 	withBuildInfo(t, application)
 	srv, last := componentsServer(t)
-	sdk, err := setup(context.Background(), os.Getenv, WithEndpoint(srv.URL+"/v1/opamp"), WithStateDir(t.TempDir()),
+	sdk, err := setup(context.Background(), os.LookupEnv, WithEndpoint(srv.URL+"/v1/opamp"), WithStateDir(t.TempDir()),
 		WithHeartbeatInterval(50*time.Millisecond))
 	if err != nil {
 		t.Fatal(err)
