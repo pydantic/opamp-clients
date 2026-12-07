@@ -11,10 +11,15 @@ description: >
 
 # Release the SDKs, the Supervisor and the collector extension
 
-Every release here starts from a tag on `main`, and **only the maintainer (`strawgate`) pushes
-tags**: sessions get HTTP 403 on `git push` of a tag and on `POST git/refs`.
-Never work around it. Prepare the commit, then give the maintainer the exact commands. Merges here are squash
-merges only, and a merge or release needs the maintainer's own words in the thread that does it. Never open
+Every release here starts from a tag: an SDK or Go module tag on `main`, a Supervisor tag on
+`main` or on a patch branch cut from the last Supervisor tag (section 3). **Only the maintainer
+(`strawgate`) creates tags**: sessions get HTTP 403 on `git push` of a tag and on `POST git/refs`.
+Never work around it. Prepare the commit, then give the maintainer the exact command, one tag per
+call, which needs no local checkout:
+```bash
+gh api repos/pydantic/opamp-clients/git/refs -f ref=refs/tags/go/opampsupervisor/vX.Y.Z -f sha=<full-sha>
+```
+Merges here are squash merges only, and a merge or release needs the maintainer's own words in the thread that does it. Never open
 an issue in this repository; track release work where the steward skill says. Public-repo rules:
 [`steward`](../steward/SKILL.md). Core releases are not made here: see [`core-bump`](../core-bump/SKILL.md).
 
@@ -28,10 +33,17 @@ an issue in this repository; track release work where the steward skill says. Pu
 | `sdk/vX.Y.Z` | `registries.yml` | PyPI, npm, Maven Central, NuGet, each from its own environment, only once `SDK_REGISTRIES` names it |
 | `core/vX.Y.Z` | not here | the core release the lock pins; never cut by a session in this repository |
 
-The collector extension has no artifact of its own: it ships as the `go/opampextension` module
-and inside each Supervisor archive's `otelcol`. There are no installers or hosted package
-repositories yet: the deb, rpm, `.pkg` and `.msi` under `go/opampsupervisor/packaging/` are built
-and tested in CI, not published.
+The collector extension has no artifact of its own: it ships as the `go/opampextension` module.
+The Supervisor's release also carries its installers (deb, rpm, `.pkg`, `.msi`, with
+`SHA256SUMS.installers`), a Cosign signature per archive, and the container image
+`ghcr.io/pydantic/opamp-supervisor`. No apt or yum repository is hosted yet
+(`packaging/publish.sh` exists, nothing runs it).
+
+**The order across a core change**: the core's release, then the lock-bump PR here
+([`core-bump`](../core-bump/SKILL.md)), then the SDK and Supervisor releases that ship it.
+`release.yml` and `registries.yml` refuse a commit whose lock pins a core prerelease
+(`X.Y.Z-dev.N`), so while `main` pins one, an SDK release waits for the core's release, and a
+Supervisor fix ships as a patch from the last Supervisor tag (section 3).
 
 ## 2. Go modules
 
@@ -63,6 +75,30 @@ and tested in CI, not published.
 
 ## 3. Supervisor release (release.yml)
 
+### Which commit
+
+From `main` when its lock pins a core release and everything on it since the last Supervisor
+release is meant to ship. Otherwise (main pins a core prerelease, or carries changes not ready to
+ship), a patch release is cut from the last tag, as 0.10.1 to 0.10.4 were:
+
+1. Land the fix on `main` in its own PR as usual (or, when it can't merge first, in parallel).
+2. Branch from the last tag, e.g. `git switch -c claude/supervisor-X.Y.Z go/opampsupervisor/vPREV`
+   (fetch the tag first), and cherry-pick the fix. Add one commit titled
+   `Supervisor X.Y.Z: <what it fixes>` carrying the CHANGELOG section (below); its body names the
+   previous version and the PRs it takes. Nothing from this branch merges into `main`.
+3. CI runs on `main` and PRs only: dispatch it on the branch,
+   `gh api -X POST repos/pydantic/opamp-clients/actions/workflows/ci.yml/dispatches -f ref=claude/supervisor-X.Y.Z`,
+   and wait for it to pass.
+4. Hand the maintainer the `gh api .../git/refs` line above with the branch head's full SHA.
+5. After the release, a PR to `main` adds the same CHANGELOG section (below `Unreleased`; the
+   fix's own line moves out of `Unreleased` into it).
+
+The section's first line says what it is cut from and what it carries, e.g.
+"`go/opampsupervisor/vX.Y.Z`: X.Y.W and one Windows installer fix, cut from the X.Y.W tag so it
+carries nothing else from main. Same Collector and core as X.Y.0."
+
+### The workflow
+
 On a `go/opampsupervisor/v*` tag push, or `workflow_dispatch` with `version` for a tag already
 pushed (the fix when the push carried more than three tags and no event fired). Each matrix job
 checks out the tag, takes `packaging/archive.sh` from the workflow's own commit (so v0.1.0, which
@@ -86,8 +122,10 @@ tar -xzf pydantic-opamp-supervisor_0.1.0_linux_amd64.tar.gz
 Use REST (`gh api`): `gh release view` and `gh release download` go through GraphQL and get 403
 in sessions. The archives are ~42-48 MB each.
 
-After the release, the `container` job pushes `ghcr.io/pydantic/opamp-supervisor:<version>` and
-`:latest` (amd64, arm64) from the Linux archives (`packaging/container/build.sh`), signs it with
+The release also builds the installers on a matching OS (`installers-only: true` on a dispatch
+adds them to an existing release, keeping its archives) and signs each archive with Cosign
+(`<archive>.sigstore.json`). After the release, the `container` job pushes
+`ghcr.io/pydantic/opamp-supervisor:<version>` and `:latest` (amd64, arm64) from the Linux archives (`packaging/container/build.sh`), signs it with
 Cosign and attests it. CI's packages job already runs the image (`container_test.go`). Check a
 published one:
 ```bash
@@ -109,13 +147,15 @@ the ocb manifests, each `builder@vX` in CI, `archive.sh` and docs/collector.md),
 
 ## 5. SDK packages (registries.yml)
 
-Nothing has been released this way yet (no `sdk/*` tag); every manifest is at `0.1.0`. The
-workflow publishes from an `sdk/vX.Y.Z` tag on `main` only: by hand it takes no version and
+Released this way: 0.1.0 to 0.2.1 (0.2.0 renamed the packages `logfire-fleet-*`). The manifests on
+`main` stay at `0.1.0`: the workflow stamps the tag's version at release time. The workflow
+publishes from an `sdk/vX.Y.Z` tag on `main` only: by hand it takes no version and
 runs only when started from such a tag (Use workflow from: the tag). Each registry's job runs in
 its own environment (`pypi`, `npm`, `maven`, `nuget`), and uploads only once the repository
 variable `SDK_REGISTRIES` names it. Before the first release, the maintainer sets up what
 [docs/sdk-registries.md](../../../docs/sdk-registries.md#what-the-maintainer-sets-up-before-the-first-release)
-lists. In short:
+lists; it was done for 0.2.0 (all four registries publish). It matters again only for a new
+registry or a new package name. In short:
 - GitHub: the four environments, each limited to `sdk/v*` tags with a required reviewer; in
   `maven` the secrets `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `MAVEN_GPG_PRIVATE_KEY`
   and `MAVEN_GPG_PASSPHRASE`; in `nuget` the variable `NUGET_USER`; `SDK_REGISTRIES`; and a tag
@@ -155,16 +195,31 @@ Each registry takes the packages in the order they pin each other (the core, the
 what is built on the client), and a rerun skips what a registry already has, so rerunning a
 failed job is the fix for a partial upload. Maven Central takes one bundle for both artifacts.
 
-Release: merge what ships, then the maintainer pushes `git push origin sdk/vX.Y.Z` alone and
-approves each environment's deployment. Go has nothing to upload (section 2), and the Rust client
-is not published. A bad version is fixed by the next one; how to keep users off it meanwhile, per
+Release: merge what ships (with the CHANGELOG section, below), check the lock on that commit pins
+a core release, then the maintainer creates `sdk/vX.Y.Z` on it (the `gh api .../git/refs` line
+above, or `git push origin sdk/vX.Y.Z` alone) and approves each environment's deployment. Go has
+nothing to upload (section 2), and the Rust client is not published. A bad version is fixed by the next one; how to keep users off it meanwhile, per
 registry: docs/sdk-registries.md, "A bad release".
 
-## 6. Tests
+## 6. After a release
+
+- **CHANGELOG.md**: the release's lines move from `Unreleased` into `## <Package> X.Y.Z
+  (YYYY-MM-DD)` (e.g. `## Supervisor 0.10.4`, `## SDKs 0.2.1`), with a first line naming the tag
+  and the core it carries. For a release from `main`, in the PR that ships it; for a patch branch,
+  in the branch's release commit and a PR to `main` afterwards.
+- **Docs that name a version**: the Supervisor's download and image examples in
+  `docs/collector.md` and `go/opampsupervisor/packaging/README.md` move to the new version.
+- **The Logfire SDKs** take the SDK packages within a range: `logfire`'s `fleet` extra pins
+  `logfire-fleet-otel` (`>= 0.2.1, < 0.3` for 0.2.x), and `@pydantic/logfire-node` has a peer
+  range on `@pydantic/logfire-fleet-otel` (`^0.2.1`). A new minor (0.3.0) is outside both: raise
+  them in pydantic/logfire and pydantic/logfire-js once it is on the registries.
+- Check the release (sections 2, 3 above; registries: each package page shows the version).
+
+## 7. Tests
 
 ```bash
 python3 -m unittest scripts/test_sdk_release.py scripts/test_collector_release.py \
-  scripts/test_native_dist.py scripts/test_redact_mutants.py scripts/test_public_check.py   # 59 tests, ~3 s
+  scripts/test_native_dist.py scripts/test_redact_mutants.py scripts/test_public_check.py   # 75 tests, ~1 s
 ```
 
 ## Gotchas

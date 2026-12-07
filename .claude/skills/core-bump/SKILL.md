@@ -107,7 +107,7 @@ All after `fetch` (each SDK loads the fetched core). Representative runs, with t
 | Java | `cd java/opamp && mvn -q -B package -Dtest=AdversaryRawTest -Dsurefire.failIfNoSpecifiedTests=false` | ~70 s |
 | .NET | `cd dotnet && dotnet test --project Logfire.Fleet.Client.Tests` (as CI runs it; also `Logfire.Fleet.Extensions.Hosting.Tests`) | the .NET SDK download is refused in the sandbox: CI only |
 | Collector | `cd go/opampextension && go vet ./... && go test -race ./...`; same in `go/opampsupervisor` (as CI runs it) | |
-| Scripts | `python3 -m unittest scripts/test_native_dist.py scripts/test_sdk_release.py scripts/test_redact_mutants.py scripts/test_collector_release.py scripts/test_public_check.py` | 48 tests, ~2 s |
+| Scripts | `python3 -m unittest scripts/test_native_dist.py scripts/test_sdk_release.py scripts/test_redact_mutants.py scripts/test_collector_release.py scripts/test_public_check.py` | 75 tests, ~1 s |
 
 When the release changes `testdata/sdk-settings/` or `tests/shell-tables/`, run each SDK's
 settings and shell-table tests too (`python/tests/test_shell_tables.py`, `test_sdk_settings.py`,
