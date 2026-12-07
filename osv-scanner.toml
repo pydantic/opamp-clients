@@ -6,3 +6,13 @@
 # id = "GHSA-xxxx-xxxx-xxxx"
 # ignoreUntil = 2026-12-31
 # reason = "No fixed release yet; the clients never call the affected function."
+
+[[IgnoredVulns]]
+id = "GHSA-vf52-ppm4-c35w"
+ignoreUntil = 2027-01-31
+reason = """go/opampsupervisor's confighttp and configgrpc (zstd decoding without a window limit, \
+fixed in v1.71.0). The Supervisor serves no OTLP: its only server is the opt-in healthcheck \
+endpoint (off unless `healthcheck` sets a port, and no packaged config does), and configgrpc is \
+linked only by the e2e tests' testbed. The fix needs the forks' port to contrib v0.165.0 or \
+later, which moves every Collector pin together. The Collector the packages ship is moved to \
+otelcol-contrib v0.166.0 (packaging/contrib.json), which has the fix."""
