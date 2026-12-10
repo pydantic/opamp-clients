@@ -19,46 +19,6 @@ and date. Tests, CI and docs alone don't need a line.
 
 ## Unreleased
 
-### Breaking
-
-- Python, Node.js, Java, .NET: the clients do only what every SDK uses. The server's packages
-  and downloads, custom messages, server commands and renewed auth headers are gone from them;
-  platform mode and connection settings stay (#129).
-- Go: `go/opamp` is the SDK client and does the same. What only the Supervisor and the Collector's
-  extension use moved to the new package `go/opamp/collector`: `AuthHeader`, `AcceptPackages`,
-  `MaxPackageBytes`, `DownloadTimeout`, `NoSpliceDownloads`, `Status.CustomCapabilities`,
-  `SetCustomCapabilities`, `SendCustomMessage`, `PackageInstalled`, `PackageRemoved`,
-  `FailedForNow`, `FailedLeavingUnknown`, and the kinds `Command`, `CustomMessage`,
-  `ServerCustomCapabilities`, `CustomMessageNotSent`, `InstallPackage`, `RemovePackage`. Its types
-  embed package `opamp`'s, so code that used them switches the import and the type names (#129).
-- Go, Python, Node.js, Java, .NET: the SDK settings an earlier release kept itself
-  (`sdk-settings.json` in the state directory) are no longer read at start. The settings to start
-  with are the config the client kept applied; a state directory with only the old file starts
-  with the SDK's own settings until the server sends a config (#129).
-- Go, Java, .NET: an HTTP client of the application's no longer switches the client to platform
-  mode silently. Platform mode is an advanced option and must be named (`Mode: opamp.ModePlatform`,
-  `mode(OpampClient.Mode.PLATFORM)`, `Mode = OpAmpMode.Platform`); an HTTP client without it is
-  refused at start, saying what to set (#109).
-- Go: the `go/logfirepolicyprocessor` module is gone; its last release is v0.2.0 (#80).
-- Go, Python, Node.js, Java, .NET: an OpAMP endpoint without a scheme (`opamp.example.com/v1/opamp`)
-  is refused. OpAMP stays off, the SDK runs unmanaged, and the core's warning names the setting.
-  Add `https://` or `wss://`. On core 0.12.0, which the clients now pin (#92).
-- Go, Python, Node.js, Java, .NET: the SDK policy governs every exporter the SDK exports through,
-  not just the ones the integration builds: the console, a processor added later, another
-  plugin's OTLP exporter, the Logfire SDK's console and OTLP exporters. A policy that was FAILED or
-  set aside because another exporter was there is now APPLIED and in force on all of them, and one
-  decision per span or log record holds for every exporter it reaches (one rate cap budget per
-  process). What the gates can't reach (a processor that holds its own exporter, a pulled metric
-  reader, a global provider of the application's own, a non-OTLP exporter in .NET) is reported
-  ungoverned instead of narrowing what the SDK declares: `gated: false` in the inventory and the
-  status `ungoverned`, healthy, in export health. Only another sampler in place of the SDK's still
-  leaves the sampler's controls undeclared.
-- Go, Python, Node.js, Java, .NET: an exporter's inventory key is its identity, its name and
-  `@host:port` where it sends somewhere known (`otlp@api.honeycomb.io:443`), with the metadata
-  `destination` (`scheme://host:port`, never a path or credentials); a server that read `otlp`
-  reads `otlp@...`. Export health lists every exporter under its signal, `governed` or
-  `ungoverned`. Needs core 0.15.0.
-
 ### Added
 
 - Supervisor: `opampsupervisor status` says whether the server has taken this host since it
@@ -72,17 +32,9 @@ and date. Tests, CI and docs alone don't need a line.
   `--restricted`, settings that send the Collector's own telemetry to an endpoint the policy
   doesn't allow were refused with an error line at each connection and nothing else said so; the
   status says it now, and the same refusal is logged at error once, then at debug (#150).
-- Go: `Client.Standing()` and `Client.StandingChanged()`: in platform mode, whether the server took
-  the agent, the credentials it offered it and why none is in use, and its last error response and
-  wait. `Config.KeepUnreached` keeps an agent on an offered credential whose endpoint couldn't be
-  reached. It tells a server that took the agent from one that took the connection and closed it
-  unanswered, or that only offers credentials it then refuses (#160).
 - Supervisor: `opampsupervisor status` says how the enrollment of a host the server doesn't take
   goes (`enrollment` in `--json`): the credentials offered, why none is in use, and when the host
   tries again. It exits 1 then, and `--wait --require-accepted` doesn't wait past it (#160).
-- Go: `Client.UsedIssued()`, whether the latest request or connection was made with credentials a
-  server issued rather than the configured ones (platform mode), and `Client.SaveError()` with
-  `Client.Saves()`, why the last save of the state failed (#150).
 - Supervisor: `opampsupervisor status` says when the client's state can't be saved (`save_error` in
   `--json`), and exits 1: a restart would lose the host's credentials (#150).
 - Supervisor installers: the uninstall helpers (Linux, macOS, Windows) tell the server the host is
@@ -91,10 +43,6 @@ and date. Tests, CI and docs alone don't need a line.
   the server was told, and the removal goes on either way. Told, the host's saved identity and
   credentials go, and a reinstall enrolls it as a new host. It needs a server with
   `POST /v1/fleet/installations/self/uninstall/` (#157).
-- Go: `opamp.Client.Do` sends a request to the server's origin with the client's connection (TLS,
-  proxy) and the headers it sends the server, so an application can tell the server something
-  outside OpAMP without holding the credentials; `opamp.ErrNoServer` before the client has
-  reached it (platform mode only) (#157).
 - Supervisor: the agent description reports `pydantic.fleet.host_key`, a UUID derived from the
   host's machine ID as systemd derives an application-specific one (on Linux,
   `systemd-id128 machine-id --app-specific=c8fe2a9e-5d40-4615-8f88-fd606391a0ca --uuid`; the
@@ -109,54 +57,32 @@ and date. Tests, CI and docs alone don't need a line.
   receiver, processor (`batch` too) and exporter takes in and passes on. A Prometheus reader of
   those metrics fails when a component is in more than one pipeline (packaging/README.md,
   "Pipeline item counts") (#120).
-- Go: an install's or a removal's error can say how it failed: `opamp.FailedForNow(err)` (an
-  outage or a timeout: not reported failed, and tried again after a wait) or
-  `opamp.FailedLeavingUnknown(err)` (reported failed, and what the agent has is uncertain), with
-  `opamp.IsFailedForNow` and `opamp.IsFailedLeavingUnknown` to read them. A plain error fails the
-  version for good, as before (#81).
 
 ### Changed
 
 - Supervisor: a Supervisor without `agent::remote_config_policy` says once at start, at info,
   that the remote config is unrestricted, and how to limit it (`--restricted` on the enrollment
   helpers). It was a warning at each start, though it is the default and nothing is wrong (#163).
-- Go, Python, Node.js, Java, .NET: every SDK runs the settings layer's agent flow, so what an
-  SDK does around a policy is the same in each language: when debug mode ends, when export health
-  is sent, and the lines it logs about reaching the server (#129).
-- Go, Python, Node.js, Java, .NET, the Supervisor: on core 0.17.0, which the clients now pin. Core
-  0.15.0 decides which exporters the SDK policy governs and how each is named (#109); 0.16.0 names
-  the generated Java and .NET types after Logfire Fleet (#126); 0.17.0 carries only what every SDK
-  uses (#129). In 0.17.0 an empty or malformed `Authorization: Bearer` header (one word only:
-  `Bearer a b` is refused) turns the client off at start with an `ERROR` line instead of being sent,
-  and a server's 401 or 403 is logged at `ERROR` on the first failure and at least once a minute
-  while retries keep failing.
-- Go, Python, Node.js, Java, .NET: the name each exporter is listed under, where it sends, and the
-  warning for each ungoverned one are decided by the core's new `Exporters` call, the same in every
-  language. An OTLP exporter built from the variables now lists its signal's path under HTTP
-  (`http://localhost:4318/v1/traces`); the identity (`otlp@localhost:4318`) is unchanged. The
-  warnings read the same in every SDK. On core 0.15.0 (#109).
+- Supervisor: on core 0.17.0, which the clients now pin. Core 0.15.0 decides which exporters the SDK
+  policy governs and how each is named (#109); 0.16.0 names the generated Java and .NET types after
+  Logfire Fleet (#126); 0.17.0 carries only what every SDK uses (#129). In 0.17.0 an empty or
+  malformed `Authorization: Bearer` header (one word only: `Bearer a b` is refused) turns the client
+  off at start with an `ERROR` line instead of being sent, and a server's 401 or 403 is logged at
+  `ERROR` on the first failure and at least once a minute while retries keep failing.
 - Supervisor: `pydantic-opamp-enroll` ends with a full sentence (`Enrolled with ... The Supervisor is
   running and connected (...)`), and `status` says `Remote config  none received yet`, so a host that
   just connected and is about to get its config doesn't read as broken (#113).
-- Collector extension and Supervisor: forked from contrib v0.164.1 (the Collector's v0.164.0 modules,
+- Supervisor: forked from contrib v0.164.1 (the Collector's v0.164.0 modules,
   v1.70.0 for the stable ones), was v0.163.0. The extension takes upstream's `reports_heartbeat`
   (default true) and health attributes; the Supervisor upstream's `agent::stop_grace_period` (#105).
-- Go, Python, Node.js, Java, .NET: a state file saved by a newer core is left as it was (that run
-  saves nothing), and the client says so once with the new `state_from_newer_version`
-  notification, which every integration and the collector extension log as a warning (#92).
-- Go: `go/opampotel` needs Go 1.26 or later (Go 1.25 is out of support), to take golang.org/x/net
-  0.60.0.
-- Go: `go/opampotel` needs OpenTelemetry Go 1.47.0 or later (`otel/log` and `otel/sdk/log` 1.47.0,
-  up from 0.22.0), the first release with the fix for GHSA-q7gw-24fr-5p69 (#149).
 
 ### Fixed
 
-- Go, Python, Node.js, Java, .NET, the Supervisor: on core 0.17.0, a message could go over
-  `max_send_bytes` when the application's components hash was long, and attribute arrays and
-  key-value lists in a description or component metadata weren't counted towards nesting, so a
-  message the server couldn't decode could go out. A field that doesn't fit is now left out (the
-  application is told once), and a custom message waits for the next message rather than crowd
-  out a status field.
+- Supervisor: on core 0.17.0, a message could go over `max_send_bytes` when the application's
+  components hash was long, and attribute arrays and key-value lists in a description or component
+  metadata weren't counted towards nesting, so a message the server couldn't decode could go out. A
+  field that doesn't fit is now left out (the application is told once), and a custom message waits
+  for the next message rather than crowd out a status field.
 - Supervisor: a host whose own credential the server offers and then refuses (it keeps the host's
   identity for another enrollment, say) went back to its enrollment token at once and every time,
   was offered another credential each time (18 connections in 14 seconds, to the server's limit of
@@ -261,6 +187,136 @@ and date. Tests, CI and docs alone don't need a line.
 - Supervisor on Linux and macOS: the command `pydantic-opamp-uninstall` prints for deleting the
   kept data begins with `sudo`. As printed it failed with "Permission denied" for anyone but root.
   (#148)
+- Supervisor: stopping the Collector no longer races a restart. When the Collector exited just
+  as the stop's kill deadline passed, the deadline's goroutine read the command a restart was
+  replacing, and could have killed the new Collector. It now signals the process it was stopping
+  (#124).
+- Supervisor: on core 0.14.0, which the clients now pin. A WebSocket connection given up after the
+  server said nothing for two heartbeat intervals now says goodbye first (`agent_disconnect`), as
+  every other close the client makes does; before, the server saw it end without one.
+- Supervisor: on core 0.13.0 (#104). Over WebSocket, a connection the server has said nothing on for two heartbeat intervals
+  (60 s with heartbeats off) is given up and made again, as after a drop, with a
+  `ConnectFailed`; before, a client behind a proxy that lost its upstream could stay on a dead
+  link for hours. Telemetry settings the application refused are offered to it again when the
+  server sends them again (once per connection), and after a restart the client starts from the
+  settings it last applied and keeps reporting the refusal.
+
+### Security
+
+- Dependencies with known advisories updated: OpenTelemetry Go 1.47.0 (`go/opampotel` and the Go
+  examples; `otel/sdk/log` 1.47.0 in the Supervisor and the Collector extension), for
+  GHSA-q7gw-24fr-5p69, and OpenTelemetry Python 1.45.2 (`python/otel`'s lock, for its tests), for
+  GHSA-mf5v-w3w3-f6cg (#149).
+- Supervisor: the packages, archives and container image carry otelcol-contrib v0.166.0 (was
+  v0.164.0), past the fix for GHSA-vf52-ppm4-c35w: the OTLP receivers decoded zstd without a
+  window limit, so a request of a few bytes could make the Collector allocate about 0.5 GiB
+  (unauthenticated over gRPC). Signatures of all six archives checked with `cosign verify-blob`.
+
+## SDKs 0.3.0 and Go modules 0.3.0 (2026-12-10)
+
+`sdk/v0.3.0` for Python, Node.js, Java and .NET, and `go/v0.3.0`, `go/opampotel/v0.3.0` and
+`go/opampextension/v0.3.0`, on core 0.17.0.
+
+### Breaking
+
+- Python, Node.js, Java, .NET: the clients do only what every SDK uses. The server's packages
+  and downloads, custom messages, server commands and renewed auth headers are gone from them;
+  platform mode and connection settings stay (#129).
+- Go: `go/opamp` is the SDK client and does the same. What only the Supervisor and the Collector's
+  extension use moved to the new package `go/opamp/collector`: `AuthHeader`, `AcceptPackages`,
+  `MaxPackageBytes`, `DownloadTimeout`, `NoSpliceDownloads`, `Status.CustomCapabilities`,
+  `SetCustomCapabilities`, `SendCustomMessage`, `PackageInstalled`, `PackageRemoved`,
+  `FailedForNow`, `FailedLeavingUnknown`, and the kinds `Command`, `CustomMessage`,
+  `ServerCustomCapabilities`, `CustomMessageNotSent`, `InstallPackage`, `RemovePackage`. Its types
+  embed package `opamp`'s, so code that used them switches the import and the type names (#129).
+- Go, Python, Node.js, Java, .NET: the SDK settings an earlier release kept itself
+  (`sdk-settings.json` in the state directory) are no longer read at start. The settings to start
+  with are the config the client kept applied; a state directory with only the old file starts
+  with the SDK's own settings until the server sends a config (#129).
+- Go, Java, .NET: an HTTP client of the application's no longer switches the client to platform
+  mode silently. Platform mode is an advanced option and must be named (`Mode: opamp.ModePlatform`,
+  `mode(OpampClient.Mode.PLATFORM)`, `Mode = OpAmpMode.Platform`); an HTTP client without it is
+  refused at start, saying what to set (#109).
+- Go: the `go/logfirepolicyprocessor` module is gone; its last release is v0.2.0 (#80).
+- Go, Python, Node.js, Java, .NET: an OpAMP endpoint without a scheme (`opamp.example.com/v1/opamp`)
+  is refused. OpAMP stays off, the SDK runs unmanaged, and the core's warning names the setting.
+  Add `https://` or `wss://`. On core 0.12.0, which the clients now pin (#92).
+- Go, Python, Node.js, Java, .NET: the SDK policy governs every exporter the SDK exports through,
+  not just the ones the integration builds: the console, a processor added later, another
+  plugin's OTLP exporter, the Logfire SDK's console and OTLP exporters. A policy that was FAILED or
+  set aside because another exporter was there is now APPLIED and in force on all of them, and one
+  decision per span or log record holds for every exporter it reaches (one rate cap budget per
+  process). What the gates can't reach (a processor that holds its own exporter, a pulled metric
+  reader, a global provider of the application's own, a non-OTLP exporter in .NET) is reported
+  ungoverned instead of narrowing what the SDK declares: `gated: false` in the inventory and the
+  status `ungoverned`, healthy, in export health. Only another sampler in place of the SDK's still
+  leaves the sampler's controls undeclared.
+- Go, Python, Node.js, Java, .NET: an exporter's inventory key is its identity, its name and
+  `@host:port` where it sends somewhere known (`otlp@api.honeycomb.io:443`), with the metadata
+  `destination` (`scheme://host:port`, never a path or credentials); a server that read `otlp`
+  reads `otlp@...`. Export health lists every exporter under its signal, `governed` or
+  `ungoverned`. Needs core 0.15.0.
+
+### Added
+
+- Python, Node.js, Go, Java, .NET: `OTEL_OPAMP_TOKEN` (`otel.opamp.token` in Java), a raw Fleet
+  connection key, sent as `Authorization: Bearer <key>`. Whitespace around it is trimmed; an empty
+  key, or one with inner whitespace, control or non-ASCII characters, turns the client off at start
+  with an `ERROR` line. It replaces only the `Authorization` header of `OTEL_OPAMP_HEADERS`; headers
+  given in code replace both (#165).
+- Go: `Client.Standing()` and `Client.StandingChanged()`: in platform mode, whether the server took
+  the agent, the credentials it offered it and why none is in use, and its last error response and
+  wait. `Config.KeepUnreached` keeps an agent on an offered credential whose endpoint couldn't be
+  reached. It tells a server that took the agent from one that took the connection and closed it
+  unanswered, or that only offers credentials it then refuses (#160).
+- Go: `Client.UsedIssued()`, whether the latest request or connection was made with credentials a
+  server issued rather than the configured ones (platform mode), and `Client.SaveError()` with
+  `Client.Saves()`, why the last save of the state failed (#150).
+- Go: `opamp.Client.Do` sends a request to the server's origin with the client's connection (TLS,
+  proxy) and the headers it sends the server, so an application can tell the server something
+  outside OpAMP without holding the credentials; `opamp.ErrNoServer` before the client has
+  reached it (platform mode only) (#157).
+- Go: an install's or a removal's error can say how it failed: `opamp.FailedForNow(err)` (an
+  outage or a timeout: not reported failed, and tried again after a wait) or
+  `opamp.FailedLeavingUnknown(err)` (reported failed, and what the agent has is uncertain), with
+  `opamp.IsFailedForNow` and `opamp.IsFailedLeavingUnknown` to read them. A plain error fails the
+  version for good, as before (#81).
+
+### Changed
+
+- Go, Python, Node.js, Java, .NET: every SDK runs the settings layer's agent flow, so what an
+  SDK does around a policy is the same in each language: when debug mode ends, when export health
+  is sent, and the lines it logs about reaching the server (#129).
+- Go, Python, Node.js, Java, .NET: on core 0.17.0, which the clients now pin. Core
+  0.15.0 decides which exporters the SDK policy governs and how each is named (#109); 0.16.0 names
+  the generated Java and .NET types after Logfire Fleet (#126); 0.17.0 carries only what every SDK
+  uses (#129). In 0.17.0 an empty or malformed `Authorization: Bearer` header (one word only:
+  `Bearer a b` is refused) turns the client off at start with an `ERROR` line instead of being sent,
+  and a server's 401 or 403 is logged at `ERROR` on the first failure and at least once a minute
+  while retries keep failing.
+- Go, Python, Node.js, Java, .NET: the name each exporter is listed under, where it sends, and the
+  warning for each ungoverned one are decided by the core's new `Exporters` call, the same in every
+  language. An OTLP exporter built from the variables now lists its signal's path under HTTP
+  (`http://localhost:4318/v1/traces`); the identity (`otlp@localhost:4318`) is unchanged. The
+  warnings read the same in every SDK. On core 0.15.0 (#109).
+- Collector extension: forked from contrib v0.164.1 (the Collector's v0.164.0 modules,
+  v1.70.0 for the stable ones), was v0.163.0. The extension takes upstream's `reports_heartbeat`
+  (default true) and health attributes; the Supervisor upstream's `agent::stop_grace_period` (#105).
+- Go, Python, Node.js, Java, .NET: a state file saved by a newer core is left as it was (that run
+  saves nothing), and the client says so once with the new `state_from_newer_version`
+  notification, which every integration and the collector extension log as a warning (#92).
+- Go: `go/opampotel` needs Go 1.26 or later (Go 1.25 is out of support), to take golang.org/x/net
+  0.60.0.
+- Go: `go/opampotel` needs OpenTelemetry Go 1.47.0 or later (`otel/log` and `otel/sdk/log` 1.47.0,
+  up from 0.22.0), the first release with the fix for GHSA-q7gw-24fr-5p69 (#149).
+
+### Fixed
+
+- Go, Python, Node.js, Java, .NET: on core 0.17.0, a message could go over `max_send_bytes` when the
+  application's components hash was long, and attribute arrays and key-value lists in a description
+  or component metadata weren't counted towards nesting, so a message the server couldn't decode
+  could go out. A field that doesn't fit is now left out (the application is told once), and a
+  custom message waits for the next message rather than crowd out a status field.
 - Python, Node.js: setting the SDK up again in one process (Python's `configure_logfire()` or
   `manage()`, Node.js's `manage()`, called a second time) keeps the instance it joined the fleet
   as. It used to start over: another instance UID (a second slot of the default state directory)
@@ -283,15 +339,11 @@ and date. Tests, CI and docs alone don't need a line.
   used to run unmanaged. Python also lets the lock go when the SDK is shut down (#138).
 - Node.js: the Logfire SDK's `configure({ fleet })` after its `shutdown()` joins Fleet again. The
   client stayed stopped, so the SDK looked managed with no client running (#135).
-- Supervisor: stopping the Collector no longer races a restart. When the Collector exited just
-  as the stop's kill deadline passed, the deadline's goroutine read the command a restart was
-  replacing, and could have killed the new Collector. It now signals the process it was stopping
-  (#124).
-- Go, Python, Node.js, Java, .NET, the Supervisor: on core 0.14.0, which the clients now pin.
+- Go, Python, Node.js, Java, .NET: on core 0.14.0, which the clients now pin.
   A WebSocket connection given up after the server said nothing for two heartbeat intervals now
   says goodbye first (`agent_disconnect`), as every other close the client makes does; before, the
   server saw it end without one.
-- Go, Python, Node.js, Java, .NET, the Supervisor: on core 0.13.0 (#104). Over WebSocket, a connection the server has said nothing on for two heartbeat intervals
+- Go, Python, Node.js, Java, .NET: on core 0.13.0 (#104). Over WebSocket, a connection the server has said nothing on for two heartbeat intervals
   (60 s with heartbeats off) is given up and made again, as after a drop, with a
   `ConnectFailed`; before, a client behind a proxy that lost its upstream could stay on a dead
   link for hours. Telemetry settings the application refused are offered to it again when the
@@ -300,6 +352,8 @@ and date. Tests, CI and docs alone don't need a line.
 
 ### Security
 
+- Go: golang.org/x/net 0.62.0 in `go/opampotel` (and the Go examples and conformance server), for
+  GO-2026-6860 and GO-2026-6866.
 - Go: `github.com/gorilla/websocket` goes to the commit the Supervisor already used
   (v1.5.4-0.20250319132907-e064f32e3674), past the fix for GO-2026-6278, in `go`,
   `go/opampextension`, `go/opampotel`, the examples and the conformance drivers (#164).
@@ -321,10 +375,6 @@ and date. Tests, CI and docs alone don't need a line.
   examples; `otel/sdk/log` 1.47.0 in the Supervisor and the Collector extension), for
   GHSA-q7gw-24fr-5p69, and OpenTelemetry Python 1.45.2 (`python/otel`'s lock, for its tests), for
   GHSA-mf5v-w3w3-f6cg (#149).
-- Supervisor: the packages, archives and container image carry otelcol-contrib v0.166.0 (was
-  v0.164.0), past the fix for GHSA-vf52-ppm4-c35w: the OTLP receivers decoded zstd without a
-  window limit, so a request of a few bytes could make the Collector allocate about 0.5 GiB
-  (unauthenticated over gRPC). Signatures of all six archives checked with `cosign verify-blob`.
 - Node.js: `@pydantic/logfire-fleet-client` takes ws 8.23.1, past GHSA-37g9-w4hg-h9qr; glob
   14.0.8 and minimatch 11.0.10 in the otel package's lockfile and the examples'.
 
