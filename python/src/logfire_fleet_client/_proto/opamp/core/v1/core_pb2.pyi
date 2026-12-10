@@ -31,6 +31,11 @@ class SetupOs(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     SETUP_OS_MACOS: _ClassVar[SetupOs]
     SETUP_OS_WINDOWS: _ClassVar[SetupOs]
 
+class SetupOffLevel(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    SETUP_OFF_LEVEL_WARN: _ClassVar[SetupOffLevel]
+    SETUP_OFF_LEVEL_ERROR: _ClassVar[SetupOffLevel]
+
 class SetupUidFrom(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     SETUP_UID_FROM_MADE: _ClassVar[SetupUidFrom]
@@ -50,6 +55,8 @@ STATUS_FIELD_PACKAGE_STATUSES: StatusField
 SETUP_OS_UNIX: SetupOs
 SETUP_OS_MACOS: SetupOs
 SETUP_OS_WINDOWS: SetupOs
+SETUP_OFF_LEVEL_WARN: SetupOffLevel
+SETUP_OFF_LEVEL_ERROR: SetupOffLevel
 SETUP_UID_FROM_MADE: SetupUidFrom
 SETUP_UID_FROM_SAVED: SetupUidFrom
 SETUP_UID_FROM_GIVEN: SetupUidFrom
@@ -737,9 +744,10 @@ class SetupInCode(_message.Message):
     def __init__(self, endpoint: _Optional[str] = ..., headers_given: bool = ..., headers: _Optional[_Iterable[_Union[Header, _Mapping]]] = ..., state_dir: _Optional[str] = ..., heartbeat_ms: _Optional[int] = ..., endpoint_name: _Optional[str] = ..., headers_name: _Optional[str] = ..., heartbeat_name: _Optional[str] = ...) -> None: ...
 
 class SetupStarted(_message.Message):
-    __slots__ = ("off", "off_reason", "endpoint", "headers", "heartbeat_interval_ms", "state_dir", "default_slots", "all_slots_taken", "service", "shown_endpoint", "hints", "warnings")
+    __slots__ = ("off", "off_reason", "off_level", "endpoint", "headers", "heartbeat_interval_ms", "state_dir", "default_slots", "all_slots_taken", "service", "shown_endpoint", "hints", "warnings")
     OFF_FIELD_NUMBER: _ClassVar[int]
     OFF_REASON_FIELD_NUMBER: _ClassVar[int]
+    OFF_LEVEL_FIELD_NUMBER: _ClassVar[int]
     ENDPOINT_FIELD_NUMBER: _ClassVar[int]
     HEADERS_FIELD_NUMBER: _ClassVar[int]
     HEARTBEAT_INTERVAL_MS_FIELD_NUMBER: _ClassVar[int]
@@ -752,6 +760,7 @@ class SetupStarted(_message.Message):
     WARNINGS_FIELD_NUMBER: _ClassVar[int]
     off: bool
     off_reason: str
+    off_level: SetupOffLevel
     endpoint: str
     headers: _containers.RepeatedCompositeFieldContainer[Header]
     heartbeat_interval_ms: int
@@ -762,7 +771,7 @@ class SetupStarted(_message.Message):
     shown_endpoint: str
     hints: SetupHints
     warnings: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, off: bool = ..., off_reason: _Optional[str] = ..., endpoint: _Optional[str] = ..., headers: _Optional[_Iterable[_Union[Header, _Mapping]]] = ..., heartbeat_interval_ms: _Optional[int] = ..., state_dir: _Optional[str] = ..., default_slots: _Optional[_Iterable[str]] = ..., all_slots_taken: _Optional[str] = ..., service: _Optional[str] = ..., shown_endpoint: _Optional[str] = ..., hints: _Optional[_Union[SetupHints, _Mapping]] = ..., warnings: _Optional[_Iterable[str]] = ...) -> None: ...
+    def __init__(self, off: bool = ..., off_reason: _Optional[str] = ..., off_level: _Optional[_Union[SetupOffLevel, str]] = ..., endpoint: _Optional[str] = ..., headers: _Optional[_Iterable[_Union[Header, _Mapping]]] = ..., heartbeat_interval_ms: _Optional[int] = ..., state_dir: _Optional[str] = ..., default_slots: _Optional[_Iterable[str]] = ..., all_slots_taken: _Optional[str] = ..., service: _Optional[str] = ..., shown_endpoint: _Optional[str] = ..., hints: _Optional[_Union[SetupHints, _Mapping]] = ..., warnings: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class SetupHints(_message.Message):
     __slots__ = ("refused", "not_found", "unreachable", "error")

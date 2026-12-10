@@ -218,41 +218,43 @@ namespace Logfire.Fleet.Core {
             "CUgBiAEBEhkKDGhlYXJ0YmVhdF9tcxgFIAEoEkgCiAEBEhUKDWVuZHBvaW50",
             "X25hbWUYBiABKAkSFAoMaGVhZGVyc19uYW1lGAcgASgJEhYKDmhlYXJ0YmVh",
             "dF9uYW1lGAggASgJQgsKCV9lbmRwb2ludEIMCgpfc3RhdGVfZGlyQg8KDV9o",
-            "ZWFydGJlYXRfbXMisAIKDFNldHVwU3RhcnRlZBILCgNvZmYYASABKAgSEgoK",
-            "b2ZmX3JlYXNvbhgMIAEoCRIQCghlbmRwb2ludBgCIAEoCRImCgdoZWFkZXJz",
-            "GAMgAygLMhUub3BhbXAuY29yZS52MS5IZWFkZXISHQoVaGVhcnRiZWF0X2lu",
-            "dGVydmFsX21zGAQgASgEEhEKCXN0YXRlX2RpchgFIAEoCRIVCg1kZWZhdWx0",
-            "X3Nsb3RzGAYgAygJEhcKD2FsbF9zbG90c190YWtlbhgHIAEoCRIPCgdzZXJ2",
-            "aWNlGAggASgJEhYKDnNob3duX2VuZHBvaW50GAkgASgJEigKBWhpbnRzGAog",
-            "ASgLMhkub3BhbXAuY29yZS52MS5TZXR1cEhpbnRzEhAKCHdhcm5pbmdzGAsg",
-            "AygJIlQKClNldHVwSGludHMSDwoHcmVmdXNlZBgBIAEoCRIRCglub3RfZm91",
-            "bmQYAiABKAkSEwoLdW5yZWFjaGFibGUYAyABKAkSDQoFZXJyb3IYBCABKAki",
-            "cAoNU2V0dXBJZGVudGl0eRIRCglzdGF0ZV9kaXIYASABKAgSDQoFc2F2ZWQY",
-            "AiABKAkSGwoTcmVzb3VyY2VfYXR0cmlidXRlcxgDIAEoCRIPCgdlbnRyb3B5",
-            "GAQgASgMEg8KB3VuaXhfbXMYBSABKAQitgEKD1NldHVwSWRlbnRpZmllZBIU",
-            "CgxpbnN0YW5jZV91aWQYASABKAwSKQoEZnJvbRgCIAEoDjIbLm9wYW1wLmNv",
-            "cmUudjEuU2V0dXBVaWRGcm9tEgwKBHNhdmUYAyABKAgSDAoEdGV4dBgEIAEo",
-            "CRITCgt1bnNhdmVkX3VpZBgFIAEoDBIxCgx1bnNhdmVkX2Zyb20YBiABKA4y",
-            "Gy5vcGFtcC5jb3JlLnYxLlNldHVwVWlkRnJvbSpjCg5QYWNrYWdlRmFpbHVy",
-            "ZRIZChVQQUNLQUdFX0ZBSUxVUkVfRklOQUwQABIZChVQQUNLQUdFX0ZBSUxV",
-            "UkVfTEFURVIQARIbChdQQUNLQUdFX0ZBSUxVUkVfVU5LTk9XThACKqsCCgtT",
-            "dGF0dXNGaWVsZBIcChhTVEFUVVNfRklFTERfREVTQ1JJUFRJT04QABIXChNT",
-            "VEFUVVNfRklFTERfSEVBTFRIEAESIQodU1RBVFVTX0ZJRUxEX0VGRkVDVElW",
-            "RV9DT05GSUcQAhIlCiFTVEFUVVNfRklFTERfUkVNT1RFX0NPTkZJR19TVEFU",
-            "VVMQAxIrCidTVEFUVVNfRklFTERfQ09OTkVDVElPTl9TRVRUSU5HU19TVEFU",
-            "VVMQBBIlCiFTVEFUVVNfRklFTERfQVZBSUxBQkxFX0NPTVBPTkVOVFMQBRIk",
-            "CiBTVEFUVVNfRklFTERfQ1VTVE9NX0NBUEFCSUxJVElFUxAGEiEKHVNUQVRV",
-            "U19GSUVMRF9QQUNLQUdFX1NUQVRVU0VTEAcqRgoHU2V0dXBPcxIRCg1TRVRV",
-            "UF9PU19VTklYEAASEgoOU0VUVVBfT1NfTUFDT1MQARIUChBTRVRVUF9PU19X",
-            "SU5ET1dTEAIqWwoMU2V0dXBVaWRGcm9tEhcKE1NFVFVQX1VJRF9GUk9NX01B",
-            "REUQABIYChRTRVRVUF9VSURfRlJPTV9TQVZFRBABEhgKFFNFVFVQX1VJRF9G",
-            "Uk9NX0dJVkVOEAJCfQofZGV2LnB5ZGFudGljLmxvZ2ZpcmUuZmxlZXQuY29y",
-            "ZUIJQ29yZVByb3RvWjpnaXRodWIuY29tL3B5ZGFudGljL29wYW1wLWNsaWVu",
-            "dHMvZ28vb3BhbXAvaW50ZXJuYWwvY29yZXBiqgISTG9nZmlyZS5GbGVldC5D",
-            "b3JlYgZwcm90bzM="));
+            "ZWFydGJlYXRfbXMi4QIKDFNldHVwU3RhcnRlZBILCgNvZmYYASABKAgSEgoK",
+            "b2ZmX3JlYXNvbhgMIAEoCRIvCglvZmZfbGV2ZWwYDSABKA4yHC5vcGFtcC5j",
+            "b3JlLnYxLlNldHVwT2ZmTGV2ZWwSEAoIZW5kcG9pbnQYAiABKAkSJgoHaGVh",
+            "ZGVycxgDIAMoCzIVLm9wYW1wLmNvcmUudjEuSGVhZGVyEh0KFWhlYXJ0YmVh",
+            "dF9pbnRlcnZhbF9tcxgEIAEoBBIRCglzdGF0ZV9kaXIYBSABKAkSFQoNZGVm",
+            "YXVsdF9zbG90cxgGIAMoCRIXCg9hbGxfc2xvdHNfdGFrZW4YByABKAkSDwoH",
+            "c2VydmljZRgIIAEoCRIWCg5zaG93bl9lbmRwb2ludBgJIAEoCRIoCgVoaW50",
+            "cxgKIAEoCzIZLm9wYW1wLmNvcmUudjEuU2V0dXBIaW50cxIQCgh3YXJuaW5n",
+            "cxgLIAMoCSJUCgpTZXR1cEhpbnRzEg8KB3JlZnVzZWQYASABKAkSEQoJbm90",
+            "X2ZvdW5kGAIgASgJEhMKC3VucmVhY2hhYmxlGAMgASgJEg0KBWVycm9yGAQg",
+            "ASgJInAKDVNldHVwSWRlbnRpdHkSEQoJc3RhdGVfZGlyGAEgASgIEg0KBXNh",
+            "dmVkGAIgASgJEhsKE3Jlc291cmNlX2F0dHJpYnV0ZXMYAyABKAkSDwoHZW50",
+            "cm9weRgEIAEoDBIPCgd1bml4X21zGAUgASgEIrYBCg9TZXR1cElkZW50aWZp",
+            "ZWQSFAoMaW5zdGFuY2VfdWlkGAEgASgMEikKBGZyb20YAiABKA4yGy5vcGFt",
+            "cC5jb3JlLnYxLlNldHVwVWlkRnJvbRIMCgRzYXZlGAMgASgIEgwKBHRleHQY",
+            "BCABKAkSEwoLdW5zYXZlZF91aWQYBSABKAwSMQoMdW5zYXZlZF9mcm9tGAYg",
+            "ASgOMhsub3BhbXAuY29yZS52MS5TZXR1cFVpZEZyb20qYwoOUGFja2FnZUZh",
+            "aWx1cmUSGQoVUEFDS0FHRV9GQUlMVVJFX0ZJTkFMEAASGQoVUEFDS0FHRV9G",
+            "QUlMVVJFX0xBVEVSEAESGwoXUEFDS0FHRV9GQUlMVVJFX1VOS05PV04QAiqr",
+            "AgoLU3RhdHVzRmllbGQSHAoYU1RBVFVTX0ZJRUxEX0RFU0NSSVBUSU9OEAAS",
+            "FwoTU1RBVFVTX0ZJRUxEX0hFQUxUSBABEiEKHVNUQVRVU19GSUVMRF9FRkZF",
+            "Q1RJVkVfQ09ORklHEAISJQohU1RBVFVTX0ZJRUxEX1JFTU9URV9DT05GSUdf",
+            "U1RBVFVTEAMSKwonU1RBVFVTX0ZJRUxEX0NPTk5FQ1RJT05fU0VUVElOR1Nf",
+            "U1RBVFVTEAQSJQohU1RBVFVTX0ZJRUxEX0FWQUlMQUJMRV9DT01QT05FTlRT",
+            "EAUSJAogU1RBVFVTX0ZJRUxEX0NVU1RPTV9DQVBBQklMSVRJRVMQBhIhCh1T",
+            "VEFUVVNfRklFTERfUEFDS0FHRV9TVEFUVVNFUxAHKkYKB1NldHVwT3MSEQoN",
+            "U0VUVVBfT1NfVU5JWBAAEhIKDlNFVFVQX09TX01BQ09TEAESFAoQU0VUVVBf",
+            "T1NfV0lORE9XUxACKkQKDVNldHVwT2ZmTGV2ZWwSGAoUU0VUVVBfT0ZGX0xF",
+            "VkVMX1dBUk4QABIZChVTRVRVUF9PRkZfTEVWRUxfRVJST1IQASpbCgxTZXR1",
+            "cFVpZEZyb20SFwoTU0VUVVBfVUlEX0ZST01fTUFERRAAEhgKFFNFVFVQX1VJ",
+            "RF9GUk9NX1NBVkVEEAESGAoUU0VUVVBfVUlEX0ZST01fR0lWRU4QAkJ9Ch9k",
+            "ZXYucHlkYW50aWMubG9nZmlyZS5mbGVldC5jb3JlQglDb3JlUHJvdG9aOmdp",
+            "dGh1Yi5jb20vcHlkYW50aWMvb3BhbXAtY2xpZW50cy9nby9vcGFtcC9pbnRl",
+            "cm5hbC9jb3JlcGKqAhJMb2dmaXJlLkZsZWV0LkNvcmViBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::OpAmp.Proto.V1.OpampReflection.Descriptor, },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Logfire.Fleet.Core.PackageFailure), typeof(global::Logfire.Fleet.Core.StatusField), typeof(global::Logfire.Fleet.Core.SetupOs), typeof(global::Logfire.Fleet.Core.SetupUidFrom), }, null, new pbr::GeneratedClrTypeInfo[] {
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Logfire.Fleet.Core.PackageFailure), typeof(global::Logfire.Fleet.Core.StatusField), typeof(global::Logfire.Fleet.Core.SetupOs), typeof(global::Logfire.Fleet.Core.SetupOffLevel), typeof(global::Logfire.Fleet.Core.SetupUidFrom), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.Config), global::Logfire.Fleet.Core.Config.Parser, new[]{ "InstanceUid", "Capabilities", "HeartbeatIntervalMs", "BackoffInitialMs", "BackoffMaxMs", "MaxSendBytes", "Seed", "Endpoint", "Headers", "RequestTimeoutMs", "MaxReceiveBytes", "Persistence", "SavedState", "AcceptConnectionSettings", "VerifyTimeoutMs", "UserAgent", "AcceptPackages", "MaxPackageBytes", "DownloadTimeoutMs", "RequestInstanceUid", "Streams", "Entropy", "SpliceDownloads", "UnixMs", "StopTimeoutMs", "ConnectTimeoutMs", "Proxy" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.ProxyChoice), global::Logfire.Fleet.Core.ProxyChoice.Parser, new[]{ "Direct", "Url", "Headers", "ResolveLocally", "Environment" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.Origin), global::Logfire.Fleet.Core.Origin.Parser, new[]{ "Scheme", "Host", "Port" }, null, null, null, null),
@@ -302,7 +304,7 @@ namespace Logfire.Fleet.Core {
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.Variable), global::Logfire.Fleet.Core.Variable.Parser, new[]{ "Name", "Value" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.SetupStart), global::Logfire.Fleet.Core.SetupStart.Parser, new[]{ "Env", "Os", "Program", "Cwd", "Code" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.SetupInCode), global::Logfire.Fleet.Core.SetupInCode.Parser, new[]{ "Endpoint", "HeadersGiven", "Headers", "StateDir", "HeartbeatMs", "EndpointName", "HeadersName", "HeartbeatName" }, new[]{ "Endpoint", "StateDir", "HeartbeatMs" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.SetupStarted), global::Logfire.Fleet.Core.SetupStarted.Parser, new[]{ "Off", "OffReason", "Endpoint", "Headers", "HeartbeatIntervalMs", "StateDir", "DefaultSlots", "AllSlotsTaken", "Service", "ShownEndpoint", "Hints", "Warnings" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.SetupStarted), global::Logfire.Fleet.Core.SetupStarted.Parser, new[]{ "Off", "OffReason", "OffLevel", "Endpoint", "Headers", "HeartbeatIntervalMs", "StateDir", "DefaultSlots", "AllSlotsTaken", "Service", "ShownEndpoint", "Hints", "Warnings" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.SetupHints), global::Logfire.Fleet.Core.SetupHints.Parser, new[]{ "Refused", "NotFound", "Unreachable", "Error" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.SetupIdentity), global::Logfire.Fleet.Core.SetupIdentity.Parser, new[]{ "StateDir", "Saved", "ResourceAttributes", "Entropy", "UnixMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Core.SetupIdentified), global::Logfire.Fleet.Core.SetupIdentified.Parser, new[]{ "InstanceUid", "From", "Save", "Text", "UnsavedUid", "UnsavedFrom" }, null, null, null, null)
@@ -362,6 +364,20 @@ namespace Logfire.Fleet.Core {
     /// %LOCALAPPDATA%, and \ between the parts of a path
     /// </summary>
     [pbr::OriginalName("SETUP_OS_WINDOWS")] Windows = 2,
+  }
+
+  /// <summary>
+  /// How loud SetupStarted.off_reason is when logged.
+  /// </summary>
+  public enum SetupOffLevel {
+    /// <summary>
+    /// turned off by a switch or an endpoint without a scheme
+    /// </summary>
+    [pbr::OriginalName("SETUP_OFF_LEVEL_WARN")] Warn = 0,
+    /// <summary>
+    /// refused because credentials are empty or malformed
+    /// </summary>
+    [pbr::OriginalName("SETUP_OFF_LEVEL_ERROR")] Error = 1,
   }
 
   public enum SetupUidFrom {
@@ -18414,9 +18430,9 @@ namespace Logfire.Fleet.Core {
     private readonly pbc::RepeatedField<global::Logfire.Fleet.Core.Variable> env_ = new pbc::RepeatedField<global::Logfire.Fleet.Core.Variable>();
     /// <summary>
     /// The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-    /// OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-    /// OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-    /// given twice: the last.
+    /// OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+    /// OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+    /// XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -18807,7 +18823,7 @@ namespace Logfire.Fleet.Core {
     public const int HeadersGivenFieldNumber = 2;
     private bool headersGiven_;
     /// <summary>
-    /// true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+    /// true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -19260,6 +19276,7 @@ namespace Logfire.Fleet.Core {
     public SetupStarted(SetupStarted other) : this() {
       off_ = other.off_;
       offReason_ = other.offReason_;
+      offLevel_ = other.offLevel_;
       endpoint_ = other.endpoint_;
       headers_ = other.headers_.Clone();
       heartbeatIntervalMs_ = other.heartbeatIntervalMs_;
@@ -19283,9 +19300,10 @@ namespace Logfire.Fleet.Core {
     public const int OffFieldNumber = 1;
     private bool off_;
     /// <summary>
-    /// The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-    /// Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-    /// closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+    /// The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+    /// and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+    /// false: it fails closed), whatever the code gives, there is no endpoint (in code or
+    /// OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -19300,7 +19318,7 @@ namespace Logfire.Fleet.Core {
     public const int OffReasonFieldNumber = 12;
     private string offReason_ = "";
     /// <summary>
-    /// With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+    /// With off: the line to say (at off_level, once) why no OpAMP client is started;
     /// empty when it is off for want of an endpoint (not configured: nothing to say).
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -19309,6 +19327,21 @@ namespace Logfire.Fleet.Core {
       get { return offReason_; }
       set {
         offReason_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "off_level" field.</summary>
+    public const int OffLevelFieldNumber = 13;
+    private global::Logfire.Fleet.Core.SetupOffLevel offLevel_ = global::Logfire.Fleet.Core.SetupOffLevel.Warn;
+    /// <summary>
+    /// With off and a non-empty off_reason: the level to log it at.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Logfire.Fleet.Core.SetupOffLevel OffLevel {
+      get { return offLevel_; }
+      set {
+        offLevel_ = value;
       }
     }
 
@@ -19476,6 +19509,7 @@ namespace Logfire.Fleet.Core {
       }
       if (Off != other.Off) return false;
       if (OffReason != other.OffReason) return false;
+      if (OffLevel != other.OffLevel) return false;
       if (Endpoint != other.Endpoint) return false;
       if(!headers_.Equals(other.headers_)) return false;
       if (HeartbeatIntervalMs != other.HeartbeatIntervalMs) return false;
@@ -19495,6 +19529,7 @@ namespace Logfire.Fleet.Core {
       int hash = 1;
       if (Off != false) hash ^= Off.GetHashCode();
       if (OffReason.Length != 0) hash ^= OffReason.GetHashCode();
+      if (OffLevel != global::Logfire.Fleet.Core.SetupOffLevel.Warn) hash ^= OffLevel.GetHashCode();
       if (Endpoint.Length != 0) hash ^= Endpoint.GetHashCode();
       hash ^= headers_.GetHashCode();
       if (HeartbeatIntervalMs != 0UL) hash ^= HeartbeatIntervalMs.GetHashCode();
@@ -19562,6 +19597,10 @@ namespace Logfire.Fleet.Core {
         output.WriteRawTag(98);
         output.WriteString(OffReason);
       }
+      if (OffLevel != global::Logfire.Fleet.Core.SetupOffLevel.Warn) {
+        output.WriteRawTag(104);
+        output.WriteEnum((int) OffLevel);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -19611,6 +19650,10 @@ namespace Logfire.Fleet.Core {
         output.WriteRawTag(98);
         output.WriteString(OffReason);
       }
+      if (OffLevel != global::Logfire.Fleet.Core.SetupOffLevel.Warn) {
+        output.WriteRawTag(104);
+        output.WriteEnum((int) OffLevel);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -19626,6 +19669,9 @@ namespace Logfire.Fleet.Core {
       }
       if (OffReason.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(OffReason);
+      }
+      if (OffLevel != global::Logfire.Fleet.Core.SetupOffLevel.Warn) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) OffLevel);
       }
       if (Endpoint.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Endpoint);
@@ -19668,6 +19714,9 @@ namespace Logfire.Fleet.Core {
       }
       if (other.OffReason.Length != 0) {
         OffReason = other.OffReason;
+      }
+      if (other.OffLevel != global::Logfire.Fleet.Core.SetupOffLevel.Warn) {
+        OffLevel = other.OffLevel;
       }
       if (other.Endpoint.Length != 0) {
         Endpoint = other.Endpoint;
@@ -19766,6 +19815,10 @@ namespace Logfire.Fleet.Core {
             OffReason = input.ReadString();
             break;
           }
+          case 104: {
+            OffLevel = (global::Logfire.Fleet.Core.SetupOffLevel) input.ReadEnum();
+            break;
+          }
         }
       }
     #endif
@@ -19834,6 +19887,10 @@ namespace Logfire.Fleet.Core {
           }
           case 98: {
             OffReason = input.ReadString();
+            break;
+          }
+          case 104: {
+            OffLevel = (global::Logfire.Fleet.Core.SetupOffLevel) input.ReadEnum();
             break;
           }
         }

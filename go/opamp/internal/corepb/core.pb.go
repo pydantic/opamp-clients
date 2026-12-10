@@ -202,6 +202,53 @@ func (SetupOs) EnumDescriptor() ([]byte, []int) {
 	return file_opamp_core_v1_core_proto_rawDescGZIP(), []int{2}
 }
 
+// How loud SetupStarted.off_reason is when logged.
+type SetupOffLevel int32
+
+const (
+	SetupOffLevel_SETUP_OFF_LEVEL_WARN  SetupOffLevel = 0 // turned off by a switch or an endpoint without a scheme
+	SetupOffLevel_SETUP_OFF_LEVEL_ERROR SetupOffLevel = 1 // refused because credentials are empty or malformed
+)
+
+// Enum value maps for SetupOffLevel.
+var (
+	SetupOffLevel_name = map[int32]string{
+		0: "SETUP_OFF_LEVEL_WARN",
+		1: "SETUP_OFF_LEVEL_ERROR",
+	}
+	SetupOffLevel_value = map[string]int32{
+		"SETUP_OFF_LEVEL_WARN":  0,
+		"SETUP_OFF_LEVEL_ERROR": 1,
+	}
+)
+
+func (x SetupOffLevel) Enum() *SetupOffLevel {
+	p := new(SetupOffLevel)
+	*p = x
+	return p
+}
+
+func (x SetupOffLevel) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SetupOffLevel) Descriptor() protoreflect.EnumDescriptor {
+	return file_opamp_core_v1_core_proto_enumTypes[3].Descriptor()
+}
+
+func (SetupOffLevel) Type() protoreflect.EnumType {
+	return &file_opamp_core_v1_core_proto_enumTypes[3]
+}
+
+func (x SetupOffLevel) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SetupOffLevel.Descriptor instead.
+func (SetupOffLevel) EnumDescriptor() ([]byte, []int) {
+	return file_opamp_core_v1_core_proto_rawDescGZIP(), []int{3}
+}
+
 type SetupUidFrom int32
 
 const (
@@ -235,11 +282,11 @@ func (x SetupUidFrom) String() string {
 }
 
 func (SetupUidFrom) Descriptor() protoreflect.EnumDescriptor {
-	return file_opamp_core_v1_core_proto_enumTypes[3].Descriptor()
+	return file_opamp_core_v1_core_proto_enumTypes[4].Descriptor()
 }
 
 func (SetupUidFrom) Type() protoreflect.EnumType {
-	return &file_opamp_core_v1_core_proto_enumTypes[3]
+	return &file_opamp_core_v1_core_proto_enumTypes[4]
 }
 
 func (x SetupUidFrom) Number() protoreflect.EnumNumber {
@@ -248,7 +295,7 @@ func (x SetupUidFrom) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SetupUidFrom.Descriptor instead.
 func (SetupUidFrom) EnumDescriptor() ([]byte, []int) {
-	return file_opamp_core_v1_core_proto_rawDescGZIP(), []int{3}
+	return file_opamp_core_v1_core_proto_rawDescGZIP(), []int{4}
 }
 
 // Zero means "the default" for every number.
@@ -4581,9 +4628,9 @@ func (x *Variable) GetValue() string {
 type SetupStart struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-	// OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-	// OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-	// given twice: the last.
+	// OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+	// OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+	// XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
 	Env           []*Variable  `protobuf:"bytes,1,rep,name=env,proto3" json:"env,omitempty"`
 	Os            SetupOs      `protobuf:"varint,2,opt,name=os,proto3,enum=opamp.core.v1.SetupOs" json:"os,omitempty"`
 	Program       string       `protobuf:"bytes,3,opt,name=program,proto3" json:"program,omitempty"` // the program's name, the language's own (opamp-clients' docs/default-state-dir.md)
@@ -4665,7 +4712,7 @@ func (x *SetupStart) GetCode() *SetupInCode {
 type SetupInCode struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Endpoint      *string                `protobuf:"bytes,1,opt,name=endpoint,proto3,oneof" json:"endpoint,omitempty"`                        // blank: as if not given
-	HeadersGiven  bool                   `protobuf:"varint,2,opt,name=headers_given,json=headersGiven,proto3" json:"headers_given,omitempty"` // true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+	HeadersGiven  bool                   `protobuf:"varint,2,opt,name=headers_given,json=headersGiven,proto3" json:"headers_given,omitempty"` // true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
 	Headers       []*Header              `protobuf:"bytes,3,rep,name=headers,proto3" json:"headers,omitempty"`
 	StateDir      *string                `protobuf:"bytes,4,opt,name=state_dir,json=stateDir,proto3,oneof" json:"state_dir,omitempty"`             // as OTEL_OPAMP_STATE_DIR: a directory, or "none"; blank: not given
 	HeartbeatMs   *int64                 `protobuf:"zigzag64,5,opt,name=heartbeat_ms,json=heartbeatMs,proto3,oneof" json:"heartbeat_ms,omitempty"` // 0 or less: no interval (the default, with a warning)
@@ -4764,17 +4811,20 @@ func (x *SetupInCode) GetHeartbeatName() string {
 
 type SetupStarted struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-	// Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-	// closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+	// The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+	// and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+	// false: it fails closed), whatever the code gives, there is no endpoint (in code or
+	// OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
 	Off bool `protobuf:"varint,1,opt,name=off,proto3" json:"off,omitempty"`
-	// With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+	// With off: the line to say (at off_level, once) why no OpAMP client is started;
 	// empty when it is off for want of an endpoint (not configured: nothing to say).
-	OffReason           string    `protobuf:"bytes,12,opt,name=off_reason,json=offReason,proto3" json:"off_reason,omitempty"`
-	Endpoint            string    `protobuf:"bytes,2,opt,name=endpoint,proto3" json:"endpoint,omitempty"`                                                     // with a scheme (http:// added, with a warning, where it had none)
-	Headers             []*Header `protobuf:"bytes,3,rep,name=headers,proto3" json:"headers,omitempty"`                                                       // those the core's header rule takes; the rest left out, with a warning
-	HeartbeatIntervalMs uint64    `protobuf:"varint,4,opt,name=heartbeat_interval_ms,json=heartbeatIntervalMs,proto3" json:"heartbeat_interval_ms,omitempty"` // 0: the client's default; at most a day
-	StateDir            string    `protobuf:"bytes,5,opt,name=state_dir,json=stateDir,proto3" json:"state_dir,omitempty"`                                     // a state directory named (OTEL_OPAMP_STATE_DIR, or in code); empty: see default_slots
+	OffReason string `protobuf:"bytes,12,opt,name=off_reason,json=offReason,proto3" json:"off_reason,omitempty"`
+	// With off and a non-empty off_reason: the level to log it at.
+	OffLevel            SetupOffLevel `protobuf:"varint,13,opt,name=off_level,json=offLevel,proto3,enum=opamp.core.v1.SetupOffLevel" json:"off_level,omitempty"`
+	Endpoint            string        `protobuf:"bytes,2,opt,name=endpoint,proto3" json:"endpoint,omitempty"`                                                     // with a scheme (http:// added, with a warning, where it had none)
+	Headers             []*Header     `protobuf:"bytes,3,rep,name=headers,proto3" json:"headers,omitempty"`                                                       // those the core's header rule takes; the rest left out, with a warning
+	HeartbeatIntervalMs uint64        `protobuf:"varint,4,opt,name=heartbeat_interval_ms,json=heartbeatIntervalMs,proto3" json:"heartbeat_interval_ms,omitempty"` // 0: the client's default; at most a day
+	StateDir            string        `protobuf:"bytes,5,opt,name=state_dir,json=stateDir,proto3" json:"state_dir,omitempty"`                                     // a state directory named (OTEL_OPAMP_STATE_DIR, or in code); empty: see default_slots
 	// No state directory named, and none turned off: the default one's slots, in order. The
 	// integration takes the first it can make (readable by the user only, with its parents) and
 	// whose `lock` file it can lock, and keeps the lock while it runs. None it can have, or this
@@ -4831,6 +4881,13 @@ func (x *SetupStarted) GetOffReason() string {
 		return x.OffReason
 	}
 	return ""
+}
+
+func (x *SetupStarted) GetOffLevel() SetupOffLevel {
+	if x != nil {
+		return x.OffLevel
+	}
+	return SetupOffLevel_SETUP_OFF_LEVEL_WARN
 }
 
 func (x *SetupStarted) GetEndpoint() string {
@@ -5472,11 +5529,12 @@ const file_opamp_core_v1_core_proto_rawDesc = "" +
 	"\t_endpointB\f\n" +
 	"\n" +
 	"_state_dirB\x0f\n" +
-	"\r_heartbeat_ms\"\xb8\x03\n" +
+	"\r_heartbeat_ms\"\xf3\x03\n" +
 	"\fSetupStarted\x12\x10\n" +
 	"\x03off\x18\x01 \x01(\bR\x03off\x12\x1d\n" +
 	"\n" +
-	"off_reason\x18\f \x01(\tR\toffReason\x12\x1a\n" +
+	"off_reason\x18\f \x01(\tR\toffReason\x129\n" +
+	"\toff_level\x18\r \x01(\x0e2\x1c.opamp.core.v1.SetupOffLevelR\boffLevel\x12\x1a\n" +
 	"\bendpoint\x18\x02 \x01(\tR\bendpoint\x12/\n" +
 	"\aheaders\x18\x03 \x03(\v2\x15.opamp.core.v1.HeaderR\aheaders\x122\n" +
 	"\x15heartbeat_interval_ms\x18\x04 \x01(\x04R\x13heartbeatIntervalMs\x12\x1b\n" +
@@ -5524,7 +5582,10 @@ const file_opamp_core_v1_core_proto_rawDesc = "" +
 	"\aSetupOs\x12\x11\n" +
 	"\rSETUP_OS_UNIX\x10\x00\x12\x12\n" +
 	"\x0eSETUP_OS_MACOS\x10\x01\x12\x14\n" +
-	"\x10SETUP_OS_WINDOWS\x10\x02*[\n" +
+	"\x10SETUP_OS_WINDOWS\x10\x02*D\n" +
+	"\rSetupOffLevel\x12\x18\n" +
+	"\x14SETUP_OFF_LEVEL_WARN\x10\x00\x12\x19\n" +
+	"\x15SETUP_OFF_LEVEL_ERROR\x10\x01*[\n" +
 	"\fSetupUidFrom\x12\x17\n" +
 	"\x13SETUP_UID_FROM_MADE\x10\x00\x12\x18\n" +
 	"\x14SETUP_UID_FROM_SAVED\x10\x01\x12\x18\n" +
@@ -5543,192 +5604,194 @@ func file_opamp_core_v1_core_proto_rawDescGZIP() []byte {
 	return file_opamp_core_v1_core_proto_rawDescData
 }
 
-var file_opamp_core_v1_core_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_opamp_core_v1_core_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
 var file_opamp_core_v1_core_proto_msgTypes = make([]protoimpl.MessageInfo, 53)
 var file_opamp_core_v1_core_proto_goTypes = []any{
 	(PackageFailure)(0),                        // 0: opamp.core.v1.PackageFailure
 	(StatusField)(0),                           // 1: opamp.core.v1.StatusField
 	(SetupOs)(0),                               // 2: opamp.core.v1.SetupOs
-	(SetupUidFrom)(0),                          // 3: opamp.core.v1.SetupUidFrom
-	(*Config)(nil),                             // 4: opamp.core.v1.Config
-	(*ProxyChoice)(nil),                        // 5: opamp.core.v1.ProxyChoice
-	(*Origin)(nil),                             // 6: opamp.core.v1.Origin
-	(*Header)(nil),                             // 7: opamp.core.v1.Header
-	(*Headers)(nil),                            // 8: opamp.core.v1.Headers
-	(*Empty)(nil),                              // 9: opamp.core.v1.Empty
-	(*Detail)(nil),                             // 10: opamp.core.v1.Detail
-	(*Input)(nil),                              // 11: opamp.core.v1.Input
-	(*ProxyAnswer)(nil),                        // 12: opamp.core.v1.ProxyAnswer
-	(*StreamResolved)(nil),                     // 13: opamp.core.v1.StreamResolved
-	(*Name)(nil),                               // 14: opamp.core.v1.Name
-	(*PackageInstalled)(nil),                   // 15: opamp.core.v1.PackageInstalled
-	(*PackageRemoved)(nil),                     // 16: opamp.core.v1.PackageRemoved
-	(*Downloaded)(nil),                         // 17: opamp.core.v1.Downloaded
-	(*DownloadResponse)(nil),                   // 18: opamp.core.v1.DownloadResponse
-	(*Id)(nil),                                 // 19: opamp.core.v1.Id
-	(*Failed)(nil),                             // 20: opamp.core.v1.Failed
-	(*HttpResponse)(nil),                       // 21: opamp.core.v1.HttpResponse
-	(*WsFailed)(nil),                           // 22: opamp.core.v1.WsFailed
-	(*WsMessage)(nil),                          // 23: opamp.core.v1.WsMessage
-	(*WsClosed)(nil),                           // 24: opamp.core.v1.WsClosed
-	(*Step)(nil),                               // 25: opamp.core.v1.Step
-	(*Reply)(nil),                              // 26: opamp.core.v1.Reply
-	(*Output)(nil),                             // 27: opamp.core.v1.Output
-	(*Resumed)(nil),                            // 28: opamp.core.v1.Resumed
-	(*Limits)(nil),                             // 29: opamp.core.v1.Limits
-	(*Effect)(nil),                             // 30: opamp.core.v1.Effect
-	(*StreamClose)(nil),                        // 31: opamp.core.v1.StreamClose
-	(*Url)(nil),                                // 32: opamp.core.v1.Url
-	(*StreamName)(nil),                         // 33: opamp.core.v1.StreamName
-	(*StreamSplice)(nil),                       // 34: opamp.core.v1.StreamSplice
-	(*StreamOpen)(nil),                         // 35: opamp.core.v1.StreamOpen
-	(*Download)(nil),                           // 36: opamp.core.v1.Download
-	(*Store)(nil),                              // 37: opamp.core.v1.Store
-	(*HttpRequest)(nil),                        // 38: opamp.core.v1.HttpRequest
-	(*WsOpen)(nil),                             // 39: opamp.core.v1.WsOpen
-	(*Notification)(nil),                       // 40: opamp.core.v1.Notification
-	(*StateFromNewerVersion)(nil),              // 41: opamp.core.v1.StateFromNewerVersion
-	(*SaveStalled)(nil),                        // 42: opamp.core.v1.SaveStalled
-	(*InstallPackage)(nil),                     // 43: opamp.core.v1.InstallPackage
-	(*CustomMessageNotSent)(nil),               // 44: opamp.core.v1.CustomMessageNotSent
-	(*NotifyConnectFailed)(nil),                // 45: opamp.core.v1.NotifyConnectFailed
-	(*ErrorResponse)(nil),                      // 46: opamp.core.v1.ErrorResponse
-	(*StatusTooLarge)(nil),                     // 47: opamp.core.v1.StatusTooLarge
-	(*SetupCall)(nil),                          // 48: opamp.core.v1.SetupCall
-	(*SetupReply)(nil),                         // 49: opamp.core.v1.SetupReply
-	(*Variable)(nil),                           // 50: opamp.core.v1.Variable
-	(*SetupStart)(nil),                         // 51: opamp.core.v1.SetupStart
-	(*SetupInCode)(nil),                        // 52: opamp.core.v1.SetupInCode
-	(*SetupStarted)(nil),                       // 53: opamp.core.v1.SetupStarted
-	(*SetupHints)(nil),                         // 54: opamp.core.v1.SetupHints
-	(*SetupIdentity)(nil),                      // 55: opamp.core.v1.SetupIdentity
-	(*SetupIdentified)(nil),                    // 56: opamp.core.v1.SetupIdentified
-	(*protobufs.AgentDescription)(nil),         // 57: opamp.proto.v1.AgentDescription
-	(*protobufs.ComponentHealth)(nil),          // 58: opamp.proto.v1.ComponentHealth
-	(*protobufs.EffectiveConfig)(nil),          // 59: opamp.proto.v1.EffectiveConfig
-	(*protobufs.RemoteConfigStatus)(nil),       // 60: opamp.proto.v1.RemoteConfigStatus
-	(*protobufs.ConnectionSettingsStatus)(nil), // 61: opamp.proto.v1.ConnectionSettingsStatus
-	(*protobufs.AvailableComponents)(nil),      // 62: opamp.proto.v1.AvailableComponents
-	(*protobufs.CustomCapabilities)(nil),       // 63: opamp.proto.v1.CustomCapabilities
-	(*protobufs.CustomMessage)(nil),            // 64: opamp.proto.v1.CustomMessage
-	(*protobufs.AgentRemoteConfig)(nil),        // 65: opamp.proto.v1.AgentRemoteConfig
-	(*protobufs.ConnectionSettingsOffers)(nil), // 66: opamp.proto.v1.ConnectionSettingsOffers
-	(*protobufs.ServerToAgentCommand)(nil),     // 67: opamp.proto.v1.ServerToAgentCommand
-	(*protobufs.PackageAvailable)(nil),         // 68: opamp.proto.v1.PackageAvailable
+	(SetupOffLevel)(0),                         // 3: opamp.core.v1.SetupOffLevel
+	(SetupUidFrom)(0),                          // 4: opamp.core.v1.SetupUidFrom
+	(*Config)(nil),                             // 5: opamp.core.v1.Config
+	(*ProxyChoice)(nil),                        // 6: opamp.core.v1.ProxyChoice
+	(*Origin)(nil),                             // 7: opamp.core.v1.Origin
+	(*Header)(nil),                             // 8: opamp.core.v1.Header
+	(*Headers)(nil),                            // 9: opamp.core.v1.Headers
+	(*Empty)(nil),                              // 10: opamp.core.v1.Empty
+	(*Detail)(nil),                             // 11: opamp.core.v1.Detail
+	(*Input)(nil),                              // 12: opamp.core.v1.Input
+	(*ProxyAnswer)(nil),                        // 13: opamp.core.v1.ProxyAnswer
+	(*StreamResolved)(nil),                     // 14: opamp.core.v1.StreamResolved
+	(*Name)(nil),                               // 15: opamp.core.v1.Name
+	(*PackageInstalled)(nil),                   // 16: opamp.core.v1.PackageInstalled
+	(*PackageRemoved)(nil),                     // 17: opamp.core.v1.PackageRemoved
+	(*Downloaded)(nil),                         // 18: opamp.core.v1.Downloaded
+	(*DownloadResponse)(nil),                   // 19: opamp.core.v1.DownloadResponse
+	(*Id)(nil),                                 // 20: opamp.core.v1.Id
+	(*Failed)(nil),                             // 21: opamp.core.v1.Failed
+	(*HttpResponse)(nil),                       // 22: opamp.core.v1.HttpResponse
+	(*WsFailed)(nil),                           // 23: opamp.core.v1.WsFailed
+	(*WsMessage)(nil),                          // 24: opamp.core.v1.WsMessage
+	(*WsClosed)(nil),                           // 25: opamp.core.v1.WsClosed
+	(*Step)(nil),                               // 26: opamp.core.v1.Step
+	(*Reply)(nil),                              // 27: opamp.core.v1.Reply
+	(*Output)(nil),                             // 28: opamp.core.v1.Output
+	(*Resumed)(nil),                            // 29: opamp.core.v1.Resumed
+	(*Limits)(nil),                             // 30: opamp.core.v1.Limits
+	(*Effect)(nil),                             // 31: opamp.core.v1.Effect
+	(*StreamClose)(nil),                        // 32: opamp.core.v1.StreamClose
+	(*Url)(nil),                                // 33: opamp.core.v1.Url
+	(*StreamName)(nil),                         // 34: opamp.core.v1.StreamName
+	(*StreamSplice)(nil),                       // 35: opamp.core.v1.StreamSplice
+	(*StreamOpen)(nil),                         // 36: opamp.core.v1.StreamOpen
+	(*Download)(nil),                           // 37: opamp.core.v1.Download
+	(*Store)(nil),                              // 38: opamp.core.v1.Store
+	(*HttpRequest)(nil),                        // 39: opamp.core.v1.HttpRequest
+	(*WsOpen)(nil),                             // 40: opamp.core.v1.WsOpen
+	(*Notification)(nil),                       // 41: opamp.core.v1.Notification
+	(*StateFromNewerVersion)(nil),              // 42: opamp.core.v1.StateFromNewerVersion
+	(*SaveStalled)(nil),                        // 43: opamp.core.v1.SaveStalled
+	(*InstallPackage)(nil),                     // 44: opamp.core.v1.InstallPackage
+	(*CustomMessageNotSent)(nil),               // 45: opamp.core.v1.CustomMessageNotSent
+	(*NotifyConnectFailed)(nil),                // 46: opamp.core.v1.NotifyConnectFailed
+	(*ErrorResponse)(nil),                      // 47: opamp.core.v1.ErrorResponse
+	(*StatusTooLarge)(nil),                     // 48: opamp.core.v1.StatusTooLarge
+	(*SetupCall)(nil),                          // 49: opamp.core.v1.SetupCall
+	(*SetupReply)(nil),                         // 50: opamp.core.v1.SetupReply
+	(*Variable)(nil),                           // 51: opamp.core.v1.Variable
+	(*SetupStart)(nil),                         // 52: opamp.core.v1.SetupStart
+	(*SetupInCode)(nil),                        // 53: opamp.core.v1.SetupInCode
+	(*SetupStarted)(nil),                       // 54: opamp.core.v1.SetupStarted
+	(*SetupHints)(nil),                         // 55: opamp.core.v1.SetupHints
+	(*SetupIdentity)(nil),                      // 56: opamp.core.v1.SetupIdentity
+	(*SetupIdentified)(nil),                    // 57: opamp.core.v1.SetupIdentified
+	(*protobufs.AgentDescription)(nil),         // 58: opamp.proto.v1.AgentDescription
+	(*protobufs.ComponentHealth)(nil),          // 59: opamp.proto.v1.ComponentHealth
+	(*protobufs.EffectiveConfig)(nil),          // 60: opamp.proto.v1.EffectiveConfig
+	(*protobufs.RemoteConfigStatus)(nil),       // 61: opamp.proto.v1.RemoteConfigStatus
+	(*protobufs.ConnectionSettingsStatus)(nil), // 62: opamp.proto.v1.ConnectionSettingsStatus
+	(*protobufs.AvailableComponents)(nil),      // 63: opamp.proto.v1.AvailableComponents
+	(*protobufs.CustomCapabilities)(nil),       // 64: opamp.proto.v1.CustomCapabilities
+	(*protobufs.CustomMessage)(nil),            // 65: opamp.proto.v1.CustomMessage
+	(*protobufs.AgentRemoteConfig)(nil),        // 66: opamp.proto.v1.AgentRemoteConfig
+	(*protobufs.ConnectionSettingsOffers)(nil), // 67: opamp.proto.v1.ConnectionSettingsOffers
+	(*protobufs.ServerToAgentCommand)(nil),     // 68: opamp.proto.v1.ServerToAgentCommand
+	(*protobufs.PackageAvailable)(nil),         // 69: opamp.proto.v1.PackageAvailable
 }
 var file_opamp_core_v1_core_proto_depIdxs = []int32{
-	7,   // 0: opamp.core.v1.Config.headers:type_name -> opamp.core.v1.Header
-	5,   // 1: opamp.core.v1.Config.proxy:type_name -> opamp.core.v1.ProxyChoice
-	7,   // 2: opamp.core.v1.ProxyChoice.headers:type_name -> opamp.core.v1.Header
-	7,   // 3: opamp.core.v1.ProxyChoice.environment:type_name -> opamp.core.v1.Header
-	7,   // 4: opamp.core.v1.Headers.headers:type_name -> opamp.core.v1.Header
-	9,   // 5: opamp.core.v1.Input.start:type_name -> opamp.core.v1.Empty
-	57,  // 6: opamp.core.v1.Input.set_description:type_name -> opamp.proto.v1.AgentDescription
-	58,  // 7: opamp.core.v1.Input.set_health:type_name -> opamp.proto.v1.ComponentHealth
-	59,  // 8: opamp.core.v1.Input.set_effective_config:type_name -> opamp.proto.v1.EffectiveConfig
-	60,  // 9: opamp.core.v1.Input.set_remote_config_status:type_name -> opamp.proto.v1.RemoteConfigStatus
-	9,   // 10: opamp.core.v1.Input.stop:type_name -> opamp.core.v1.Empty
-	9,   // 11: opamp.core.v1.Input.timer:type_name -> opamp.core.v1.Empty
-	21,  // 12: opamp.core.v1.Input.http_response:type_name -> opamp.core.v1.HttpResponse
-	20,  // 13: opamp.core.v1.Input.http_failed:type_name -> opamp.core.v1.Failed
-	19,  // 14: opamp.core.v1.Input.ws_opened:type_name -> opamp.core.v1.Id
-	22,  // 15: opamp.core.v1.Input.ws_failed:type_name -> opamp.core.v1.WsFailed
-	23,  // 16: opamp.core.v1.Input.ws_message:type_name -> opamp.core.v1.WsMessage
-	24,  // 17: opamp.core.v1.Input.ws_closed:type_name -> opamp.core.v1.WsClosed
-	20,  // 18: opamp.core.v1.Input.ws_lost:type_name -> opamp.core.v1.Failed
-	19,  // 19: opamp.core.v1.Input.stored:type_name -> opamp.core.v1.Id
-	20,  // 20: opamp.core.v1.Input.store_failed:type_name -> opamp.core.v1.Failed
-	61,  // 21: opamp.core.v1.Input.set_connection_settings_status:type_name -> opamp.proto.v1.ConnectionSettingsStatus
-	62,  // 22: opamp.core.v1.Input.set_available_components:type_name -> opamp.proto.v1.AvailableComponents
-	63,  // 23: opamp.core.v1.Input.set_custom_capabilities:type_name -> opamp.proto.v1.CustomCapabilities
-	64,  // 24: opamp.core.v1.Input.send_custom_message:type_name -> opamp.proto.v1.CustomMessage
-	15,  // 25: opamp.core.v1.Input.package_installed:type_name -> opamp.core.v1.PackageInstalled
-	16,  // 26: opamp.core.v1.Input.package_removed:type_name -> opamp.core.v1.PackageRemoved
-	17,  // 27: opamp.core.v1.Input.downloaded:type_name -> opamp.core.v1.Downloaded
-	20,  // 28: opamp.core.v1.Input.download_failed:type_name -> opamp.core.v1.Failed
-	12,  // 29: opamp.core.v1.Input.proxy_answer:type_name -> opamp.core.v1.ProxyAnswer
-	13,  // 30: opamp.core.v1.Input.stream_resolved:type_name -> opamp.core.v1.StreamResolved
-	19,  // 31: opamp.core.v1.Input.stream_opened:type_name -> opamp.core.v1.Id
-	19,  // 32: opamp.core.v1.Input.stream_tls_ready:type_name -> opamp.core.v1.Id
-	23,  // 33: opamp.core.v1.Input.stream_data:type_name -> opamp.core.v1.WsMessage
-	19,  // 34: opamp.core.v1.Input.stream_eof:type_name -> opamp.core.v1.Id
-	20,  // 35: opamp.core.v1.Input.stream_failed:type_name -> opamp.core.v1.Failed
-	19,  // 36: opamp.core.v1.Input.stream_spliced:type_name -> opamp.core.v1.Id
-	18,  // 37: opamp.core.v1.Input.download_response:type_name -> opamp.core.v1.DownloadResponse
-	8,   // 38: opamp.core.v1.Input.set_auth_headers:type_name -> opamp.core.v1.Headers
-	9,   // 39: opamp.core.v1.Input.abort:type_name -> opamp.core.v1.Empty
-	7,   // 40: opamp.core.v1.ProxyAnswer.headers:type_name -> opamp.core.v1.Header
+	8,   // 0: opamp.core.v1.Config.headers:type_name -> opamp.core.v1.Header
+	6,   // 1: opamp.core.v1.Config.proxy:type_name -> opamp.core.v1.ProxyChoice
+	8,   // 2: opamp.core.v1.ProxyChoice.headers:type_name -> opamp.core.v1.Header
+	8,   // 3: opamp.core.v1.ProxyChoice.environment:type_name -> opamp.core.v1.Header
+	8,   // 4: opamp.core.v1.Headers.headers:type_name -> opamp.core.v1.Header
+	10,  // 5: opamp.core.v1.Input.start:type_name -> opamp.core.v1.Empty
+	58,  // 6: opamp.core.v1.Input.set_description:type_name -> opamp.proto.v1.AgentDescription
+	59,  // 7: opamp.core.v1.Input.set_health:type_name -> opamp.proto.v1.ComponentHealth
+	60,  // 8: opamp.core.v1.Input.set_effective_config:type_name -> opamp.proto.v1.EffectiveConfig
+	61,  // 9: opamp.core.v1.Input.set_remote_config_status:type_name -> opamp.proto.v1.RemoteConfigStatus
+	10,  // 10: opamp.core.v1.Input.stop:type_name -> opamp.core.v1.Empty
+	10,  // 11: opamp.core.v1.Input.timer:type_name -> opamp.core.v1.Empty
+	22,  // 12: opamp.core.v1.Input.http_response:type_name -> opamp.core.v1.HttpResponse
+	21,  // 13: opamp.core.v1.Input.http_failed:type_name -> opamp.core.v1.Failed
+	20,  // 14: opamp.core.v1.Input.ws_opened:type_name -> opamp.core.v1.Id
+	23,  // 15: opamp.core.v1.Input.ws_failed:type_name -> opamp.core.v1.WsFailed
+	24,  // 16: opamp.core.v1.Input.ws_message:type_name -> opamp.core.v1.WsMessage
+	25,  // 17: opamp.core.v1.Input.ws_closed:type_name -> opamp.core.v1.WsClosed
+	21,  // 18: opamp.core.v1.Input.ws_lost:type_name -> opamp.core.v1.Failed
+	20,  // 19: opamp.core.v1.Input.stored:type_name -> opamp.core.v1.Id
+	21,  // 20: opamp.core.v1.Input.store_failed:type_name -> opamp.core.v1.Failed
+	62,  // 21: opamp.core.v1.Input.set_connection_settings_status:type_name -> opamp.proto.v1.ConnectionSettingsStatus
+	63,  // 22: opamp.core.v1.Input.set_available_components:type_name -> opamp.proto.v1.AvailableComponents
+	64,  // 23: opamp.core.v1.Input.set_custom_capabilities:type_name -> opamp.proto.v1.CustomCapabilities
+	65,  // 24: opamp.core.v1.Input.send_custom_message:type_name -> opamp.proto.v1.CustomMessage
+	16,  // 25: opamp.core.v1.Input.package_installed:type_name -> opamp.core.v1.PackageInstalled
+	17,  // 26: opamp.core.v1.Input.package_removed:type_name -> opamp.core.v1.PackageRemoved
+	18,  // 27: opamp.core.v1.Input.downloaded:type_name -> opamp.core.v1.Downloaded
+	21,  // 28: opamp.core.v1.Input.download_failed:type_name -> opamp.core.v1.Failed
+	13,  // 29: opamp.core.v1.Input.proxy_answer:type_name -> opamp.core.v1.ProxyAnswer
+	14,  // 30: opamp.core.v1.Input.stream_resolved:type_name -> opamp.core.v1.StreamResolved
+	20,  // 31: opamp.core.v1.Input.stream_opened:type_name -> opamp.core.v1.Id
+	20,  // 32: opamp.core.v1.Input.stream_tls_ready:type_name -> opamp.core.v1.Id
+	24,  // 33: opamp.core.v1.Input.stream_data:type_name -> opamp.core.v1.WsMessage
+	20,  // 34: opamp.core.v1.Input.stream_eof:type_name -> opamp.core.v1.Id
+	21,  // 35: opamp.core.v1.Input.stream_failed:type_name -> opamp.core.v1.Failed
+	20,  // 36: opamp.core.v1.Input.stream_spliced:type_name -> opamp.core.v1.Id
+	19,  // 37: opamp.core.v1.Input.download_response:type_name -> opamp.core.v1.DownloadResponse
+	9,   // 38: opamp.core.v1.Input.set_auth_headers:type_name -> opamp.core.v1.Headers
+	10,  // 39: opamp.core.v1.Input.abort:type_name -> opamp.core.v1.Empty
+	8,   // 40: opamp.core.v1.ProxyAnswer.headers:type_name -> opamp.core.v1.Header
 	0,   // 41: opamp.core.v1.PackageInstalled.failure:type_name -> opamp.core.v1.PackageFailure
 	0,   // 42: opamp.core.v1.PackageRemoved.failure:type_name -> opamp.core.v1.PackageFailure
-	6,   // 43: opamp.core.v1.DownloadResponse.location_origin:type_name -> opamp.core.v1.Origin
-	7,   // 44: opamp.core.v1.HttpResponse.headers:type_name -> opamp.core.v1.Header
-	7,   // 45: opamp.core.v1.WsFailed.headers:type_name -> opamp.core.v1.Header
-	11,  // 46: opamp.core.v1.Step.input:type_name -> opamp.core.v1.Input
-	27,  // 47: opamp.core.v1.Reply.output:type_name -> opamp.core.v1.Output
-	30,  // 48: opamp.core.v1.Output.effects:type_name -> opamp.core.v1.Effect
-	29,  // 49: opamp.core.v1.Output.limits:type_name -> opamp.core.v1.Limits
-	28,  // 50: opamp.core.v1.Output.resumed:type_name -> opamp.core.v1.Resumed
-	65,  // 51: opamp.core.v1.Resumed.applied_remote_config:type_name -> opamp.proto.v1.AgentRemoteConfig
-	65,  // 52: opamp.core.v1.Resumed.remote_config:type_name -> opamp.proto.v1.AgentRemoteConfig
-	60,  // 53: opamp.core.v1.Resumed.remote_config_refused:type_name -> opamp.proto.v1.RemoteConfigStatus
-	66,  // 54: opamp.core.v1.Resumed.connection_settings:type_name -> opamp.proto.v1.ConnectionSettingsOffers
-	38,  // 55: opamp.core.v1.Effect.http_request:type_name -> opamp.core.v1.HttpRequest
-	39,  // 56: opamp.core.v1.Effect.ws_open:type_name -> opamp.core.v1.WsOpen
-	23,  // 57: opamp.core.v1.Effect.ws_send:type_name -> opamp.core.v1.WsMessage
-	19,  // 58: opamp.core.v1.Effect.ws_close:type_name -> opamp.core.v1.Id
-	40,  // 59: opamp.core.v1.Effect.notify:type_name -> opamp.core.v1.Notification
-	37,  // 60: opamp.core.v1.Effect.store:type_name -> opamp.core.v1.Store
-	36,  // 61: opamp.core.v1.Effect.download:type_name -> opamp.core.v1.Download
-	19,  // 62: opamp.core.v1.Effect.discard:type_name -> opamp.core.v1.Id
-	19,  // 63: opamp.core.v1.Effect.cancel:type_name -> opamp.core.v1.Id
-	32,  // 64: opamp.core.v1.Effect.proxy_query:type_name -> opamp.core.v1.Url
-	33,  // 65: opamp.core.v1.Effect.stream_resolve:type_name -> opamp.core.v1.StreamName
-	35,  // 66: opamp.core.v1.Effect.stream_open:type_name -> opamp.core.v1.StreamOpen
-	33,  // 67: opamp.core.v1.Effect.stream_start_tls:type_name -> opamp.core.v1.StreamName
-	23,  // 68: opamp.core.v1.Effect.stream_write:type_name -> opamp.core.v1.WsMessage
-	31,  // 69: opamp.core.v1.Effect.stream_close:type_name -> opamp.core.v1.StreamClose
-	23,  // 70: opamp.core.v1.Effect.download_data:type_name -> opamp.core.v1.WsMessage
-	19,  // 71: opamp.core.v1.Effect.download_done:type_name -> opamp.core.v1.Id
-	34,  // 72: opamp.core.v1.Effect.stream_splice:type_name -> opamp.core.v1.StreamSplice
-	7,   // 73: opamp.core.v1.Download.headers:type_name -> opamp.core.v1.Header
-	7,   // 74: opamp.core.v1.HttpRequest.headers:type_name -> opamp.core.v1.Header
-	7,   // 75: opamp.core.v1.WsOpen.headers:type_name -> opamp.core.v1.Header
-	9,   // 76: opamp.core.v1.Notification.connected:type_name -> opamp.core.v1.Empty
-	45,  // 77: opamp.core.v1.Notification.connect_failed:type_name -> opamp.core.v1.NotifyConnectFailed
-	46,  // 78: opamp.core.v1.Notification.error_response:type_name -> opamp.core.v1.ErrorResponse
-	65,  // 79: opamp.core.v1.Notification.remote_config:type_name -> opamp.proto.v1.AgentRemoteConfig
-	67,  // 80: opamp.core.v1.Notification.command:type_name -> opamp.proto.v1.ServerToAgentCommand
-	47,  // 81: opamp.core.v1.Notification.status_too_large:type_name -> opamp.core.v1.StatusTooLarge
-	10,  // 82: opamp.core.v1.Notification.bad_message:type_name -> opamp.core.v1.Detail
-	9,   // 83: opamp.core.v1.Notification.stopped:type_name -> opamp.core.v1.Empty
-	66,  // 84: opamp.core.v1.Notification.connection_settings:type_name -> opamp.proto.v1.ConnectionSettingsOffers
-	64,  // 85: opamp.core.v1.Notification.custom_message:type_name -> opamp.proto.v1.CustomMessage
-	63,  // 86: opamp.core.v1.Notification.server_custom_capabilities:type_name -> opamp.proto.v1.CustomCapabilities
-	44,  // 87: opamp.core.v1.Notification.custom_message_not_sent:type_name -> opamp.core.v1.CustomMessageNotSent
-	43,  // 88: opamp.core.v1.Notification.install_package:type_name -> opamp.core.v1.InstallPackage
-	14,  // 89: opamp.core.v1.Notification.remove_package:type_name -> opamp.core.v1.Name
-	42,  // 90: opamp.core.v1.Notification.save_stalled:type_name -> opamp.core.v1.SaveStalled
-	41,  // 91: opamp.core.v1.Notification.state_from_newer_version:type_name -> opamp.core.v1.StateFromNewerVersion
-	68,  // 92: opamp.core.v1.InstallPackage.package:type_name -> opamp.proto.v1.PackageAvailable
-	64,  // 93: opamp.core.v1.CustomMessageNotSent.message:type_name -> opamp.proto.v1.CustomMessage
+	7,   // 43: opamp.core.v1.DownloadResponse.location_origin:type_name -> opamp.core.v1.Origin
+	8,   // 44: opamp.core.v1.HttpResponse.headers:type_name -> opamp.core.v1.Header
+	8,   // 45: opamp.core.v1.WsFailed.headers:type_name -> opamp.core.v1.Header
+	12,  // 46: opamp.core.v1.Step.input:type_name -> opamp.core.v1.Input
+	28,  // 47: opamp.core.v1.Reply.output:type_name -> opamp.core.v1.Output
+	31,  // 48: opamp.core.v1.Output.effects:type_name -> opamp.core.v1.Effect
+	30,  // 49: opamp.core.v1.Output.limits:type_name -> opamp.core.v1.Limits
+	29,  // 50: opamp.core.v1.Output.resumed:type_name -> opamp.core.v1.Resumed
+	66,  // 51: opamp.core.v1.Resumed.applied_remote_config:type_name -> opamp.proto.v1.AgentRemoteConfig
+	66,  // 52: opamp.core.v1.Resumed.remote_config:type_name -> opamp.proto.v1.AgentRemoteConfig
+	61,  // 53: opamp.core.v1.Resumed.remote_config_refused:type_name -> opamp.proto.v1.RemoteConfigStatus
+	67,  // 54: opamp.core.v1.Resumed.connection_settings:type_name -> opamp.proto.v1.ConnectionSettingsOffers
+	39,  // 55: opamp.core.v1.Effect.http_request:type_name -> opamp.core.v1.HttpRequest
+	40,  // 56: opamp.core.v1.Effect.ws_open:type_name -> opamp.core.v1.WsOpen
+	24,  // 57: opamp.core.v1.Effect.ws_send:type_name -> opamp.core.v1.WsMessage
+	20,  // 58: opamp.core.v1.Effect.ws_close:type_name -> opamp.core.v1.Id
+	41,  // 59: opamp.core.v1.Effect.notify:type_name -> opamp.core.v1.Notification
+	38,  // 60: opamp.core.v1.Effect.store:type_name -> opamp.core.v1.Store
+	37,  // 61: opamp.core.v1.Effect.download:type_name -> opamp.core.v1.Download
+	20,  // 62: opamp.core.v1.Effect.discard:type_name -> opamp.core.v1.Id
+	20,  // 63: opamp.core.v1.Effect.cancel:type_name -> opamp.core.v1.Id
+	33,  // 64: opamp.core.v1.Effect.proxy_query:type_name -> opamp.core.v1.Url
+	34,  // 65: opamp.core.v1.Effect.stream_resolve:type_name -> opamp.core.v1.StreamName
+	36,  // 66: opamp.core.v1.Effect.stream_open:type_name -> opamp.core.v1.StreamOpen
+	34,  // 67: opamp.core.v1.Effect.stream_start_tls:type_name -> opamp.core.v1.StreamName
+	24,  // 68: opamp.core.v1.Effect.stream_write:type_name -> opamp.core.v1.WsMessage
+	32,  // 69: opamp.core.v1.Effect.stream_close:type_name -> opamp.core.v1.StreamClose
+	24,  // 70: opamp.core.v1.Effect.download_data:type_name -> opamp.core.v1.WsMessage
+	20,  // 71: opamp.core.v1.Effect.download_done:type_name -> opamp.core.v1.Id
+	35,  // 72: opamp.core.v1.Effect.stream_splice:type_name -> opamp.core.v1.StreamSplice
+	8,   // 73: opamp.core.v1.Download.headers:type_name -> opamp.core.v1.Header
+	8,   // 74: opamp.core.v1.HttpRequest.headers:type_name -> opamp.core.v1.Header
+	8,   // 75: opamp.core.v1.WsOpen.headers:type_name -> opamp.core.v1.Header
+	10,  // 76: opamp.core.v1.Notification.connected:type_name -> opamp.core.v1.Empty
+	46,  // 77: opamp.core.v1.Notification.connect_failed:type_name -> opamp.core.v1.NotifyConnectFailed
+	47,  // 78: opamp.core.v1.Notification.error_response:type_name -> opamp.core.v1.ErrorResponse
+	66,  // 79: opamp.core.v1.Notification.remote_config:type_name -> opamp.proto.v1.AgentRemoteConfig
+	68,  // 80: opamp.core.v1.Notification.command:type_name -> opamp.proto.v1.ServerToAgentCommand
+	48,  // 81: opamp.core.v1.Notification.status_too_large:type_name -> opamp.core.v1.StatusTooLarge
+	11,  // 82: opamp.core.v1.Notification.bad_message:type_name -> opamp.core.v1.Detail
+	10,  // 83: opamp.core.v1.Notification.stopped:type_name -> opamp.core.v1.Empty
+	67,  // 84: opamp.core.v1.Notification.connection_settings:type_name -> opamp.proto.v1.ConnectionSettingsOffers
+	65,  // 85: opamp.core.v1.Notification.custom_message:type_name -> opamp.proto.v1.CustomMessage
+	64,  // 86: opamp.core.v1.Notification.server_custom_capabilities:type_name -> opamp.proto.v1.CustomCapabilities
+	45,  // 87: opamp.core.v1.Notification.custom_message_not_sent:type_name -> opamp.core.v1.CustomMessageNotSent
+	44,  // 88: opamp.core.v1.Notification.install_package:type_name -> opamp.core.v1.InstallPackage
+	15,  // 89: opamp.core.v1.Notification.remove_package:type_name -> opamp.core.v1.Name
+	43,  // 90: opamp.core.v1.Notification.save_stalled:type_name -> opamp.core.v1.SaveStalled
+	42,  // 91: opamp.core.v1.Notification.state_from_newer_version:type_name -> opamp.core.v1.StateFromNewerVersion
+	69,  // 92: opamp.core.v1.InstallPackage.package:type_name -> opamp.proto.v1.PackageAvailable
+	65,  // 93: opamp.core.v1.CustomMessageNotSent.message:type_name -> opamp.proto.v1.CustomMessage
 	1,   // 94: opamp.core.v1.StatusTooLarge.field:type_name -> opamp.core.v1.StatusField
-	51,  // 95: opamp.core.v1.SetupCall.start:type_name -> opamp.core.v1.SetupStart
-	55,  // 96: opamp.core.v1.SetupCall.identity:type_name -> opamp.core.v1.SetupIdentity
-	53,  // 97: opamp.core.v1.SetupReply.started:type_name -> opamp.core.v1.SetupStarted
-	56,  // 98: opamp.core.v1.SetupReply.identified:type_name -> opamp.core.v1.SetupIdentified
-	50,  // 99: opamp.core.v1.SetupStart.env:type_name -> opamp.core.v1.Variable
+	52,  // 95: opamp.core.v1.SetupCall.start:type_name -> opamp.core.v1.SetupStart
+	56,  // 96: opamp.core.v1.SetupCall.identity:type_name -> opamp.core.v1.SetupIdentity
+	54,  // 97: opamp.core.v1.SetupReply.started:type_name -> opamp.core.v1.SetupStarted
+	57,  // 98: opamp.core.v1.SetupReply.identified:type_name -> opamp.core.v1.SetupIdentified
+	51,  // 99: opamp.core.v1.SetupStart.env:type_name -> opamp.core.v1.Variable
 	2,   // 100: opamp.core.v1.SetupStart.os:type_name -> opamp.core.v1.SetupOs
-	52,  // 101: opamp.core.v1.SetupStart.code:type_name -> opamp.core.v1.SetupInCode
-	7,   // 102: opamp.core.v1.SetupInCode.headers:type_name -> opamp.core.v1.Header
-	7,   // 103: opamp.core.v1.SetupStarted.headers:type_name -> opamp.core.v1.Header
-	54,  // 104: opamp.core.v1.SetupStarted.hints:type_name -> opamp.core.v1.SetupHints
-	3,   // 105: opamp.core.v1.SetupIdentified.from:type_name -> opamp.core.v1.SetupUidFrom
-	3,   // 106: opamp.core.v1.SetupIdentified.unsaved_from:type_name -> opamp.core.v1.SetupUidFrom
-	107, // [107:107] is the sub-list for method output_type
-	107, // [107:107] is the sub-list for method input_type
-	107, // [107:107] is the sub-list for extension type_name
-	107, // [107:107] is the sub-list for extension extendee
-	0,   // [0:107] is the sub-list for field type_name
+	53,  // 101: opamp.core.v1.SetupStart.code:type_name -> opamp.core.v1.SetupInCode
+	8,   // 102: opamp.core.v1.SetupInCode.headers:type_name -> opamp.core.v1.Header
+	3,   // 103: opamp.core.v1.SetupStarted.off_level:type_name -> opamp.core.v1.SetupOffLevel
+	8,   // 104: opamp.core.v1.SetupStarted.headers:type_name -> opamp.core.v1.Header
+	55,  // 105: opamp.core.v1.SetupStarted.hints:type_name -> opamp.core.v1.SetupHints
+	4,   // 106: opamp.core.v1.SetupIdentified.from:type_name -> opamp.core.v1.SetupUidFrom
+	4,   // 107: opamp.core.v1.SetupIdentified.unsaved_from:type_name -> opamp.core.v1.SetupUidFrom
+	108, // [108:108] is the sub-list for method output_type
+	108, // [108:108] is the sub-list for method input_type
+	108, // [108:108] is the sub-list for extension type_name
+	108, // [108:108] is the sub-list for extension extendee
+	0,   // [0:108] is the sub-list for field type_name
 }
 
 func init() { file_opamp_core_v1_core_proto_init() }
@@ -5831,7 +5894,7 @@ func file_opamp_core_v1_core_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_opamp_core_v1_core_proto_rawDesc), len(file_opamp_core_v1_core_proto_rawDesc)),
-			NumEnums:      4,
+			NumEnums:      5,
 			NumMessages:   53,
 			NumExtensions: 0,
 			NumServices:   0,

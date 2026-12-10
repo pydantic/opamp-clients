@@ -94,7 +94,7 @@ namespace Logfire.Fleet.Client.Sdk {
             "cC5zZGsudjEuQWdlbnRMb2dIAEIICgZlZmZlY3QihAEKCEFnZW50TG9nEisK",
             "BWxldmVsGAEgASgOMhwub3BhbXAuc2RrLnYxLkFnZW50TG9nLkxldmVsEgwK",
             "BHRleHQYAiABKAkiPQoFTGV2ZWwSCQoFREVCVUcQABIICgRJTkZPEAESCgoG",
-            "Tk9USUNFEAISCAoEV0FSThADEgkKBUVSUk9SEAQimwQKCkFnZW50U3RhdGUS",
+            "Tk9USUNFEAISCAoEV0FSThADEgkKBUVSUk9SEAQixQQKCkFnZW50U3RhdGUS",
             "IAoEaG9zdBgBIAEoCzISLm9wYW1wLnNkay52MS5Ib3N0EhEKCXN0YXRlX2Rp",
             "chgCIAEoCBIPCgdjdXJyZW50GAMgASgMEhAKCGF0X3N0YXJ0GAQgASgMEhEK",
             "CWVmZmVjdGl2ZRgFIAEoCRIpCglleHBvcnRlcnMYBiADKAsyFi5vcGFtcC5z",
@@ -105,89 +105,90 @@ namespace Logfire.Fleet.Client.Sdk {
             "CghlbmRwb2ludBgMIAEoCRIPCgdzZXJ2aWNlGA0gASgJEgsKA3VpZBgOIAEo",
             "CRInCgVoaW50cxgPIAEoCzIYLm9wYW1wLnNkay52MS5BZ2VudEhpbnRzEgwK",
             "BGV2ZXIYECABKAgSDwoHZmFpbGluZxgRIAEoCBIVCg1hc2tlZF91bml4X21z",
-            "GBIgASgEEhUKDWFza2VkX21vbm9fbXMYEyABKARCFQoTX3JlZnJlc2hfYXRf",
-            "dW5peF9tc0IWChRfcmVmcmVzaF9kdWVfbW9ub19tcyKRAQoMRXhwb3J0Q291",
-            "bnRzEioKBnRyYWNlcxgBIAEoCzIaLm9wYW1wLnNkay52MS5TaWduYWxDb3Vu",
-            "dHMSKwoHbWV0cmljcxgCIAEoCzIaLm9wYW1wLnNkay52MS5TaWduYWxDb3Vu",
-            "dHMSKAoEbG9ncxgDIAEoCzIaLm9wYW1wLnNkay52MS5TaWduYWxDb3VudHMi",
-            "kQEKDFNpZ25hbENvdW50cxISCgpleHBvcnRzX29rGAEgASgEEhYKDmV4cG9y",
-            "dHNfZmFpbGVkGAIgASgEEhQKDGl0ZW1zX2ZhaWxlZBgDIAEoBBIWCg5pdGVt",
-            "c19maWx0ZXJlZBgEIAEoBBITCgtsYXN0X2ZhaWxlZBgFIAEoCBISCgpsYXN0",
-            "X2Vycm9yGAYgASgJImYKDEhlYWx0aFJlcG9ydBIMCgRzZW5kGAEgASgIEjIK",
-            "CWV4cG9ydGVycxgCIAEoCzIfLm9wYW1wLnByb3RvLnYxLkNvbXBvbmVudEhl",
-            "YWx0aBIUCgxzZW50X3VuaXhfbXMYAyABKAQibQoIRGVzY3JpYmUSKgoIcmVz",
-            "b3VyY2UYASADKAsyGC5vcGFtcC5wcm90by52MS5LZXlWYWx1ZRIgCgRob3N0",
-            "GAIgASgLMhIub3BhbXAuc2RrLnYxLkhvc3QSEwoLbm93X3VuaXhfbXMYAyAB",
-            "KAQibwoKQ29tcG9uZW50cxIqCglpbnZlbnRvcnkYASABKAsyFy5vcGFtcC5z",
-            "ZGsudjEuSW52ZW50b3J5EiAKBGhvc3QYAiABKAsyEi5vcGFtcC5zZGsudjEu",
-            "SG9zdBITCgtub3dfdW5peF9tcxgDIAEoBCLMAQoJSW52ZW50b3J5EhMKC2lu",
-            "dGVncmF0aW9uGAEgASgJEhsKE2ludGVncmF0aW9uX3ZlcnNpb24YAiABKAkS",
-            "FAoMc2RrX2xhbmd1YWdlGAMgASgJEhMKC3Nka192ZXJzaW9uGAQgASgJEjcK",
-            "EGluc3RydW1lbnRhdGlvbnMYBSADKAsyHS5vcGFtcC5zZGsudjEuSW5zdHJ1",
-            "bWVudGF0aW9uEikKCWV4cG9ydGVycxgGIAMoCzIWLm9wYW1wLnNkay52MS5F",
-            "eHBvcnRlciIwCg9JbnN0cnVtZW50YXRpb24SDAoEbmFtZRgBIAEoCRIPCgd2",
-            "ZXJzaW9uGAIgASgJIkwKCEV4cG9ydGVyEg4KBnNpZ25hbBgBIAEoCRIMCgRu",
-            "YW1lGAIgASgJEg0KBWdhdGVkGAMgASgIEhMKC2Rlc3RpbmF0aW9uGAQgASgJ",
-            "InQKCUV4cG9ydGVycxIqCgVmb3VuZBgBIAMoCzIbLm9wYW1wLnNkay52MS5G",
-            "b3VuZEV4cG9ydGVyEiEKA2VudhgCIAMoCzIULm9wYW1wLnNkay52MS5FbnZW",
-            "YXISGAoQZGVmYXVsdF9wcm90b2NvbBgDIAEoCSJgCg1Gb3VuZEV4cG9ydGVy",
-            "Eg4KBnNpZ25hbBgBIAEoCRIMCgRraW5kGAIgASgJEg0KBWdhdGVkGAMgASgI",
-            "EhAKCGVuZHBvaW50GAQgASgJEhAKCGZyb21fZW52GAUgASgIIiUKBkVudlZh",
-            "chIMCgRuYW1lGAEgASgJEg0KBXZhbHVlGAIgASgJInUKEEV4cG9ydGVyc0Rl",
-            "Y2lkZWQSKQoJZXhwb3J0ZXJzGAEgAygLMhYub3BhbXAuc2RrLnYxLkV4cG9y",
-            "dGVyEhAKCGdvdmVybmVkGAIgAygJEhIKCnVuZ292ZXJuZWQYAyADKAkSEAoI",
-            "d2FybmluZ3MYBCADKAkiggIKCEV2YWx1YXRlEhAKCHNldHRpbmdzGAEgASgM",
-            "EiAKBGhvc3QYAiABKAsyEi5vcGFtcC5zZGsudjEuSG9zdBITCgtub3dfdW5p",
-            "eF9tcxgHIAEoBBInCgRzcGFuGAMgASgLMhcub3BhbXAuc2RrLnYxLlNwYW5T",
-            "dGFydEgAEiYKA2xvZxgEIAEoCzIXLm9wYW1wLnNkay52MS5Mb2dSZWNvcmRI",
-            "ABIuCgphdHRyaWJ1dGVzGAUgASgLMhgub3BhbXAuc2RrLnYxLkF0dHJpYnV0",
-            "ZXNIABIjCgNjYXAYBiABKAsyFC5vcGFtcC5zZGsudjEuQ2FwUnVuSABCBwoF",
-            "aW5wdXQifQoGQ2FwUnVuEisKBnNpZ25hbBgBIAEoDjIbLm9wYW1wLnNkay52",
-            "MS5DYXBSdW4uU2lnbmFsEiYKBmV2ZW50cxgCIAMoCzIWLm9wYW1wLnNkay52",
-            "MS5DYXBFdmVudCIeCgZTaWduYWwSCgoGVFJBQ0VTEAASCAoETE9HUxABImEK",
-            "CENhcEV2ZW50Eg0KBWF0X25zGAEgASgEEiQKBnBhcmVudBgCIAEoDjIULm9w",
-            "YW1wLnNkay52MS5QYXJlbnQSDwoHc2FtcGxlZBgDIAEoCBIPCgdyZWNvcmRz",
-            "GAQgASgEImIKCkF0dHJpYnV0ZXMSLAoKYXR0cmlidXRlcxgBIAMoCzIYLm9w",
-            "YW1wLnByb3RvLnYxLktleVZhbHVlEiYKBGJvZHkYAiABKAsyGC5vcGFtcC5w",
-            "cm90by52MS5BbnlWYWx1ZSIsCglMb2dSZWNvcmQSDQoFc2NvcGUYASABKAkS",
-            "EAoIc2V2ZXJpdHkYAiABKA0ikwEKCVNwYW5TdGFydBIMCgRuYW1lGAEgASgJ",
-            "EiQKBGtpbmQYAiABKA4yFi5vcGFtcC5zZGsudjEuU3BhbktpbmQSLAoKYXR0",
-            "cmlidXRlcxgDIAMoCzIYLm9wYW1wLnByb3RvLnYxLktleVZhbHVlEiQKBnBh",
-            "cmVudBgEIAEoDjIULm9wYW1wLnNkay52MS5QYXJlbnQiygEKCUV2YWx1YXRl",
-            "ZBIPCgdyZWZ1c2VkGAEgASgJEiwKCHNhbXBsaW5nGAIgASgLMhoub3BhbXAu",
-            "c2RrLnYxLlNwYW5TYW1wbGluZxIRCgRrZXB0GAMgASgISACIAQESKgoIcmVk",
-            "YWN0ZWQYBCADKAsyGC5vcGFtcC5wcm90by52MS5LZXlWYWx1ZRImCgRib2R5",
-            "GAYgASgLMhgub3BhbXAucHJvdG8udjEuQW55VmFsdWUSDgoGcGFzc2VkGAUg",
-            "AygEQgcKBV9rZXB0IrIBCgxTcGFuU2FtcGxpbmcSKwoDaG93GAEgASgOMh4u",
-            "b3BhbXAuc2RrLnYxLlNwYW5TYW1wbGluZy5Ib3cSFgoOcGFyZW50X3NhbXBs",
-            "ZWQYAiABKAgSDAoEcmF0ZRgDIAEoARIRCgRydWxlGAQgASgNSACIAQEiMwoD",
-            "SG93EhEKDUZPTExPV19QQVJFTlQQABIICgRSQVRFEAESDwoLQVBQX1NBTVBM",
-            "RVIQAkIHCgVfcnVsZSLFAgoHUmVxdWVzdBIqCghkZXNjcmliZRgDIAEoCzIW",
-            "Lm9wYW1wLnNkay52MS5EZXNjcmliZUgAEioKCGV2YWx1YXRlGAQgASgLMhYu",
-            "b3BhbXAuc2RrLnYxLkV2YWx1YXRlSAASLgoKY29tcG9uZW50cxgHIAEoCzIY",
-            "Lm9wYW1wLnNkay52MS5Db21wb25lbnRzSAASLAoJZXhwb3J0ZXJzGAkgASgL",
-            "Mhcub3BhbXAuc2RrLnYxLkV4cG9ydGVyc0gAEi8KC2FnZW50X3N0YXJ0GAog",
-            "ASgLMhgub3BhbXAuc2RrLnYxLkFnZW50U3RhcnRIABItCgphZ2VudF9zdGVw",
-            "GAsgASgLMhcub3BhbXAuc2RrLnYxLkFnZW50U3RlcEgAQgYKBGNhbGxKBAgB",
-            "EAJKBAgCEANKBAgFEAZKBAgGEAdKBAgIEAki3AIKBVJlcGx5EjcKC2Rlc2Ny",
-            "aXB0aW9uGAMgASgLMiAub3BhbXAucHJvdG8udjEuQWdlbnREZXNjcmlwdGlv",
-            "bkgAEg8KBWVycm9yGAQgASgJSAASLAoJZXZhbHVhdGVkGAUgASgLMhcub3Bh",
-            "bXAuc2RrLnYxLkV2YWx1YXRlZEgAEkMKFGF2YWlsYWJsZV9jb21wb25lbnRz",
-            "GAggASgLMiMub3BhbXAucHJvdG8udjEuQXZhaWxhYmxlQ29tcG9uZW50c0gA",
-            "EjsKEWV4cG9ydGVyc19kZWNpZGVkGAogASgLMh4ub3BhbXAuc2RrLnYxLkV4",
-            "cG9ydGVyc0RlY2lkZWRIABIxCgxhZ2VudF9vdXRwdXQYCyABKAsyGS5vcGFt",
-            "cC5zZGsudjEuQWdlbnRPdXRwdXRIAEIICgZyZXN1bHRKBAgBEAJKBAgCEANK",
-            "BAgGEAdKBAgHEAhKBAgJEAoqmQEKCFNwYW5LaW5kEhkKFVNQQU5fS0lORF9V",
-            "TlNQRUNJRklFRBAAEhYKElNQQU5fS0lORF9JTlRFUk5BTBABEhQKEFNQQU5f",
-            "S0lORF9TRVJWRVIQAhIUChBTUEFOX0tJTkRfQ0xJRU5UEAMSFgoSU1BBTl9L",
-            "SU5EX1BST0RVQ0VSEAQSFgoSU1BBTl9LSU5EX0NPTlNVTUVSEAUqhwEKBlBh",
-            "cmVudBIPCgtQQVJFTlRfTk9ORRAAEhgKFFBBUkVOVF9MT0NBTF9TQU1QTEVE",
-            "EAESGgoWUEFSRU5UX0xPQ0FMX1VOU0FNUExFRBACEhkKFVBBUkVOVF9SRU1P",
-            "VEVfU0FNUExFRBADEhsKF1BBUkVOVF9SRU1PVEVfVU5TQU1QTEVEEARCjQEK",
-            "HmRldi5weWRhbnRpYy5sb2dmaXJlLmZsZWV0LnNka0INU2V0dGluZ3NQcm90",
-            "b1pBZ2l0aHViLmNvbS9weWRhbnRpYy9vcGFtcC1jbGllbnRzL2dvL29wYW1w",
-            "L3Nka3NldHRpbmdzL3NldHRpbmdzcGKqAhhMb2dmaXJlLkZsZWV0LkNsaWVu",
-            "dC5TZGtiBnByb3RvMw=="));
+            "GBIgASgEEhUKDWFza2VkX21vbm9fbXMYEyABKAQSGAoLYXV0aF9kdWVfbXMY",
+            "FCABKARIAogBAUIVChNfcmVmcmVzaF9hdF91bml4X21zQhYKFF9yZWZyZXNo",
+            "X2R1ZV9tb25vX21zQg4KDF9hdXRoX2R1ZV9tcyKRAQoMRXhwb3J0Q291bnRz",
+            "EioKBnRyYWNlcxgBIAEoCzIaLm9wYW1wLnNkay52MS5TaWduYWxDb3VudHMS",
+            "KwoHbWV0cmljcxgCIAEoCzIaLm9wYW1wLnNkay52MS5TaWduYWxDb3VudHMS",
+            "KAoEbG9ncxgDIAEoCzIaLm9wYW1wLnNkay52MS5TaWduYWxDb3VudHMikQEK",
+            "DFNpZ25hbENvdW50cxISCgpleHBvcnRzX29rGAEgASgEEhYKDmV4cG9ydHNf",
+            "ZmFpbGVkGAIgASgEEhQKDGl0ZW1zX2ZhaWxlZBgDIAEoBBIWCg5pdGVtc19m",
+            "aWx0ZXJlZBgEIAEoBBITCgtsYXN0X2ZhaWxlZBgFIAEoCBISCgpsYXN0X2Vy",
+            "cm9yGAYgASgJImYKDEhlYWx0aFJlcG9ydBIMCgRzZW5kGAEgASgIEjIKCWV4",
+            "cG9ydGVycxgCIAEoCzIfLm9wYW1wLnByb3RvLnYxLkNvbXBvbmVudEhlYWx0",
+            "aBIUCgxzZW50X3VuaXhfbXMYAyABKAQibQoIRGVzY3JpYmUSKgoIcmVzb3Vy",
+            "Y2UYASADKAsyGC5vcGFtcC5wcm90by52MS5LZXlWYWx1ZRIgCgRob3N0GAIg",
+            "ASgLMhIub3BhbXAuc2RrLnYxLkhvc3QSEwoLbm93X3VuaXhfbXMYAyABKAQi",
+            "bwoKQ29tcG9uZW50cxIqCglpbnZlbnRvcnkYASABKAsyFy5vcGFtcC5zZGsu",
+            "djEuSW52ZW50b3J5EiAKBGhvc3QYAiABKAsyEi5vcGFtcC5zZGsudjEuSG9z",
+            "dBITCgtub3dfdW5peF9tcxgDIAEoBCLMAQoJSW52ZW50b3J5EhMKC2ludGVn",
+            "cmF0aW9uGAEgASgJEhsKE2ludGVncmF0aW9uX3ZlcnNpb24YAiABKAkSFAoM",
+            "c2RrX2xhbmd1YWdlGAMgASgJEhMKC3Nka192ZXJzaW9uGAQgASgJEjcKEGlu",
+            "c3RydW1lbnRhdGlvbnMYBSADKAsyHS5vcGFtcC5zZGsudjEuSW5zdHJ1bWVu",
+            "dGF0aW9uEikKCWV4cG9ydGVycxgGIAMoCzIWLm9wYW1wLnNkay52MS5FeHBv",
+            "cnRlciIwCg9JbnN0cnVtZW50YXRpb24SDAoEbmFtZRgBIAEoCRIPCgd2ZXJz",
+            "aW9uGAIgASgJIkwKCEV4cG9ydGVyEg4KBnNpZ25hbBgBIAEoCRIMCgRuYW1l",
+            "GAIgASgJEg0KBWdhdGVkGAMgASgIEhMKC2Rlc3RpbmF0aW9uGAQgASgJInQK",
+            "CUV4cG9ydGVycxIqCgVmb3VuZBgBIAMoCzIbLm9wYW1wLnNkay52MS5Gb3Vu",
+            "ZEV4cG9ydGVyEiEKA2VudhgCIAMoCzIULm9wYW1wLnNkay52MS5FbnZWYXIS",
+            "GAoQZGVmYXVsdF9wcm90b2NvbBgDIAEoCSJgCg1Gb3VuZEV4cG9ydGVyEg4K",
+            "BnNpZ25hbBgBIAEoCRIMCgRraW5kGAIgASgJEg0KBWdhdGVkGAMgASgIEhAK",
+            "CGVuZHBvaW50GAQgASgJEhAKCGZyb21fZW52GAUgASgIIiUKBkVudlZhchIM",
+            "CgRuYW1lGAEgASgJEg0KBXZhbHVlGAIgASgJInUKEEV4cG9ydGVyc0RlY2lk",
+            "ZWQSKQoJZXhwb3J0ZXJzGAEgAygLMhYub3BhbXAuc2RrLnYxLkV4cG9ydGVy",
+            "EhAKCGdvdmVybmVkGAIgAygJEhIKCnVuZ292ZXJuZWQYAyADKAkSEAoId2Fy",
+            "bmluZ3MYBCADKAkiggIKCEV2YWx1YXRlEhAKCHNldHRpbmdzGAEgASgMEiAK",
+            "BGhvc3QYAiABKAsyEi5vcGFtcC5zZGsudjEuSG9zdBITCgtub3dfdW5peF9t",
+            "cxgHIAEoBBInCgRzcGFuGAMgASgLMhcub3BhbXAuc2RrLnYxLlNwYW5TdGFy",
+            "dEgAEiYKA2xvZxgEIAEoCzIXLm9wYW1wLnNkay52MS5Mb2dSZWNvcmRIABIu",
+            "CgphdHRyaWJ1dGVzGAUgASgLMhgub3BhbXAuc2RrLnYxLkF0dHJpYnV0ZXNI",
+            "ABIjCgNjYXAYBiABKAsyFC5vcGFtcC5zZGsudjEuQ2FwUnVuSABCBwoFaW5w",
+            "dXQifQoGQ2FwUnVuEisKBnNpZ25hbBgBIAEoDjIbLm9wYW1wLnNkay52MS5D",
+            "YXBSdW4uU2lnbmFsEiYKBmV2ZW50cxgCIAMoCzIWLm9wYW1wLnNkay52MS5D",
+            "YXBFdmVudCIeCgZTaWduYWwSCgoGVFJBQ0VTEAASCAoETE9HUxABImEKCENh",
+            "cEV2ZW50Eg0KBWF0X25zGAEgASgEEiQKBnBhcmVudBgCIAEoDjIULm9wYW1w",
+            "LnNkay52MS5QYXJlbnQSDwoHc2FtcGxlZBgDIAEoCBIPCgdyZWNvcmRzGAQg",
+            "ASgEImIKCkF0dHJpYnV0ZXMSLAoKYXR0cmlidXRlcxgBIAMoCzIYLm9wYW1w",
+            "LnByb3RvLnYxLktleVZhbHVlEiYKBGJvZHkYAiABKAsyGC5vcGFtcC5wcm90",
+            "by52MS5BbnlWYWx1ZSIsCglMb2dSZWNvcmQSDQoFc2NvcGUYASABKAkSEAoI",
+            "c2V2ZXJpdHkYAiABKA0ikwEKCVNwYW5TdGFydBIMCgRuYW1lGAEgASgJEiQK",
+            "BGtpbmQYAiABKA4yFi5vcGFtcC5zZGsudjEuU3BhbktpbmQSLAoKYXR0cmli",
+            "dXRlcxgDIAMoCzIYLm9wYW1wLnByb3RvLnYxLktleVZhbHVlEiQKBnBhcmVu",
+            "dBgEIAEoDjIULm9wYW1wLnNkay52MS5QYXJlbnQiygEKCUV2YWx1YXRlZBIP",
+            "CgdyZWZ1c2VkGAEgASgJEiwKCHNhbXBsaW5nGAIgASgLMhoub3BhbXAuc2Rr",
+            "LnYxLlNwYW5TYW1wbGluZxIRCgRrZXB0GAMgASgISACIAQESKgoIcmVkYWN0",
+            "ZWQYBCADKAsyGC5vcGFtcC5wcm90by52MS5LZXlWYWx1ZRImCgRib2R5GAYg",
+            "ASgLMhgub3BhbXAucHJvdG8udjEuQW55VmFsdWUSDgoGcGFzc2VkGAUgAygE",
+            "QgcKBV9rZXB0IrIBCgxTcGFuU2FtcGxpbmcSKwoDaG93GAEgASgOMh4ub3Bh",
+            "bXAuc2RrLnYxLlNwYW5TYW1wbGluZy5Ib3cSFgoOcGFyZW50X3NhbXBsZWQY",
+            "AiABKAgSDAoEcmF0ZRgDIAEoARIRCgRydWxlGAQgASgNSACIAQEiMwoDSG93",
+            "EhEKDUZPTExPV19QQVJFTlQQABIICgRSQVRFEAESDwoLQVBQX1NBTVBMRVIQ",
+            "AkIHCgVfcnVsZSLFAgoHUmVxdWVzdBIqCghkZXNjcmliZRgDIAEoCzIWLm9w",
+            "YW1wLnNkay52MS5EZXNjcmliZUgAEioKCGV2YWx1YXRlGAQgASgLMhYub3Bh",
+            "bXAuc2RrLnYxLkV2YWx1YXRlSAASLgoKY29tcG9uZW50cxgHIAEoCzIYLm9w",
+            "YW1wLnNkay52MS5Db21wb25lbnRzSAASLAoJZXhwb3J0ZXJzGAkgASgLMhcu",
+            "b3BhbXAuc2RrLnYxLkV4cG9ydGVyc0gAEi8KC2FnZW50X3N0YXJ0GAogASgL",
+            "Mhgub3BhbXAuc2RrLnYxLkFnZW50U3RhcnRIABItCgphZ2VudF9zdGVwGAsg",
+            "ASgLMhcub3BhbXAuc2RrLnYxLkFnZW50U3RlcEgAQgYKBGNhbGxKBAgBEAJK",
+            "BAgCEANKBAgFEAZKBAgGEAdKBAgIEAki3AIKBVJlcGx5EjcKC2Rlc2NyaXB0",
+            "aW9uGAMgASgLMiAub3BhbXAucHJvdG8udjEuQWdlbnREZXNjcmlwdGlvbkgA",
+            "Eg8KBWVycm9yGAQgASgJSAASLAoJZXZhbHVhdGVkGAUgASgLMhcub3BhbXAu",
+            "c2RrLnYxLkV2YWx1YXRlZEgAEkMKFGF2YWlsYWJsZV9jb21wb25lbnRzGAgg",
+            "ASgLMiMub3BhbXAucHJvdG8udjEuQXZhaWxhYmxlQ29tcG9uZW50c0gAEjsK",
+            "EWV4cG9ydGVyc19kZWNpZGVkGAogASgLMh4ub3BhbXAuc2RrLnYxLkV4cG9y",
+            "dGVyc0RlY2lkZWRIABIxCgxhZ2VudF9vdXRwdXQYCyABKAsyGS5vcGFtcC5z",
+            "ZGsudjEuQWdlbnRPdXRwdXRIAEIICgZyZXN1bHRKBAgBEAJKBAgCEANKBAgG",
+            "EAdKBAgHEAhKBAgJEAoqmQEKCFNwYW5LaW5kEhkKFVNQQU5fS0lORF9VTlNQ",
+            "RUNJRklFRBAAEhYKElNQQU5fS0lORF9JTlRFUk5BTBABEhQKEFNQQU5fS0lO",
+            "RF9TRVJWRVIQAhIUChBTUEFOX0tJTkRfQ0xJRU5UEAMSFgoSU1BBTl9LSU5E",
+            "X1BST0RVQ0VSEAQSFgoSU1BBTl9LSU5EX0NPTlNVTUVSEAUqhwEKBlBhcmVu",
+            "dBIPCgtQQVJFTlRfTk9ORRAAEhgKFFBBUkVOVF9MT0NBTF9TQU1QTEVEEAES",
+            "GgoWUEFSRU5UX0xPQ0FMX1VOU0FNUExFRBACEhkKFVBBUkVOVF9SRU1PVEVf",
+            "U0FNUExFRBADEhsKF1BBUkVOVF9SRU1PVEVfVU5TQU1QTEVEEARCjQEKHmRl",
+            "di5weWRhbnRpYy5sb2dmaXJlLmZsZWV0LnNka0INU2V0dGluZ3NQcm90b1pB",
+            "Z2l0aHViLmNvbS9weWRhbnRpYy9vcGFtcC1jbGllbnRzL2dvL29wYW1wL3Nk",
+            "a3NldHRpbmdzL3NldHRpbmdzcGKqAhhMb2dmaXJlLkZsZWV0LkNsaWVudC5T",
+            "ZGtiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::OpAmp.Proto.V1.AnyvalueReflection.Descriptor, global::OpAmp.Proto.V1.OpampReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Logfire.Fleet.Client.Sdk.SpanKind), typeof(global::Logfire.Fleet.Client.Sdk.Parent), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -207,7 +208,7 @@ namespace Logfire.Fleet.Client.Sdk {
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Client.Sdk.AgentOutput), global::Logfire.Fleet.Client.Sdk.AgentOutput.Parser, new[]{ "Agent", "Effects", "WakeAtMonoMs", "Effective" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Client.Sdk.AgentEffect), global::Logfire.Fleet.Client.Sdk.AgentEffect.Parser, new[]{ "Apply", "Effective", "Status", "Health", "SaveUid", "Log" }, new[]{ "Effect" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Client.Sdk.AgentLog), global::Logfire.Fleet.Client.Sdk.AgentLog.Parser, new[]{ "Level", "Text" }, null, new[]{ typeof(global::Logfire.Fleet.Client.Sdk.AgentLog.Types.Level) }, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Client.Sdk.AgentState), global::Logfire.Fleet.Client.Sdk.AgentState.Parser, new[]{ "Host", "StateDir", "Current", "AtStart", "Effective", "Exporters", "Health", "RefreshAtUnixMs", "RefreshDueMonoMs", "HealthDueMonoMs", "StartedUnixMs", "Endpoint", "Service", "Uid", "Hints", "Ever", "Failing", "AskedUnixMs", "AskedMonoMs" }, new[]{ "RefreshAtUnixMs", "RefreshDueMonoMs" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Client.Sdk.AgentState), global::Logfire.Fleet.Client.Sdk.AgentState.Parser, new[]{ "Host", "StateDir", "Current", "AtStart", "Effective", "Exporters", "Health", "RefreshAtUnixMs", "RefreshDueMonoMs", "HealthDueMonoMs", "StartedUnixMs", "Endpoint", "Service", "Uid", "Hints", "Ever", "Failing", "AskedUnixMs", "AskedMonoMs", "AuthDueMs" }, new[]{ "RefreshAtUnixMs", "RefreshDueMonoMs", "AuthDueMs" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Client.Sdk.ExportCounts), global::Logfire.Fleet.Client.Sdk.ExportCounts.Parser, new[]{ "Traces", "Metrics", "Logs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Client.Sdk.SignalCounts), global::Logfire.Fleet.Client.Sdk.SignalCounts.Parser, new[]{ "ExportsOk", "ExportsFailed", "ItemsFailed", "ItemsFiltered", "LastFailed", "LastError" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Logfire.Fleet.Client.Sdk.HealthReport), global::Logfire.Fleet.Client.Sdk.HealthReport.Parser, new[]{ "Send", "Exporters", "SentUnixMs" }, null, null, null, null),
@@ -6320,6 +6321,7 @@ namespace Logfire.Fleet.Client.Sdk {
       failing_ = other.failing_;
       askedUnixMs_ = other.askedUnixMs_;
       askedMonoMs_ = other.askedMonoMs_;
+      authDueMs_ = other.authDueMs_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -6586,6 +6588,33 @@ namespace Logfire.Fleet.Client.Sdk {
       }
     }
 
+    /// <summary>Field number for the "auth_due_ms" field.</summary>
+    public const int AuthDueMsFieldNumber = 20;
+    private readonly static ulong AuthDueMsDefaultValue = 0UL;
+
+    private ulong authDueMs_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong AuthDueMs {
+      get { if ((_hasBits0 & 4) != 0) { return authDueMs_; } else { return AuthDueMsDefaultValue; } }
+      set {
+        _hasBits0 |= 4;
+        authDueMs_ = value;
+      }
+    }
+    /// <summary>Gets whether the "auth_due_ms" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasAuthDueMs {
+      get { return (_hasBits0 & 4) != 0; }
+    }
+    /// <summary>Clears the value of the "auth_due_ms" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearAuthDueMs() {
+      _hasBits0 &= ~4;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -6620,6 +6649,7 @@ namespace Logfire.Fleet.Client.Sdk {
       if (Failing != other.Failing) return false;
       if (AskedUnixMs != other.AskedUnixMs) return false;
       if (AskedMonoMs != other.AskedMonoMs) return false;
+      if (AuthDueMs != other.AuthDueMs) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -6646,6 +6676,7 @@ namespace Logfire.Fleet.Client.Sdk {
       if (Failing != false) hash ^= Failing.GetHashCode();
       if (AskedUnixMs != 0UL) hash ^= AskedUnixMs.GetHashCode();
       if (AskedMonoMs != 0UL) hash ^= AskedMonoMs.GetHashCode();
+      if (HasAuthDueMs) hash ^= AuthDueMs.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -6737,6 +6768,10 @@ namespace Logfire.Fleet.Client.Sdk {
         output.WriteRawTag(152, 1);
         output.WriteUInt64(AskedMonoMs);
       }
+      if (HasAuthDueMs) {
+        output.WriteRawTag(160, 1);
+        output.WriteUInt64(AuthDueMs);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -6820,6 +6855,10 @@ namespace Logfire.Fleet.Client.Sdk {
         output.WriteRawTag(152, 1);
         output.WriteUInt64(AskedMonoMs);
       }
+      if (HasAuthDueMs) {
+        output.WriteRawTag(160, 1);
+        output.WriteUInt64(AuthDueMs);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -6884,6 +6923,9 @@ namespace Logfire.Fleet.Client.Sdk {
       }
       if (AskedMonoMs != 0UL) {
         size += 2 + pb::CodedOutputStream.ComputeUInt64Size(AskedMonoMs);
+      }
+      if (HasAuthDueMs) {
+        size += 2 + pb::CodedOutputStream.ComputeUInt64Size(AuthDueMs);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -6960,6 +7002,9 @@ namespace Logfire.Fleet.Client.Sdk {
       }
       if (other.AskedMonoMs != 0UL) {
         AskedMonoMs = other.AskedMonoMs;
+      }
+      if (other.HasAuthDueMs) {
+        AuthDueMs = other.AuthDueMs;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -7065,6 +7110,10 @@ namespace Logfire.Fleet.Client.Sdk {
             AskedMonoMs = input.ReadUInt64();
             break;
           }
+          case 160: {
+            AuthDueMs = input.ReadUInt64();
+            break;
+          }
         }
       }
     #endif
@@ -7167,6 +7216,10 @@ namespace Logfire.Fleet.Client.Sdk {
           }
           case 152: {
             AskedMonoMs = input.ReadUInt64();
+            break;
+          }
+          case 160: {
+            AuthDueMs = input.ReadUInt64();
             break;
           }
         }
