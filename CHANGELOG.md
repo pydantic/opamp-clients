@@ -352,6 +352,8 @@ and date. Tests, CI and docs alone don't need a line.
 
 ### Security
 
+- Go: golang.org/x/net 0.62.0 in `go/opampotel` (and the Go examples and conformance server), for
+  GO-2026-6860 and GO-2026-6866.
 - Go: `github.com/gorilla/websocket` goes to the commit the Supervisor already used
   (v1.5.4-0.20250319132907-e064f32e3674), past the fix for GO-2026-6278, in `go`,
   `go/opampextension`, `go/opampotel`, the examples and the conformance drivers (#164).
