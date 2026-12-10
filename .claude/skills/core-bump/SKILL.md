@@ -49,8 +49,7 @@ python3 scripts/gen_sdk_settings.py
 python3 scripts/gen_core.py --check && python3 scripts/gen_sdk_settings.py --check   # "generated files are up to date"
 git status --short
 ```
-Timings here: `lock` ~1 s, `fetch` ~3 s, `fetch --all-platforms` ~4 s (cached in `.opamp-core/<version>/`
-after the first download). Re-running `lock` on the pinned version leaves the lock byte-identical.
+Downloads are cached in `.opamp-core/<version>/` after the first. Re-running `lock` on the pinned version leaves the lock byte-identical.
 
 A lock for a version not yet released fails with
 `GET .../releases/tags/core/v9.9.9: HTTP 404 (the rate limit: set GH_TOKEN)`: the message blames
@@ -100,14 +99,14 @@ All after `fetch` (each SDK loads the fetched core). Representative runs, with t
 
 | SDK | Command | Notes |
 |---|---|---|
-| Go | `cd go && go test ./opamp/ -run Adversary -count=1` | ~1m45 incl. module downloads; CI: `go test -race` per shard |
+| Go | `cd go && go test ./opamp/ -run Adversary -count=1` | CI: `go test -race` per shard |
 | Go integration | `cd go/opampotel && go vet ./... && go test -race ./...` (as CI runs it) | its own module: run from `go/opampotel` |
-| Python | `cd python && uv run --python 3.13 pytest -q tests/test_adversary_properties.py tests/test_sdk_settings.py` | 66 passed, 1 skipped, ~4 min |
-| Node.js | `cd node/opamp && npm ci && npm exec -- tsc -p . && node --test dist/test/adversary*.test.js` | 8 pass, ~3.5 min; full: `npm test` |
-| Java | `cd java/opamp && mvn -q -B package -Dtest=AdversaryRawTest -Dsurefire.failIfNoSpecifiedTests=false` | ~70 s |
+| Python | `cd python && uv run --python 3.13 pytest -q tests/test_adversary_properties.py tests/test_sdk_settings.py` | |
+| Node.js | `cd node/opamp && npm ci && npm exec -- tsc -p . && node --test dist/test/adversary*.test.js` | full: `npm test` |
+| Java | `cd java/opamp && mvn -q -B package -Dtest=AdversaryRawTest -Dsurefire.failIfNoSpecifiedTests=false` | |
 | .NET | `cd dotnet && dotnet test --project Logfire.Fleet.Client.Tests` (as CI runs it; also `Logfire.Fleet.Extensions.Hosting.Tests`) | the .NET SDK download is refused in the sandbox: CI only |
 | Collector | `cd go/opampextension && go vet ./... && go test -race ./...`; same in `go/opampsupervisor` (as CI runs it) | |
-| Scripts | `python3 -m unittest scripts/test_native_dist.py scripts/test_sdk_release.py scripts/test_redact_mutants.py scripts/test_collector_release.py scripts/test_public_check.py` | 48 tests, ~2 s |
+| Scripts | `python3 -m unittest scripts/test_native_dist.py scripts/test_sdk_release.py scripts/test_redact_mutants.py scripts/test_collector_release.py scripts/test_public_check.py` | |
 
 When the release changes `testdata/sdk-settings/` or `tests/shell-tables/`, run each SDK's
 settings and shell-table tests too (`python/tests/test_shell_tables.py`, `test_sdk_settings.py`,

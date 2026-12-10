@@ -123,10 +123,13 @@ and date. Tests, CI and docs alone don't need a line.
 - Go, Python, Node.js, Java, .NET: every SDK runs the settings layer's agent flow, so what an
   SDK does around a policy is the same in each language: when debug mode ends, when export health
   is sent, and the lines it logs about reaching the server (#129).
-- Go, Python, Node.js, Java, .NET, the Supervisor: on core 0.17.0 (its prerelease 0.17.0-dev.1 until
-  it is released), which the clients now pin. Core 0.15.0 decides which exporters the SDK policy
-  governs and how each is named (#109); 0.16.0 names the generated Java and .NET types after
-  Logfire Fleet (#126); 0.17.0 carries only what every SDK uses (#129).
+- Go, Python, Node.js, Java, .NET, the Supervisor: on core 0.17.0, which the clients now pin. Core
+  0.15.0 decides which exporters the SDK policy governs and how each is named (#109); 0.16.0 names
+  the generated Java and .NET types after Logfire Fleet (#126); 0.17.0 carries only what every SDK
+  uses (#129). In 0.17.0 an empty or malformed `Authorization: Bearer` header (one word only:
+  `Bearer a b` is refused) turns the client off at start with an `ERROR` line instead of being sent,
+  and a server's 401 or 403 is logged at `ERROR` on the first failure and at least once a minute
+  while retries keep failing.
 - Go, Python, Node.js, Java, .NET: the name each exporter is listed under, where it sends, and the
   warning for each ungoverned one are decided by the core's new `Exporters` call, the same in every
   language. An OTLP exporter built from the variables now lists its signal's path under HTTP
@@ -148,6 +151,12 @@ and date. Tests, CI and docs alone don't need a line.
 
 ### Fixed
 
+- Go, Python, Node.js, Java, .NET, the Supervisor: on core 0.17.0, a message could go over
+  `max_send_bytes` when the application's components hash was long, and attribute arrays and
+  key-value lists in a description or component metadata weren't counted towards nesting, so a
+  message the server couldn't decode could go out. A field that doesn't fit is now left out (the
+  application is told once), and a custom message waits for the next message rather than crowd
+  out a status field.
 - Supervisor: a host whose own credential the server offers and then refuses (it keeps the host's
   identity for another enrollment, say) went back to its enrollment token at once and every time,
   was offered another credential each time (18 connections in 14 seconds, to the server's limit of
@@ -312,6 +321,12 @@ and date. Tests, CI and docs alone don't need a line.
   examples; `otel/sdk/log` 1.47.0 in the Supervisor and the Collector extension), for
   GHSA-q7gw-24fr-5p69, and OpenTelemetry Python 1.45.2 (`python/otel`'s lock, for its tests), for
   GHSA-mf5v-w3w3-f6cg (#149).
+- Supervisor: the packages, archives and container image carry otelcol-contrib v0.166.0 (was
+  v0.164.0), past the fix for GHSA-vf52-ppm4-c35w: the OTLP receivers decoded zstd without a
+  window limit, so a request of a few bytes could make the Collector allocate about 0.5 GiB
+  (unauthenticated over gRPC). Signatures of all six archives checked with `cosign verify-blob`.
+- Node.js: `@pydantic/logfire-fleet-client` takes ws 8.23.1, past GHSA-37g9-w4hg-h9qr; glob
+  14.0.8 and minimatch 11.0.10 in the otel package's lockfile and the examples'.
 
 ## Supervisor 0.10.4 (2026-11-07)
 

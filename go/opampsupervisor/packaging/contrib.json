@@ -1,13 +1,13 @@
 {
-  "comment": "The Collector the packages ship: upstream's otelcol-contrib release, unchanged. internal/fetchcontrib downloads an archive and refuses it unless its SHA-256 is pinned here. Pin a new release only after cosign verify-blob passes on each archive's .sigstore.json (signer: the open-telemetry/opentelemetry-collector-releases workflows); v0.164.0's six were checked that way.",
-  "version": "0.164.0",
+  "comment": "The Collector the packages ship: upstream's otelcol-contrib release, unchanged. internal/fetchcontrib downloads an archive and refuses it unless its SHA-256 is pinned here. Pin a new release only after cosign verify-blob passes on each archive's .sigstore.json (signer: the open-telemetry/opentelemetry-collector-releases workflows); v0.166.0's six were checked that way.",
+  "version": "0.166.0",
   "url": "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v{version}/otelcol-contrib_{version}_{os}_{arch}.tar.gz",
   "sha256": {
-    "linux_amd64": "f0c1ce9f661399beb4a58b711924716e08ea70c3802db0715fcfde3cbbada2d4",
-    "linux_arm64": "8bd4a7f443405522a2175cc1a8675f9e99cc047c7181b73461efd08efbba38d3",
-    "darwin_amd64": "b53ab416e9a90625c1453692f1d3a3c4eba72904424e31516866f73064b65d4f",
-    "darwin_arm64": "af6a0c56886e3cc36ccebe849fa167bad2bc47a97a48fd8497a0d6f93d0cf73a",
-    "windows_amd64": "1fb8163f9036126a1bdc59eab2d7aef4e6cda36f6c1e618f2359663cae8b0f4a",
-    "windows_arm64": "850b67d16de82a85355bc94bf0dab71cce635d90fbe1e47cf2c5727dd99e1952"
+    "linux_amd64": "928cb39c115d428c53211818b7e33cd8b26810b8896dc74e0bd13b8d1457c391",
+    "linux_arm64": "595e0f99e24d6e161f6fb4a0deea28ac18c4b93c5a4ee482fd3c0f85cbf15582",
+    "darwin_amd64": "7cfc362e71824d6103b8a2486b04223e50268083f6519568eb399bfc2c4358cd",
+    "darwin_arm64": "b7d9e47c0a09572eebc314ddebcea8773608bd3910d06164c57eb46bbc09adad",
+    "windows_amd64": "713e506e766a22deca7a58806b166918649140f1d97bed89a4f8f2997b8e859f",
+    "windows_arm64": "3a75342c6dece7d298099b5a1f4bbc610194b4a0e90e65f651e94fb6c82fbb14"
   }
 }
