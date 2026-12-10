@@ -312,6 +312,12 @@ and date. Tests, CI and docs alone don't need a line.
   examples; `otel/sdk/log` 1.47.0 in the Supervisor and the Collector extension), for
   GHSA-q7gw-24fr-5p69, and OpenTelemetry Python 1.45.2 (`python/otel`'s lock, for its tests), for
   GHSA-mf5v-w3w3-f6cg (#149).
+- Supervisor: the packages, archives and container image carry otelcol-contrib v0.166.0 (was
+  v0.164.0), past the fix for GHSA-vf52-ppm4-c35w: the OTLP receivers decoded zstd without a
+  window limit, so a request of a few bytes could make the Collector allocate about 0.5 GiB
+  (unauthenticated over gRPC). Signatures of all six archives checked with `cosign verify-blob`.
+- Node.js: `@pydantic/logfire-fleet-client` takes ws 8.23.1, past GHSA-37g9-w4hg-h9qr; glob
+  14.0.8 and minimatch 11.0.10 in the otel package's lockfile and the examples'.
 
 ## Supervisor 0.10.4 (2026-11-07)
 

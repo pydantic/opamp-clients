@@ -38,7 +38,7 @@
     "@bufbuild/protobuf": "2.15.0",
     "socks": "2.8.10",
     "undici": "7.30.1",
-    "ws": "8.22.0"
+    "ws": "8.23.1"
   },
   "devDependencies": {
     "@bufbuild/protoc-gen-es": "2.15.0",
