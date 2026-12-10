@@ -91,9 +91,9 @@ packages carry it), the licenses and a README. `SHA256SUMS` and a build provenan
 (`gh attestation verify <file> --repo pydantic/opamp-clients`) check a download.
 
 ```bash
-curl -fsSLO https://github.com/pydantic/opamp-clients/releases/download/go%2Fopampsupervisor%2Fv0.10.0/pydantic-opamp-supervisor_0.10.0_linux_amd64.tar.gz
-tar -xzf pydantic-opamp-supervisor_0.10.0_linux_amd64.tar.gz
-cd pydantic-opamp-supervisor_0.10.0_linux_amd64
+curl -fsSLO https://github.com/pydantic/opamp-clients/releases/download/go%2Fopampsupervisor%2Fv0.10.4/pydantic-opamp-supervisor_0.10.4_linux_amd64.tar.gz
+tar -xzf pydantic-opamp-supervisor_0.10.4_linux_amd64.tar.gz
+cd pydantic-opamp-supervisor_0.10.4_linux_amd64
 ./opampsupervisor --config supervisor.yaml
 ```
 
@@ -106,7 +106,7 @@ variables and how to run it.
 
 ```bash
 docker run -d -e OPAMP_ENDPOINT=wss://opamp.example.com/v1/opamp -e OPAMP_TOKEN="$ENROLLMENT_TOKEN" \
-  -v opamp-state:/var/lib/pydantic-opamp ghcr.io/pydantic/opamp-supervisor:0.10.0
+  -v opamp-state:/var/lib/pydantic-opamp ghcr.io/pydantic/opamp-supervisor:0.10.4
 ```
 
 ### From source
