@@ -422,6 +422,116 @@ public final class CoreProto {
   }
 
   /**
+   * <pre>
+   * How loud SetupStarted.off_reason is when logged.
+   * </pre>
+   *
+   * Protobuf enum {@code opamp.core.v1.SetupOffLevel}
+   */
+  public enum SetupOffLevel
+      implements com.google.protobuf.Internal.EnumLite {
+    /**
+     * <pre>
+     * turned off by a switch or an endpoint without a scheme
+     * </pre>
+     *
+     * <code>SETUP_OFF_LEVEL_WARN = 0;</code>
+     */
+    SETUP_OFF_LEVEL_WARN(0),
+    /**
+     * <pre>
+     * refused because credentials are empty or malformed
+     * </pre>
+     *
+     * <code>SETUP_OFF_LEVEL_ERROR = 1;</code>
+     */
+    SETUP_OFF_LEVEL_ERROR(1),
+    UNRECOGNIZED(-1),
+    ;
+
+    /**
+     * <pre>
+     * turned off by a switch or an endpoint without a scheme
+     * </pre>
+     *
+     * <code>SETUP_OFF_LEVEL_WARN = 0;</code>
+     */
+    public static final int SETUP_OFF_LEVEL_WARN_VALUE = 0;
+    /**
+     * <pre>
+     * refused because credentials are empty or malformed
+     * </pre>
+     *
+     * <code>SETUP_OFF_LEVEL_ERROR = 1;</code>
+     */
+    public static final int SETUP_OFF_LEVEL_ERROR_VALUE = 1;
+
+
+    @java.lang.Override
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The number of the enum to look for.
+     * @return The enum associated with the given number.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static SetupOffLevel valueOf(int value) {
+      return forNumber(value);
+    }
+
+    public static SetupOffLevel forNumber(int value) {
+      switch (value) {
+        case 0: return SETUP_OFF_LEVEL_WARN;
+        case 1: return SETUP_OFF_LEVEL_ERROR;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<SetupOffLevel>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static final com.google.protobuf.Internal.EnumLiteMap<
+        SetupOffLevel> internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<SetupOffLevel>() {
+            @java.lang.Override
+            public SetupOffLevel findValueByNumber(int number) {
+              return SetupOffLevel.forNumber(number);
+            }
+          };
+
+    public static com.google.protobuf.Internal.EnumVerifier 
+        internalGetVerifier() {
+      return SetupOffLevelVerifier.INSTANCE;
+    }
+
+    private static final class SetupOffLevelVerifier implements 
+         com.google.protobuf.Internal.EnumVerifier { 
+            static final com.google.protobuf.Internal.EnumVerifier
+                INSTANCE = new SetupOffLevelVerifier();
+            @java.lang.Override
+            public boolean isInRange(int number) {
+              return SetupOffLevel.forNumber(number) != null;
+            }
+          };
+
+    private final int value;
+
+    private SetupOffLevel(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:opamp.core.v1.SetupOffLevel)
+  }
+
+  /**
    * Protobuf enum {@code opamp.core.v1.SetupUidFrom}
    */
   public enum SetupUidFrom
@@ -38289,9 +38399,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38301,9 +38411,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38312,9 +38422,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38406,9 +38516,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38420,9 +38530,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38434,9 +38544,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38448,9 +38558,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38462,9 +38572,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38484,9 +38594,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38501,9 +38611,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38517,9 +38627,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38534,9 +38644,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38550,9 +38660,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38563,9 +38673,9 @@ public final class CoreProto {
     /**
      * <pre>
      * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-     * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-     * given twice: the last.
+     * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+     * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+     * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
      * </pre>
      *
      * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38906,9 +39016,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38921,9 +39031,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38934,9 +39044,9 @@ public final class CoreProto {
       }/**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38948,9 +39058,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38964,9 +39074,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38981,9 +39091,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -38996,9 +39106,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -39012,9 +39122,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -39028,9 +39138,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -39045,9 +39155,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -39061,9 +39171,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -39076,9 +39186,9 @@ public final class CoreProto {
       /**
        * <pre>
        * The process environment: all of it, or at least OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED,
-       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_STATE_DIR, OTEL_OPAMP_HEARTBEAT_INTERVAL,
-       * OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME, XDG_STATE_HOME and LOCALAPPDATA. A name
-       * given twice: the last.
+       * OTEL_OPAMP_ENDPOINT, OTEL_OPAMP_HEADERS, OTEL_OPAMP_TOKEN, OTEL_OPAMP_STATE_DIR,
+       * OTEL_OPAMP_HEARTBEAT_INTERVAL, OTEL_SERVICE_NAME, OTEL_RESOURCE_ATTRIBUTES, HOME,
+       * XDG_STATE_HOME and LOCALAPPDATA. A name given twice: the last.
        * </pre>
        *
        * <code>repeated .opamp.core.v1.Variable env = 1;</code>
@@ -39437,7 +39547,7 @@ public final class CoreProto {
 
     /**
      * <pre>
-     * true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+     * true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
      * </pre>
      *
      * <code>bool headers_given = 2;</code>
@@ -39651,7 +39761,7 @@ public final class CoreProto {
     private boolean headersGiven_;
     /**
      * <pre>
-     * true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+     * true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
      * </pre>
      *
      * <code>bool headers_given = 2;</code>
@@ -39663,7 +39773,7 @@ public final class CoreProto {
     }
     /**
      * <pre>
-     * true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+     * true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
      * </pre>
      *
      * <code>bool headers_given = 2;</code>
@@ -39675,7 +39785,7 @@ public final class CoreProto {
     }
     /**
      * <pre>
-     * true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+     * true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
      * </pre>
      *
      * <code>bool headers_given = 2;</code>
@@ -40243,7 +40353,7 @@ public final class CoreProto {
 
       /**
        * <pre>
-       * true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+       * true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
        * </pre>
        *
        * <code>bool headers_given = 2;</code>
@@ -40255,7 +40365,7 @@ public final class CoreProto {
       }
       /**
        * <pre>
-       * true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+       * true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
        * </pre>
        *
        * <code>bool headers_given = 2;</code>
@@ -40269,7 +40379,7 @@ public final class CoreProto {
       }
       /**
        * <pre>
-       * true: these headers, in place of OTEL_OPAMP_HEADERS (not merged)
+       * true: these headers, in place of OTEL_OPAMP_HEADERS and OTEL_OPAMP_TOKEN (not merged)
        * </pre>
        *
        * <code>bool headers_given = 2;</code>
@@ -40753,9 +40863,10 @@ public final class CoreProto {
 
     /**
      * <pre>
-     * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-     * Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-     * closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+     * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+     * and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+     * false: it fails closed), whatever the code gives, there is no endpoint (in code or
+     * OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
      * </pre>
      *
      * <code>bool off = 1;</code>
@@ -40765,7 +40876,7 @@ public final class CoreProto {
 
     /**
      * <pre>
-     * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+     * With off: the line to say (at off_level, once) why no OpAMP client is started;
      * empty when it is off for want of an endpoint (not configured: nothing to say).
      * </pre>
      *
@@ -40775,7 +40886,7 @@ public final class CoreProto {
     java.lang.String getOffReason();
     /**
      * <pre>
-     * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+     * With off: the line to say (at off_level, once) why no OpAMP client is started;
      * empty when it is off for want of an endpoint (not configured: nothing to say).
      * </pre>
      *
@@ -40784,6 +40895,25 @@ public final class CoreProto {
      */
     com.google.protobuf.ByteString
         getOffReasonBytes();
+
+    /**
+     * <pre>
+     * With off and a non-empty off_reason: the level to log it at.
+     * </pre>
+     *
+     * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+     * @return The enum numeric value on the wire for offLevel.
+     */
+    int getOffLevelValue();
+    /**
+     * <pre>
+     * With off and a non-empty off_reason: the level to log it at.
+     * </pre>
+     *
+     * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+     * @return The offLevel.
+     */
+    dev.pydantic.logfire.fleet.core.CoreProto.SetupOffLevel getOffLevel();
 
     /**
      * <pre>
@@ -41050,9 +41180,10 @@ public final class CoreProto {
     private boolean off_;
     /**
      * <pre>
-     * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-     * Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-     * closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+     * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+     * and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+     * false: it fails closed), whatever the code gives, there is no endpoint (in code or
+     * OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
      * </pre>
      *
      * <code>bool off = 1;</code>
@@ -41064,9 +41195,10 @@ public final class CoreProto {
     }
     /**
      * <pre>
-     * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-     * Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-     * closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+     * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+     * and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+     * false: it fails closed), whatever the code gives, there is no endpoint (in code or
+     * OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
      * </pre>
      *
      * <code>bool off = 1;</code>
@@ -41078,9 +41210,10 @@ public final class CoreProto {
     }
     /**
      * <pre>
-     * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-     * Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-     * closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+     * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+     * and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+     * false: it fails closed), whatever the code gives, there is no endpoint (in code or
+     * OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
      * </pre>
      *
      * <code>bool off = 1;</code>
@@ -41094,7 +41227,7 @@ public final class CoreProto {
     private java.lang.String offReason_;
     /**
      * <pre>
-     * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+     * With off: the line to say (at off_level, once) why no OpAMP client is started;
      * empty when it is off for want of an endpoint (not configured: nothing to say).
      * </pre>
      *
@@ -41107,7 +41240,7 @@ public final class CoreProto {
     }
     /**
      * <pre>
-     * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+     * With off: the line to say (at off_level, once) why no OpAMP client is started;
      * empty when it is off for want of an endpoint (not configured: nothing to say).
      * </pre>
      *
@@ -41121,7 +41254,7 @@ public final class CoreProto {
     }
     /**
      * <pre>
-     * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+     * With off: the line to say (at off_level, once) why no OpAMP client is started;
      * empty when it is off for want of an endpoint (not configured: nothing to say).
      * </pre>
      *
@@ -41137,7 +41270,7 @@ public final class CoreProto {
     }
     /**
      * <pre>
-     * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+     * With off: the line to say (at off_level, once) why no OpAMP client is started;
      * empty when it is off for want of an endpoint (not configured: nothing to say).
      * </pre>
      *
@@ -41149,7 +41282,7 @@ public final class CoreProto {
     }
     /**
      * <pre>
-     * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+     * With off: the line to say (at off_level, once) why no OpAMP client is started;
      * empty when it is off for want of an endpoint (not configured: nothing to say).
      * </pre>
      *
@@ -41161,6 +41294,69 @@ public final class CoreProto {
       checkByteStringIsUtf8(value);
       offReason_ = value.toStringUtf8();
 
+    }
+
+    public static final int OFF_LEVEL_FIELD_NUMBER = 13;
+    private int offLevel_;
+    /**
+     * <pre>
+     * With off and a non-empty off_reason: the level to log it at.
+     * </pre>
+     *
+     * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+     * @return The enum numeric value on the wire for offLevel.
+     */
+    @java.lang.Override
+    public int getOffLevelValue() {
+      return offLevel_;
+    }
+    /**
+     * <pre>
+     * With off and a non-empty off_reason: the level to log it at.
+     * </pre>
+     *
+     * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+     * @return The offLevel.
+     */
+    @java.lang.Override
+    public dev.pydantic.logfire.fleet.core.CoreProto.SetupOffLevel getOffLevel() {
+      dev.pydantic.logfire.fleet.core.CoreProto.SetupOffLevel result = dev.pydantic.logfire.fleet.core.CoreProto.SetupOffLevel.forNumber(offLevel_);
+      return result == null ? dev.pydantic.logfire.fleet.core.CoreProto.SetupOffLevel.UNRECOGNIZED : result;
+    }
+    /**
+     * <pre>
+     * With off and a non-empty off_reason: the level to log it at.
+     * </pre>
+     *
+     * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+     * @param value The enum numeric value on the wire for offLevel to set.
+     * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+     */
+    private void setOffLevelValue(int value) {
+        offLevel_ = value;
+    }
+    /**
+     * <pre>
+     * With off and a non-empty off_reason: the level to log it at.
+     * </pre>
+     *
+     * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+     * @param value The offLevel to set.
+     */
+    private void setOffLevel(dev.pydantic.logfire.fleet.core.CoreProto.SetupOffLevel value) {
+      offLevel_ = value.getNumber();
+
+    }
+    /**
+     * <pre>
+     * With off and a non-empty off_reason: the level to log it at.
+     * </pre>
+     *
+     * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+     */
+    private void clearOffLevel() {
+
+      offLevel_ = 0;
     }
 
     public static final int ENDPOINT_FIELD_NUMBER = 2;
@@ -42118,9 +42314,10 @@ public final class CoreProto {
 
       /**
        * <pre>
-       * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-       * Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-       * closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+       * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+       * and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+       * false: it fails closed), whatever the code gives, there is no endpoint (in code or
+       * OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
        * </pre>
        *
        * <code>bool off = 1;</code>
@@ -42132,9 +42329,10 @@ public final class CoreProto {
       }
       /**
        * <pre>
-       * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-       * Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-       * closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+       * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+       * and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+       * false: it fails closed), whatever the code gives, there is no endpoint (in code or
+       * OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
        * </pre>
        *
        * <code>bool off = 1;</code>
@@ -42148,9 +42346,10 @@ public final class CoreProto {
       }
       /**
        * <pre>
-       * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason.
-       * Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor false: it fails
-       * closed), whatever the code gives, or there is no endpoint, in code or OTEL_OPAMP_ENDPOINT.
+       * The integration is off: it starts no OpAMP client, and nothing else is set but off_reason
+       * and off_level. Either OTEL_OPAMP_DISABLED or OTEL_SDK_DISABLED is true (or neither true nor
+       * false: it fails closed), whatever the code gives, there is no endpoint (in code or
+       * OTEL_OPAMP_ENDPOINT), the endpoint has no scheme, or the credentials are empty or malformed.
        * </pre>
        *
        * <code>bool off = 1;</code>
@@ -42164,7 +42363,7 @@ public final class CoreProto {
 
       /**
        * <pre>
-       * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+       * With off: the line to say (at off_level, once) why no OpAMP client is started;
        * empty when it is off for want of an endpoint (not configured: nothing to say).
        * </pre>
        *
@@ -42177,7 +42376,7 @@ public final class CoreProto {
       }
       /**
        * <pre>
-       * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+       * With off: the line to say (at off_level, once) why no OpAMP client is started;
        * empty when it is off for want of an endpoint (not configured: nothing to say).
        * </pre>
        *
@@ -42191,7 +42390,7 @@ public final class CoreProto {
       }
       /**
        * <pre>
-       * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+       * With off: the line to say (at off_level, once) why no OpAMP client is started;
        * empty when it is off for want of an endpoint (not configured: nothing to say).
        * </pre>
        *
@@ -42207,7 +42406,7 @@ public final class CoreProto {
       }
       /**
        * <pre>
-       * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+       * With off: the line to say (at off_level, once) why no OpAMP client is started;
        * empty when it is off for want of an endpoint (not configured: nothing to say).
        * </pre>
        *
@@ -42221,7 +42420,7 @@ public final class CoreProto {
       }
       /**
        * <pre>
-       * With off: the line to say (at WARN, once) that OpAMP is off and which variable turned it off;
+       * With off: the line to say (at off_level, once) why no OpAMP client is started;
        * empty when it is off for want of an endpoint (not configured: nothing to say).
        * </pre>
        *
@@ -42233,6 +42432,73 @@ public final class CoreProto {
           com.google.protobuf.ByteString value) {
         copyOnWrite();
         instance.setOffReasonBytes(value);
+        return this;
+      }
+
+      /**
+       * <pre>
+       * With off and a non-empty off_reason: the level to log it at.
+       * </pre>
+       *
+       * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+       * @return The enum numeric value on the wire for offLevel.
+       */
+      @java.lang.Override
+      public int getOffLevelValue() {
+        return instance.getOffLevelValue();
+      }
+      /**
+       * <pre>
+       * With off and a non-empty off_reason: the level to log it at.
+       * </pre>
+       *
+       * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+       * @param value The offLevel to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOffLevelValue(int value) {
+        copyOnWrite();
+        instance.setOffLevelValue(value);
+        return this;
+      }
+      /**
+       * <pre>
+       * With off and a non-empty off_reason: the level to log it at.
+       * </pre>
+       *
+       * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+       * @return The offLevel.
+       */
+      @java.lang.Override
+      public dev.pydantic.logfire.fleet.core.CoreProto.SetupOffLevel getOffLevel() {
+        return instance.getOffLevel();
+      }
+      /**
+       * <pre>
+       * With off and a non-empty off_reason: the level to log it at.
+       * </pre>
+       *
+       * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+       * @param value The enum numeric value on the wire for offLevel to set.
+       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+       * @return This builder for chaining.
+       */
+      public Builder setOffLevel(dev.pydantic.logfire.fleet.core.CoreProto.SetupOffLevel value) {
+        copyOnWrite();
+        instance.setOffLevel(value);
+        return this;
+      }
+      /**
+       * <pre>
+       * With off and a non-empty off_reason: the level to log it at.
+       * </pre>
+       *
+       * <code>.opamp.core.v1.SetupOffLevel off_level = 13;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOffLevel() {
+        copyOnWrite();
+        instance.clearOffLevel();
         return this;
       }
 
@@ -43131,11 +43397,12 @@ public final class CoreProto {
               "hints_",
               "warnings_",
               "offReason_",
+              "offLevel_",
             };
             java.lang.String info =
-                "\u0000\f\u0000\u0001\u0001\f\f\u0000\u0003\u0000\u0001\u0007\u0002\u0208\u0003\u001b" +
+                "\u0000\r\u0000\u0001\u0001\r\r\u0000\u0003\u0000\u0001\u0007\u0002\u0208\u0003\u001b" +
                 "\u0004\u0003\u0005\u0208\u0006\u021a\u0007\u0208\b\u0208\t\u0208\n\u1009\u0000\u000b" +
-                "\u021a\f\u0208";
+                "\u021a\f\u0208\r\f";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         case GET_DEFAULT_INSTANCE: {

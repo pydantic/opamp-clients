@@ -276,7 +276,7 @@ class AgentLog(_message.Message):
     def __init__(self, level: _Optional[_Union[AgentLog.Level, str]] = ..., text: _Optional[str] = ...) -> None: ...
 
 class AgentState(_message.Message):
-    __slots__ = ("host", "state_dir", "current", "at_start", "effective", "exporters", "health", "refresh_at_unix_ms", "refresh_due_mono_ms", "health_due_mono_ms", "started_unix_ms", "endpoint", "service", "uid", "hints", "ever", "failing", "asked_unix_ms", "asked_mono_ms")
+    __slots__ = ("host", "state_dir", "current", "at_start", "effective", "exporters", "health", "refresh_at_unix_ms", "refresh_due_mono_ms", "health_due_mono_ms", "started_unix_ms", "endpoint", "service", "uid", "hints", "ever", "failing", "asked_unix_ms", "asked_mono_ms", "auth_due_ms")
     HOST_FIELD_NUMBER: _ClassVar[int]
     STATE_DIR_FIELD_NUMBER: _ClassVar[int]
     CURRENT_FIELD_NUMBER: _ClassVar[int]
@@ -296,6 +296,7 @@ class AgentState(_message.Message):
     FAILING_FIELD_NUMBER: _ClassVar[int]
     ASKED_UNIX_MS_FIELD_NUMBER: _ClassVar[int]
     ASKED_MONO_MS_FIELD_NUMBER: _ClassVar[int]
+    AUTH_DUE_MS_FIELD_NUMBER: _ClassVar[int]
     host: Host
     state_dir: bool
     current: bytes
@@ -315,7 +316,8 @@ class AgentState(_message.Message):
     failing: bool
     asked_unix_ms: int
     asked_mono_ms: int
-    def __init__(self, host: _Optional[_Union[Host, _Mapping]] = ..., state_dir: bool = ..., current: _Optional[bytes] = ..., at_start: _Optional[bytes] = ..., effective: _Optional[str] = ..., exporters: _Optional[_Iterable[_Union[Exporter, _Mapping]]] = ..., health: _Optional[_Union[HealthReport, _Mapping]] = ..., refresh_at_unix_ms: _Optional[int] = ..., refresh_due_mono_ms: _Optional[int] = ..., health_due_mono_ms: _Optional[int] = ..., started_unix_ms: _Optional[int] = ..., endpoint: _Optional[str] = ..., service: _Optional[str] = ..., uid: _Optional[str] = ..., hints: _Optional[_Union[AgentHints, _Mapping]] = ..., ever: bool = ..., failing: bool = ..., asked_unix_ms: _Optional[int] = ..., asked_mono_ms: _Optional[int] = ...) -> None: ...
+    auth_due_ms: int
+    def __init__(self, host: _Optional[_Union[Host, _Mapping]] = ..., state_dir: bool = ..., current: _Optional[bytes] = ..., at_start: _Optional[bytes] = ..., effective: _Optional[str] = ..., exporters: _Optional[_Iterable[_Union[Exporter, _Mapping]]] = ..., health: _Optional[_Union[HealthReport, _Mapping]] = ..., refresh_at_unix_ms: _Optional[int] = ..., refresh_due_mono_ms: _Optional[int] = ..., health_due_mono_ms: _Optional[int] = ..., started_unix_ms: _Optional[int] = ..., endpoint: _Optional[str] = ..., service: _Optional[str] = ..., uid: _Optional[str] = ..., hints: _Optional[_Union[AgentHints, _Mapping]] = ..., ever: bool = ..., failing: bool = ..., asked_unix_ms: _Optional[int] = ..., asked_mono_ms: _Optional[int] = ..., auth_due_ms: _Optional[int] = ...) -> None: ...
 
 class ExportCounts(_message.Message):
     __slots__ = ("traces", "metrics", "logs")

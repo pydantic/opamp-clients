@@ -95,8 +95,8 @@ public static class OpAmpOpenTelemetryBuilderExtensions
             if (global::Logfire.Fleet.Client.OpAmpSetup.Unavailable() is null)
             {
                 // The switches (OTEL_OPAMP_DISABLED, OTEL_SDK_DISABLED) are read with the options, in OpAmpAgent: they beat them.
-                env = Server.FromEnv(name => configuration[name] is { Length: > 0 } v ? v : Environment.GetEnvironmentVariable(name), o.Warnings.Add,
-                    switches: false);
+                env = Server.FromEnv(name => configuration[name] ?? Environment.GetEnvironmentVariable(name), o.Warnings.Add,
+                    switches: false, error: o.Errors.Add);
             }
         }
         catch (UriFormatException e)

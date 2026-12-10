@@ -40,7 +40,8 @@ java -javaagent:opentelemetry-javaagent.jar \
 | `otel.opamp.disabled` | `true` turns OpAMP off: no client starts, whatever else is given, and the agent runs on its own settings. This is the way to take an application off the server in an incident: set it and restart, no deploy. One warning says so, naming the variable (`OpAMP: off, as OTEL_OPAMP_DISABLED=true says: no OpAMP client is started, whatever the code gives`). `false` or blank leaves it to the rest; any other value (`1`, `yes`) is taken as `true`, and the warning says how to write it. |
 | `otel.sdk.disabled` | OpenTelemetry's own: `true` turns OpAMP off too, read as `otel.opamp.disabled` is (here `1` is taken as `true` as well). What the agent does with it is upstream's. |
 | `otel.opamp.endpoint` | The OpAMP server: `http(s)://.../v1/opamp` polls, `ws(s)://...` keeps a connection open. Without it the extension does nothing. |
-| `otel.opamp.headers` | Headers for every request, as `OTEL_EXPORTER_OTLP_HEADERS`: `name=value,...`, values percent-encoded (`+` is a plus). A header whose value has an escape it can't decode, or that HTTP can't carry, is left out, with a warning naming the header. The key the server gave you goes here. |
+| `otel.opamp.headers` | Headers for every request, as `OTEL_EXPORTER_OTLP_HEADERS`: `name=value,...`, values percent-encoded (`+` is a plus). A header whose value has an escape it can't decode, or that HTTP can't carry, is left out, with a warning naming the header. The key the server gave you goes here unless `otel.opamp.token` / `OTEL_OPAMP_TOKEN` is set. An empty or malformed `Bearer` credential stops OpAMP from starting, at SEVERE. |
+| `otel.opamp.token` | Raw Fleet connection key, sent as `Authorization: Bearer <key>`. Edge ASCII whitespace (such as a trailing newline from a secret file) is trimmed. It replaces only the `Authorization` header from `otel.opamp.headers` / `OTEL_OPAMP_HEADERS` and preserves other headers. An empty or malformed token stops OpAMP from starting, at SEVERE. |
 | `otel.opamp.state.dir` | Where to keep state across restarts: the instance UID, the settings for the next start, the client's own state (written readable by the application's user only). Without it, the extension keeps one of the user's own, one per JVM of the program running at once ([default-state-dir.md](default-state-dir.md)); `none` turns that off. JVMs given the same directory each keep their own identity: the first takes the directory, the others numbered folders in it ([default-state-dir.md](default-state-dir.md#a-directory-named)). With `none`, settings that take effect at the next start are refused; live ones still apply. With `none`, or a directory that can't be made or locked (checked at start, with a warning), each start is a new instance. |
 | `otel.opamp.heartbeat.interval` | How often to check in until the server offers an interval (default 30 s): milliseconds, or `500ms`, `30s`, `2m`. A value it can't read is warned about and the default used; longer than a day is a day; it never stops the SDK. |
 
@@ -116,17 +117,19 @@ extension still answers for the agent's SDK.
 
 The extension says so on its `java.util.logging` logger, `dev.pydantic.logfire.fleet.javaagent.Extension`.
 When the client first reaches the server it logs, at INFO, `OpAMP: connected to
-https://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance <uid>`. When it
-can't, it logs one WARNING per run of failures, with what to check:
+https://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance <uid>`. When the server rejects credentials (HTTP 401 or 403), it logs a SEVERE error on the first
+rejection and on failed retries at least a minute apart until it connects again:
 
 ```
-OpAMP: can't reach https://opamp.example.com/v1/opamp (HTTP 401): the server refused this agent's
-credentials: check otel.opamp.headers / OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Retrying
-in the background; the SDK keeps its current settings meanwhile
+OpAMP: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check otel.opamp.headers / OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background
 ```
 
-and at INFO, `connected to ... again` once it's back. The endpoint is logged without user info, a
-query string or a fragment. An endpoint without a scheme is refused at start: no OpAMP client starts, the agent runs unmanaged, and the warning says why.
+For other reachability failures, it logs one WARNING per run of failures, with what to check, and
+logs `connected to ... again` once it's back. With `otel.opamp.token` / `OTEL_OPAMP_TOKEN`, it
+says `check otel.opamp.token / OTEL_OPAMP_TOKEN`. The endpoint is logged without user info, a
+query string or a fragment. An endpoint without a scheme is refused at start: no OpAMP client
+starts, the agent runs unmanaged, and the warning says why (empty or malformed credentials are
+refused at start at SEVERE).
 
 ## What it does
 

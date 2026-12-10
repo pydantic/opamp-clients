@@ -72,7 +72,7 @@ internal sealed class Agent
     /// </summary>
     public static Agent? Prepare(Func<string, string?> getenv, Action<string, string> setenv, Clock? clock = null, AppSettingsStore? app = null)
     {
-        var server = Server.FromEnv(getenv, Log.Warn);
+        var server = Server.FromEnv(getenv, Log.Warn, error: Log.Error);
         if (server is null)
         {
             return null;

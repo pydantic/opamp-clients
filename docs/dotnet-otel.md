@@ -40,7 +40,8 @@ OTEL_OPAMP_STATE_DIR=/var/lib/checkout/opamp \
 | `OTEL_OPAMP_DISABLED` | `true` turns OpAMP off: no client starts, whatever else is given (the hosting package's `OpAmp` settings and `WithOpAmp`'s options too; it reads this variable from the configuration as well), and the SDK runs on its own settings. This is the way to take an application off the server in an incident: set it and restart, no deploy. One warning says so (`OpAMP: off, as OTEL_OPAMP_DISABLED=true says: no OpAMP client is started, whatever the code gives`). `false` or blank leaves it to the rest; any other value (`1`, `yes`) is taken as `true`, and the warning says how to write it. |
 | `OTEL_SDK_DISABLED` | OpenTelemetry's own: `true` turns OpAMP off too, read as `OTEL_OPAMP_DISABLED` is (here `1` is taken as `true` as well). What the SDK does with it is upstream's. |
 | `OTEL_OPAMP_ENDPOINT` | The OpAMP server: `http(s)://.../v1/opamp` polls, `ws(s)://...` keeps a connection open. Without it the plugin does nothing. |
-| `OTEL_OPAMP_HEADERS` | Headers for every request, as `OTEL_EXPORTER_OTLP_HEADERS`: `name=value,...`, values percent-encoded. The key the server gave you goes here. |
+| `OTEL_OPAMP_HEADERS` | Headers for every request, as `OTEL_EXPORTER_OTLP_HEADERS`: `name=value,...`, values percent-encoded. The key the server gave you goes here unless `OTEL_OPAMP_TOKEN` is set. An empty or malformed `Bearer` credential stops OpAMP from starting, at Error. |
+| `OTEL_OPAMP_TOKEN` | Raw Fleet connection key, sent as `Authorization: Bearer <key>`. Edge ASCII whitespace (such as a trailing newline from a secret file) is trimmed. It replaces only the `Authorization` header from `OTEL_OPAMP_HEADERS` and preserves other headers. `OpAmp:Headers` / `WithOpAmp()` headers win over both. An empty or malformed token stops OpAMP from starting, at Error. |
 | `OTEL_OPAMP_STATE_DIR` | Where to keep state across restarts: the instance UID, the settings for the next start, the client's own state (readable by the application's user only). Without it, the plugin keeps one of the user's own, one per process of the program running at once ([default-state-dir.md](default-state-dir.md); the program is the entry assembly's name), unless `OTEL_RESOURCE_ATTRIBUTES` has a `service.instance.id`; `none` turns that off, and then each start is a new instance and settings that take effect at the next start are refused. Processes given the same directory each keep their own identity (below). |
 | `OTEL_OPAMP_HEARTBEAT_INTERVAL` | How often to check in until the server offers an interval (default 30 s): milliseconds, or `500ms`, `30s`, `2m`. A value it can't read is the default, with a warning (`OpAMP: OTEL_OPAMP_HEARTBEAT_INTERVAL "soon" is not a duration (as 1500, 500ms, 30s or 2m): using the default`); longer than a day is a day. |
 
@@ -175,20 +176,20 @@ The plugin says so on standard error. When the client first connects it says `Op
 to wss://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance <uid>`: when a
 WebSocket opens, or the first HTTP poll is answered. It says that line unless `OTEL_LOG_LEVEL` asks
 for less than `info`, so a working SDK never looks like one that isn't loaded; the rest of what isn't
-a warning needs `OTEL_LOG_LEVEL=info`. When it can't, it warns once per
-run of failures, with what to check:
+a warning needs `OTEL_LOG_LEVEL=info`. When the server rejects credentials (HTTP 401 or 403), it logs an error on the first rejection and
+on failed retries at least a minute apart until it connects again:
 
 ```
-OpAMP: can't reach https://opamp.example.com/v1/opamp (HTTP 401): the server refused this agent's
-credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Retrying in the background;
-the SDK keeps its current settings meanwhile
+OpAMP: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background
 ```
 
-and `connected to ... again` once it's back; each failure in between only at
-`OTEL_LOG_LEVEL=debug`. The endpoint is said without user info, a query or a fragment. An endpoint
-without a scheme gets a warning at start (one that isn't a URL at all stops the plugin, which
-says so). `WithOpAmp()` (below) says the same on the application's logger, at Information,
-Warning and Debug, naming `OpAmp:Endpoint` and `OpAmp:Headers` instead.
+For other reachability failures, it warns once per run of failures, with what to check, and says
+`connected to ... again` once it's back; each failure in between only at `OTEL_LOG_LEVEL=debug`.
+The endpoint is said without user info, a query or a fragment. An endpoint without a scheme gets a
+warning at start (empty or malformed credentials are refused at start at Error; an endpoint that
+isn't a URL at all stops the plugin, which says so). `WithOpAmp()` (below) says the same on the
+application's logger, at Information, Warning, Error and Debug, naming `OpAmp:Endpoint` and
+`OpAmp:Headers` instead.
 
 ## The settings that match telemetry
 

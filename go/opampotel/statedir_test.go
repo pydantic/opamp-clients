@@ -7,6 +7,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -247,7 +248,14 @@ func TestTheDefaultStateDirectoryIsNamedForTheService(t *testing.T) {
 		"OTEL_RESOURCE_ATTRIBUTES": "service.name=pay%20ments/eu,service.namespace=shop"})
 	s := serverFromEnv(env(vars))
 	defer released(s)
-	rel, _ := filepath.Rel(dir, s.stateDir)
+	base := dir
+	if runtime.GOOS == "darwin" {
+		base = filepath.Join(dir, "Library", "Application Support")
+	}
+	rel, err := filepath.Rel(base, s.stateDir)
+	if err != nil {
+		t.Fatal(err)
+	}
 	parts := strings.Split(filepath.ToSlash(rel), "/")
 	if len(parts) != 3 || parts[0] != "opamp" || !strings.HasPrefix(parts[1], "pay_ments_eu-") || len(parts[1]) != len("pay_ments_eu-")+8 ||
 		parts[2] != "1" {

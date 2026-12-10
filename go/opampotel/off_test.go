@@ -56,7 +56,11 @@ func TestOffSwitchTable(t *testing.T) {
 			}
 			for _, name := range setupVariables {
 				if strings.HasPrefix(name, "OTEL_") {
+					// Setenv restores the original value after the case.
 					t.Setenv(name, "")
+					if err := os.Unsetenv(name); err != nil {
+						t.Fatal(err)
+					}
 				}
 			}
 			t.Setenv("OTEL_OPAMP_STATE_DIR", "none")

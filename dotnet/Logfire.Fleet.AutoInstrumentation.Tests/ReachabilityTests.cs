@@ -51,6 +51,35 @@ public class ReachabilityTests
 
     private static Told For(string endpoint, string service, AgentLog log) => new(endpoint, service, log);
 
+    [Theory]
+    [InlineData("raw%20key")]
+    [InlineData("raw%20key\n")]
+    [InlineData("")]
+    public void RawKeyOverridesAuthorization(string token)
+    {
+        string? Env(string name) => name switch
+        {
+            "OTEL_OPAMP_ENDPOINT" => "http://server",
+            "OTEL_OPAMP_STATE_DIR" => "none",
+            "OTEL_OPAMP_TOKEN" => token,
+            "OTEL_OPAMP_HEADERS" => "authorization=Bearer%20old,X-Tenant=blue",
+            _ => null,
+        };
+        var said = new Said();
+        var server = Server.FromEnv(Env, said.Log.Warn, error: said.Log.Error);
+        if (token.Length == 0)
+        {
+            Assert.Null(server);
+            Assert.Single(said.Lines);
+            Assert.StartsWith("Error: OTEL_OPAMP_TOKEN ", said.Lines[0], StringComparison.Ordinal);
+            return;
+        }
+
+        Assert.NotNull(server);
+        Assert.Equal("Bearer raw%20key", server.Headers["Authorization"]);
+        Assert.Equal("blue", server.Headers["X-Tenant"]);
+    }
+
     [Fact]
     public void ConnectingFailingAndRecoveringAreEachSaidOnce()
     {
@@ -64,21 +93,20 @@ public class ReachabilityTests
         r.Notified(new OpAmpNotification.Connected());
         Assert.Equal(
             [
-                "Warn: can't reach https://opamp.example.com/v1/opamp (HTTP 401): the server refused this agent's credentials: " +
-                "check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Retrying in the background; the SDK keeps its current settings meanwhile",
+                "Error: Fleet connection key rejected (HTTP 401): the server refused this agent's credentials: check OTEL_OPAMP_HEADERS (Authorization=Bearer <token>). Check whether the key was revoked. Retrying in the background",
                 "Info: connected to https://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance " + Uid,
                 "Warn: can't reach https://opamp.example.com/v1/opamp (connection refused): check OTEL_OPAMP_ENDPOINT and that the server is up. " +
                 "Retrying in the background; the SDK keeps its current settings meanwhile",
                 "Info: connected to https://opamp.example.com/v1/opamp again",
             ],
             said.Lines.Where(l => !l.StartsWith("Debug: ", StringComparison.Ordinal)));
-        Assert.Equal(["Debug: still can't reach https://opamp.example.com/v1/opamp: HTTP 401"], said.Lines.Where(l => l.StartsWith("Debug: ", StringComparison.Ordinal)));
+        Assert.Equal(["Debug: Fleet connection key still rejected (HTTP 401)"], said.Lines.Where(l => l.StartsWith("Debug: ", StringComparison.Ordinal)));
         Assert.DoesNotContain(said.Lines, l => l.Contains("secret", StringComparison.Ordinal) || l.Contains("token=x", StringComparison.Ordinal));
     }
 
     /// <summary>
     /// The first connection goes to Notice where the log has one (the plugin's: shown without
-    /// OTEL_LOG_LEVEL), so a working SDK doesn't look like one not loaded; a reconnection stays Info.
+    /// OTEL_LOG_LEVEL), so a working SDK doesn't look like one not loaded; a reconnection gets the same notice.
     /// </summary>
     [Fact]
     public void TheFirstConnectionIsANotice()
@@ -91,7 +119,7 @@ public class ReachabilityTests
         r.Notified(new OpAmpNotification.ConnectFailed(null, "connection refused"));
         r.Notified(new OpAmpNotification.Connected());
         Assert.Equal("Notice: connected to https://opamp.example.com/v1/opamp; this SDK is managed as checkout, instance " + Uid, lines[0]);
-        Assert.Equal("Info: connected to https://opamp.example.com/v1/opamp again", lines[2]);
+        Assert.Equal("Notice: connected to https://opamp.example.com/v1/opamp again", lines[2]);
     }
 
     /// <summary>
@@ -132,7 +160,7 @@ public class ReachabilityTests
     {
         var said = new Said();
         For("http://s/v1/opamp", string.Empty, said.Log).Notified(new OpAmpNotification.ConnectFailed(status, string.Empty));
-        Assert.Contains(said.Lines, l => l.StartsWith("Warn: ", StringComparison.Ordinal) && l.Contains($": {hint}. Retrying", StringComparison.Ordinal));
+        Assert.Contains(said.Lines, l => l.StartsWith(status == 403 ? "Error: " : "Warn: ", StringComparison.Ordinal) && l.Contains($": {hint}.", StringComparison.Ordinal));
     }
 
     [Theory]
